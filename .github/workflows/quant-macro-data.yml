@@ -1,0 +1,48 @@
+name: Quant Macro Data Update
+
+# 定时任务：每天 UTC 01:00（北京时间 09:00）抓取 AKShare 宏观数据
+# 写入 quant/macro-data.json（青藤量化展示页数据源）
+# 手动触发：Actions 页面点 "Run workflow"
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  fetch-macro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装 AKShare
+        run: python -m pip install --quiet akshare
+
+      - name: 抓取宏观数据（AKShare → quant/macro-data.json）
+        run: python scripts/macro_fetch.py > quant/macro-data.json
+
+      - name: 提交数据文件（仅内容变化时提交，避免空提交）
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add quant/macro-data.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git commit -m "chore: update quant macro data [skip ci]"
+            git push
+          fi
+
+      - name: 汇总
+        run: |
+          echo "## 青藤量化宏观数据更新结果" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat quant/macro-data.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
