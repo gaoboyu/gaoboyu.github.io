@@ -1,0 +1,371 @@
+// *****************
+// Docs Layout — Vue 3 文档站式布局
+// 顶栏（sticky）+ 左侧固定目录栏 + 右侧正文列 + 底部上下篇导航
+// 视觉语言完全沿用 Shimmer Noir：纯黑底 / 卡片面 / 金紫流光 / 3px 圆角
+// *****************
+
+// ---- 顶栏：通栏 sticky，毛玻璃黑底 + 底部流光细线 ----
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 64px;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid $border-color;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $shimmer-gold 30%, $shimmer-violet 70%, transparent);
+    opacity: 0.55;
+  }
+
+  .container {
+    max-width: none;
+  }
+
+  .logo {
+    position: static;
+    transform: none;
+
+    .logo__link {
+      font-size: 24px;
+      line-height: 64px;
+    }
+  }
+
+  .main-nav {
+    position: static;
+    transform: none;
+    left: auto;
+    top: auto;
+
+    .nav__list {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+    }
+  }
+
+  .nav-buttons {
+    position: static;
+    transform: none;
+    display: flex;
+    align-items: center;
+    height: 64px;
+  }
+
+  .header__overlay {
+    z-index: 99;
+  }
+}
+
+// ---- 文档骨架：侧栏 + 正文 双栏 ----
+.docs-layout {
+  display: flex;
+  align-items: flex-start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 $container-offset;
+}
+
+// ---- 左侧目录侧边栏：sticky 定位，独立滚动 ----
+.docs-sidebar {
+  flex: 0 0 280px;
+  width: 280px;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+  padding: 40px 20px 60px 0;
+  border-right: 1px solid $border-color;
+
+  .docs-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  // 单页分组（Me / AIGC 等）：普通链接样式
+  .docs-single {
+    display: block;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-color;
+    border-radius: $global-radius;
+    @include shimmer-focus-ring;
+    transition: color .35s ease, background .35s ease;
+
+    &:hover {
+      color: $white;
+      background: $surface-color;
+    }
+
+    &.is-active {
+      color: $shimmer-gold;
+      background: $surface-color;
+    }
+  }
+
+  .docs-group {
+    margin-bottom: 10px;
+
+    .docs-group__title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: $gray;
+      cursor: pointer;
+      list-style: none;
+      border-radius: $global-radius;
+      transition: color .35s ease, background .35s ease;
+
+      &:hover {
+        color: $white;
+        background: $surface-color;
+      }
+
+      span {
+        flex: 1;
+      }
+
+      .docs-group__arrow {
+        font-size: 12px;
+        transition: transform .35s ease;
+      }
+    }
+
+    &[open] .docs-group__arrow {
+      transform: rotate(180deg);
+    }
+
+    // details 默认三角标记隐藏（箭头由自绘 icon 承担）
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::marker {
+      content: "";
+    }
+
+    .docs-group__list {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0 0 0 12px;
+      border-left: 1px solid $border-color;
+
+      .docs-link {
+        display: block;
+        padding: 7px 12px;
+        font-size: 14px;
+        color: $gray;
+        border-radius: $global-radius;
+        position: relative;
+        transition: color .35s ease, background .35s ease;
+
+        &:hover {
+          color: $white;
+          background: $surface-color;
+        }
+
+        &.is-active {
+          color: $shimmer-gold;
+          background: $surface-color;
+          font-weight: 700;
+
+          &::before {
+            content: "";
+            position: absolute;
+            left: -13px;
+            top: 50%;
+            width: 3px;
+            height: 18px;
+            transform: translateY(-50%);
+            background: $shimmer-gradient-static;
+            border-radius: 2px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ---- 右侧正文列：Vue 文档 ~740px 阅读栏 ----
+.docs-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  .page-title-box,
+  .post-title-box,
+  .page,
+  .post {
+    width: 100%;
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  // 站内其余容器（首页 hero、标签页等）统一到同一阅读栏，保证左右对齐
+  .container {
+    max-width: 740px;
+  }
+
+  .page-title-box {
+    padding: 56px 0 8px;
+  }
+
+  .post-title-box {
+    padding: 56px 0 8px;
+  }
+
+  .page {
+    margin: 24px 0 80px;
+  }
+
+  .post {
+    margin: 24px 0 80px;
+  }
+}
+
+// ---- 底部上下篇导航 ----
+.docs-pager {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  max-width: 740px;
+  margin: 60px auto 90px;
+  padding-top: 24px;
+  border-top: 1px solid $border-color;
+
+  .docs-pager__item {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    border: 1px solid $border-color;
+    border-radius: $global-radius;
+    background: $surface-color;
+    color: $text-color;
+    transition: border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+    @include shimmer-focus-ring;
+
+    &:hover {
+      border-color: transparent;
+      background:
+        linear-gradient($surface-color-raised, $surface-color-raised) padding-box,
+        $shimmer-gradient-static border-box;
+      box-shadow: 0 0 24px rgba(246, 177, 65, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .docs-pager__label {
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: $gray;
+    }
+
+    .docs-pager__title {
+      font-size: 15px;
+      font-weight: 700;
+      color: $white;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    i {
+      font-size: 16px;
+      color: $shimmer-gold;
+      align-self: flex-start;
+    }
+  }
+
+  .docs-pager__prev {
+    align-items: flex-start;
+    text-align: left;
+    i {
+      align-self: flex-start;
+    }
+  }
+
+  .docs-pager__next {
+    align-items: flex-end;
+    text-align: right;
+    i {
+      align-self: flex-end;
+    }
+  }
+}
+
+// ---- 响应式：平板缩小侧栏 ----
+@media only screen and (max-width: $desktop) {
+  .docs-layout {
+    padding: 0 16px;
+  }
+
+  .docs-sidebar {
+    flex-basis: 220px;
+    width: 220px;
+    padding: 32px 12px 60px 0;
+  }
+}
+
+// ---- 响应式：移动端侧边栏收纳为抽屉（汉堡触发，与顶部导航共用机制） ----
+@media only screen and (max-width: $tablet) {
+  .docs-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 300px;
+    height: 100vh;
+    padding: 70px 20px 40px;
+    background: $surface-color;
+    border-left: 1px solid $border-color;
+    transform: translateX(-100%);
+    transition: transform 0.5s cubic-bezier(0.7, 0.4, 0, 1);
+    z-index: 110;
+
+    &.is-open {
+      transform: translateX(0);
+    }
+  }
+
+  .docs-main {
+    .page-title-box,
+    .post-title-box {
+      padding: 32px 0 8px;
+    }
+  }
+
+  .docs-pager {
+    flex-direction: column;
+    margin: 40px auto 60px;
+
+    .docs-pager__item {
+      i {
+        align-self: flex-start;
+      }
+    }
+
+    .docs-pager__next {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+}

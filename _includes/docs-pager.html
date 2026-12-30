@@ -1,0 +1,35 @@
+{% comment %}
+  底部上下篇导航 —— 参照 Vue 3 文档站底部 prev/next 结构
+  排序与侧边栏一致（按 path），当前页定位后取前后各一
+  注意：Liquid 数组下标不支持过滤器表达式，须先赋值中间变量
+{% endcomment %}
+
+{% assign docs_pages = site.pages | where_exp: "p", "p.layout == 'page' and p.name != '404.html'" | sort: "path" %}
+{% assign docs_idx = 0 %}
+{% for p in docs_pages %}
+  {% if p.url == page.url %}{% assign docs_idx = forloop.index0 %}{% endif %}
+{% endfor %}
+
+{% if docs_idx > 0 or docs_idx < docs_pages.size | minus: 1 %}
+<nav class="docs-pager" aria-label="页面导航">
+  {% if docs_idx > 0 %}
+    {% assign docs_prev_idx = docs_idx | minus: 1 %}
+    {% assign docs_prev = docs_pages[docs_prev_idx] %}
+    <a class="docs-pager__item docs-pager__prev" href="{{ docs_prev.url | prepend: site.baseurl }}">
+      <i class="ion ion-md-arrow-back" aria-hidden="true"></i>
+      <span class="docs-pager__label">上一篇</span>
+      <span class="docs-pager__title">{{ docs_prev.title }}</span>
+    </a>
+  {% endif %}
+
+  {% if docs_idx < docs_pages.size | minus: 1 %}
+    {% assign docs_next_idx = docs_idx | plus: 1 %}
+    {% assign docs_next = docs_pages[docs_next_idx] %}
+    <a class="docs-pager__item docs-pager__next" href="{{ docs_next.url | prepend: site.baseurl }}">
+      <span class="docs-pager__label">下一篇</span>
+      <span class="docs-pager__title">{{ docs_next.title }}</span>
+      <i class="ion ion-md-arrow-forward" aria-hidden="true"></i>
+    </a>
+  {% endif %}
+</nav>
+{% endif %}

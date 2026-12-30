@@ -1,0 +1,73 @@
+{% comment %}
+  文档目录侧边栏 —— 按站点信息架构分组（参照 Vue 3 文档站侧边栏结构）
+  数据源：site.pages 中 layout 为 page 的页面，按首层目录分组
+  - 多页分组：details/summary 原生折叠，首页作为第一个子链接（标题仅展开/收起）
+  - 单页分组：渲染为普通链接（无折叠）
+  分组顺序与展开状态由 Liquid 计算，无 JS 依赖
+{% endcomment %}
+
+{% assign docs_pages = site.pages | where_exp: "p", "p.layout == 'page' and p.name != '404.html'" | sort: "path" %}
+{% assign docs_groups = docs_pages | group_by_exp: "p", "p.path | split: '/' | first | split: '.' | first" %}
+{% assign docs_order = "Me, AIGC, Document, Novel, demo, guide, Real, Operate, Data, Manage, Share, slides" | split: ", " %}
+<aside class="docs-sidebar" id="docs-sidebar">
+  <nav class="docs-nav" aria-label="文档目录">
+    {% for key in docs_order %}
+      {% assign grp = docs_groups | where: "name", key | first %}
+      {% if grp %}
+        {% assign index_item = nil %}
+        {% assign section_label = grp.items[0].title %}
+        {% assign section_url = grp.items[0].url %}
+        {% for p in grp.items %}
+          {% if p.path == 'index.md' or p.path contains '/index.md' %}
+            {% assign index_item = p %}
+            {% assign section_label = p.title %}
+            {% assign section_url = p.url %}
+          {% endif %}
+        {% endfor %}
+
+        {% assign is_open = false %}
+        {% for p in grp.items %}
+          {% if p.url == page.url %}{% assign is_open = true %}{% endif %}
+        {% endfor %}
+
+        {# 目录项与子页标题相同时（如 Novel），目录项显示为「目录」避免歧义 #}
+        {% assign index_label = section_label %}
+        {% if index_item %}
+          {% for p in grp.items %}
+            {% if p != index_item and p.title == section_label %}
+              {% assign index_label = "目录" %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+
+        {% if grp.items.size == 1 %}
+          {# 单页分组：普通链接 #}
+          <a href="{{ section_url | prepend: site.baseurl }}" class="docs-single{% if is_open %} is-active{% endif %}">{{ section_label }}</a>
+        {% else %}
+          {# 多页分组：可折叠，首页作为首个子链接 #}
+          <details class="docs-group" {% if is_open %}open{% endif %}>
+            <summary class="docs-group__title">
+              <i class="docs-group__icon ion ion-md-documents" aria-hidden="true"></i>
+              <span>{{ section_label }}</span>
+              <i class="docs-group__arrow ion ion-ios-arrow-down" aria-hidden="true"></i>
+            </summary>
+            <ul class="docs-group__list">
+              {% if index_item %}
+                <li>
+                  <a href="{{ section_url | prepend: site.baseurl }}" class="docs-link{% if page.url == section_url %} is-active{% endif %}">{{ index_label }}</a>
+                </li>
+              {% endif %}
+              {% for p in grp.items %}
+                {% if p != index_item %}
+                  <li>
+                    <a href="{{ p.url | prepend: site.baseurl }}" class="docs-link{% if p.url == page.url %} is-active{% endif %}">{{ p.title }}</a>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </details>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  </nav>
+</aside>

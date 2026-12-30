@@ -107,6 +107,9 @@
 // 4.2 Page
 @import '4-layouts/page';
 
+// 4.6 Docs Layout（文档站式布局，须在 page 之后以覆盖其容器样式）
+@import '4-layouts/docs-layout';
+
 // 4.3 Article
 @import '4-layouts/article';
 

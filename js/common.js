@@ -5,6 +5,7 @@ $(document).ready(function() {
     menuOpenIcon = $(".nav__icon-menu"),
     menuCloseIcon = $(".nav-icon__close"),
     menuList = $(".main-nav"),
+    docsSidebar = $(".docs-sidebar"),
     searchOpenIcon = $(".nav__icon-search"),
     searchCloseIcon = $(".search__close"),
     searchBox = $(".search");
@@ -35,11 +36,18 @@ $(document).ready(function() {
 
   function menuOpen() {
     menuList.addClass("is-open");
+    // 文档站式布局：移动端目录抽屉与导航共用开关
+    if (docsSidebar.length) {
+      docsSidebar.addClass("is-open");
+    }
     headerOverlay.addClass("is-visible");
   }
 
   function menuClose() {
     menuList.removeClass("is-open");
+    if (docsSidebar.length) {
+      docsSidebar.removeClass("is-open");
+    }
     headerOverlay.removeClass("is-visible");
   }
 
