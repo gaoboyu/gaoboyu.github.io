@@ -58,6 +58,9 @@
 <loc>https://gaoboyu.github.io/Document/commodity/home.html</loc>
 </url>
 <url>
+<loc>https://gaoboyu.github.io/</loc>
+</url>
+<url>
 <loc>https://gaoboyu.github.io/guide/bar/</loc>
 </url>
 <url>
@@ -94,9 +97,6 @@
 <loc>https://gaoboyu.github.io/AIGC/</loc>
 </url>
 <url>
-<loc>https://gaoboyu.github.io/</loc>
-</url>
-<url>
 <loc>https://gaoboyu.github.io/demo/markdown.html</loc>
 </url>
 <url>
@@ -113,5 +113,17 @@
 </url>
 <url>
 <loc>https://gaoboyu.github.io/Document/commodity/theme.html</loc>
+</url>
+<url>
+<loc>https://gaoboyu.github.io/tag/aigc/</loc>
+</url>
+<url>
+<loc>https://gaoboyu.github.io/tag/midjourney/</loc>
+</url>
+<url>
+<loc>https://gaoboyu.github.io/tag/stable-diffusion/</loc>
+</url>
+<url>
+<loc>https://gaoboyu.github.io/page/2/</loc>
 </url>
 </urlset>
