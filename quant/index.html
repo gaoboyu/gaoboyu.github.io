@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青藤量化 · 智能量化投资平台</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+/* ===== Reset & Base ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-deep:#060b14; --bg-card:#0d1520; --bg-card2:#111c2a;
+  --teal:#00d4aa; --teal2:#00bfa5; --teal3:#1de9b6; --teal-dim:#0a6e5c;
+  --cyan:#00e5ff; --amber:#ffb74d; --red:#ff5252; --purple:#b388ff;
+  --text:#e8f0f5; --text2:#8fa3b8; --text3:#5a6f82;
+  --border:rgba(0,212,170,.15); --border2:rgba(255,255,255,.06);
+  --grad-teal:linear-gradient(135deg,#00d4aa 0%,#00bfa5 50%,#00e5ff 100%);
+  --grad-card:linear-gradient(160deg,rgba(0,212,170,.06) 0%,rgba(0,229,255,.03) 100%);
+  --shadow-glow:0 0 40px rgba(0,212,170,.12);
+  --radius:16px; --radius-sm:10px;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  --mono:'SF Mono','Cascadia Code','Consolas',monospace;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);background:var(--bg-deep);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ===== Nav ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(6,11,20,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);transition:all .3s}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1200px;margin:0 auto;padding:0 24px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.nav-logo .atom{width:32px;height:32px;position:relative;flex-shrink:0}
+.nav-logo .atom svg{width:100%;height:100%;overflow:visible}
+.nav-logo .atom .nucleus{fill:url(#atomNuc);filter:url(#atomGlow)}
+.nav-logo .atom .orbit{fill:none;stroke:var(--teal);stroke-width:1;opacity:.18}
+.nav-logo .atom .electron{fill:var(--teal3);filter:url(#atomGlow)}
+.nav-logo .atom .electron-trail{fill:none;stroke:var(--teal3);stroke-width:.6;opacity:.12;stroke-dasharray:1.5 2.5}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:14px;color:var(--text2);transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--teal)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--teal);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--grad-teal);color:#060b14;font-weight:600;font-size:14px;padding:8px 20px;border-radius:var(--radius-sm);border:none;cursor:pointer;transition:all .3s;white-space:nowrap}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,212,170,.4)}
+.nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:120px 0 80px;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(0,212,170,.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(0,229,255,.05) 0%,transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,170,.1);border:1px solid var(--border);padding:6px 16px;border-radius:20px;font-size:13px;color:var(--teal);margin-bottom:24px}
+.hero-tag .dot{width:8px;height:8px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.15;letter-spacing:-.03em;margin-bottom:20px}
+.hero h1 .grad{background:var(--grad-teal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.1rem;color:var(--text2);max-width:480px;margin-bottom:32px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--grad-teal);color:#060b14;font-weight:600;font-size:15px;padding:14px 32px;border-radius:var(--radius-sm);border:none;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,170,.35)}
+.btn-ghost{background:rgba(255,255,255,.04);border:1px solid var(--border2);color:var(--text);font-size:15px;padding:14px 28px;border-radius:var(--radius-sm);cursor:pointer;transition:all .3s}
+.btn-ghost:hover{border-color:var(--teal);background:rgba(0,212,170,.06)}
+
+/* Hero Dashboard */
+.hero-dash{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-glow);position:relative;overflow:hidden}
+.hero-dash::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--grad-teal)}
+.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.dash-title{font-size:14px;color:var(--text2);display:flex;align-items:center;gap:8px}
+.dash-title .live{width:8px;height:8px;background:var(--teal);border-radius:50%;animation:pulse 1.5s infinite}
+.dash-time{font-family:var(--mono);font-size:12px;color:var(--text3)}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.dash-stat{text-align:center}
+.dash-stat .val{font-size:1.6rem;font-weight:700;font-family:var(--mono);letter-spacing:-.02em}
+.dash-stat .val.up{color:var(--teal)}
+.dash-stat .val.down{color:var(--red)}
+.dash-stat .lbl{font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.05em}
+.dash-chart{height:120px;width:100%}
+
+/* ===== Section ===== */
+.section{padding:80px 0;position:relative}
+.section-head{text-align:center;margin-bottom:56px}
+.section-head .num{font-family:var(--mono);font-size:13px;color:var(--teal);letter-spacing:.15em;margin-bottom:12px}
+.section-head h2{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.section-head p{color:var(--text2);max-width:560px;margin:0 auto;font-size:1.05rem}
+
+/* ===== Features ===== */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature-card{background:var(--bg-card);border:1px solid var(--border2);border-radius:var(--radius);padding:32px;transition:all .4s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-teal);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.feature-card:hover{transform:translateY(-4px);border-color:var(--border);box-shadow:var(--shadow-glow)}
+.feature-card:hover::before{transform:scaleX(1)}
+.feature-icon{width:48px;height:48px;border-radius:12px;background:rgba(0,212,170,.1);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:24px}
+.feature-card h3{font-size:1.15rem;font-weight:600;margin-bottom:10px}
+.feature-card p{color:var(--text2);font-size:.95rem;line-height:1.7}
+.feature-card .tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--teal);background:rgba(0,212,170,.08);padding:3px 10px;border-radius:4px;margin-top:16px}
+
+/* ===== Core Modules (五法融合 + 宏观) ===== */
+.modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:24px}
+.module-card{background:var(--bg-card);border:1px solid var(--border2);border-radius:var(--radius);padding:28px;transition:all .4s;position:relative;overflow:hidden}
+.module-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-teal);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.module-card:hover{transform:translateY(-4px);border-color:var(--border);box-shadow:var(--shadow-glow)}
+.module-card:hover::before{transform:scaleX(1)}
+.module-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.module-head h3{font-size:1.1rem;font-weight:600}
+.module-no{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.module-desc{color:var(--text2);font-size:.92rem;line-height:1.7;margin-bottom:18px}
+.module-fields{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.module-field{font-family:var(--mono);font-size:11px;color:var(--teal);background:rgba(0,212,170,.08);padding:3px 10px;border-radius:4px}
+.module-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border2);padding-top:14px;font-size:12px;color:var(--text3)}
+.module-foot .freq{color:var(--cyan)}
+.macro-card{background:var(--bg-card);border:1px solid var(--border2);border-radius:var(--radius);padding:28px}
+.macro-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.macro-head h3{font-size:1.15rem;font-weight:600}
+.macro-head .badge{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.macro-actions{display:flex;gap:10px;align-items:center}
+.macro-btn{font-size:12px;color:var(--teal);background:rgba(0,212,170,.08);border:1px solid var(--border);padding:6px 14px;border-radius:var(--radius-sm);cursor:pointer;font-family:var(--font);transition:all .25s}
+.macro-btn:hover{background:rgba(0,212,170,.16)}
+.macro-btn:disabled{opacity:.45;cursor:not-allowed}
+.macro-btn.spin .btn-icon{display:inline-block;animation:mspin .8s linear infinite}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.macro-status{font-size:12px;color:var(--text3);font-family:var(--mono)}
+.macro-status.err{color:var(--red)}
+.macro-body{display:grid;grid-template-columns:1.15fr 1fr;gap:28px}
+.macro-table{width:100%;border-collapse:collapse;font-size:13px}
+.macro-table th{color:var(--teal);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.macro-table td{padding:11px 12px;border-bottom:1px solid var(--border2);color:var(--text2)}
+.macro-table td:first-child{color:var(--text);font-weight:500}
+.macro-table .val{font-family:var(--mono);color:var(--text);font-weight:600}
+.macro-table .up{color:var(--teal)}
+.macro-table .down{color:var(--red)}
+.macro-table tr:last-child td{border-bottom:none}
+.macro-skeleton td{padding:16px 12px}
+.macro-skeleton .sk{display:block;height:12px;border-radius:4px;background:rgba(0,212,170,.08);animation:skpulse 1.2s ease-in-out infinite}
+.macro-skeleton .sk:nth-child(2){width:40%}
+.macro-skeleton .sk:nth-child(3){width:55%;animation-delay:.2s}
+.macro-skeleton .sk:nth-child(4){width:50%;animation-delay:.4s}
+@keyframes skpulse{0%,100%{opacity:.35}50%{opacity:.9}}
+.macro-error{background:rgba(255,82,82,.06);border:1px solid rgba(255,82,82,.2);border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:16px;font-size:13px;color:var(--red);display:none;line-height:1.6}
+.macro-error.show{display:block}
+.macro-error .retry-link{color:var(--teal);cursor:pointer;text-decoration:underline;margin-left:8px}
+.macro-note{font-size:12px;color:var(--text3);margin-top:16px;line-height:1.6}
+
+/* ===== Strategy Cards ===== */
+.strategy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.strategy-card{background:var(--bg-card);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;transition:all .4s}
+.strategy-card:hover{border-color:var(--border);transform:translateY(-4px);box-shadow:var(--shadow-glow)}
+.strat-top{padding:28px 28px 20px;position:relative}
+.strat-top::after{content:'';position:absolute;bottom:0;left:28px;right:28px;height:1px;background:var(--border2)}
+.strat-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:16px}
+.strat-badge.chan{background:rgba(0,212,170,.12);color:var(--teal)}
+.strat-badge.ict{background:rgba(0,229,255,.12);color:var(--cyan)}
+.strat-badge.factor{background:rgba(255,183,77,.12);color:var(--amber)}
+.strat-badge.pa{background:rgba(179,136,255,.12);color:var(--purple)}
+.strategy-card h3{font-size:1.3rem;font-weight:700;margin-bottom:8px}
+.strategy-card .sub{font-size:.9rem;color:var(--text2);margin-bottom:16px}
+.strat-metrics{display:flex;gap:24px;padding:0 28px 24px}
+.strat-metric{flex:1}
+.strat-metric .v{font-family:var(--mono);font-size:1.3rem;font-weight:700}
+.strat-metric .v.green{color:var(--teal)}
+.strat-metric .v.red{color:var(--red)}
+.strat-metric .v.amber{color:var(--amber)}
+.strat-metric .l{font-size:11px;color:var(--text3);margin-top:2px}
+.strat-footer{padding:16px 28px;background:rgba(0,0,0,.2);display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.strat-footer .risk{color:var(--amber);display:flex;align-items:center;gap:6px}
+.strat-footer .risk::before{content:'⚠';font-size:14px}
+.sample-tag{font-size:10px;color:var(--text3);font-style:italic;margin-left:8px}
+
+/* ===== Charts ===== */
+.charts-section{background:linear-gradient(180deg,transparent 0%,rgba(0,212,170,.02) 50%,transparent 100%)}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.chart-card{background:var(--bg-card);border:1px solid var(--border2);border-radius:var(--radius);padding:24px;transition:border-color .3s}
+.chart-card:hover{border-color:var(--border)}
+.chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.chart-head h4{font-size:1rem;font-weight:600}
+.chart-head .badge{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.chart-body{height:280px;width:100%}
+.chart-wide{grid-column:span 2}
+.chart-wide .chart-body{height:320px}
+
+/* ===== Param Table ===== */
+.param-table{background:var(--bg-card);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;margin-top:24px}
+.param-table table{width:100%;border-collapse:collapse;font-size:13px}
+.param-table th{background:rgba(0,212,170,.06);color:var(--teal);font-weight:600;text-align:left;padding:14px 20px;border-bottom:1px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.param-table td{padding:12px 20px;border-bottom:1px solid var(--border2);color:var(--text2)}
+.param-table td:first-child{color:var(--text);font-weight:500}
+.param-table tr:hover td{background:rgba(0,212,170,.03)}
+.param-table .mono{font-family:var(--mono);color:var(--teal)}
+
+/* ===== FAQ ===== */
+.faq-list{max-width:720px;margin:0 auto}
+.faq-item{background:var(--bg-card);border:1px solid var(--border2);border-radius:var(--radius-sm);margin-bottom:12px;overflow:hidden;transition:border-color .3s}
+.faq-item:hover{border-color:var(--border)}
+.faq-q{padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:1rem;font-weight:500;user-select:none}
+.faq-q .arrow{transition:transform .3s;color:var(--teal);font-size:18px}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--text2);font-size:.95rem;line-height:1.7}
+.faq-item.open .faq-a{max-height:300px}
+.faq-a-inner{padding:0 24px 20px}
+
+/* ===== Footer ===== */
+.footer{background:var(--bg-card);border-top:1px solid var(--border2);padding:60px 0 32px;margin-top:40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand h3{font-size:1.2rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.footer-brand p{color:var(--text2);font-size:.9rem;line-height:1.7;max-width:320px}
+.footer-col h4{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:16px;text-transform:uppercase;letter-spacing:.05em}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{font-size:.9rem;color:var(--text2);transition:color .2s}
+.footer-col a:hover{color:var(--teal)}
+.footer-bottom{border-top:1px solid var(--border2);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{font-size:12px;color:var(--text3);line-height:1.6}
+.compliance{background:rgba(255,183,77,.06);border:1px solid rgba(255,183,77,.15);border-radius:var(--radius-sm);padding:16px 20px;margin-top:24px;font-size:12px;color:var(--amber);line-height:1.6}
+.compliance strong{color:#ffcc80}
+
+/* ===== Animations ===== */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}
+.stagger-4{transition-delay:.4s}.stagger-5{transition-delay:.5s}.stagger-6{transition-delay:.6s}
+
+/* ===== Responsive ===== */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+  .modules-grid{grid-template-columns:repeat(2,1fr)}
+  .macro-body{grid-template-columns:1fr}
+  .macro-chart-box{height:300px}
+  .strategy-grid{grid-template-columns:1fr}
+  .charts-grid{grid-template-columns:1fr}
+  .chart-wide{grid-column:span 1}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-toggle{display:block}
+  .nav-links.open{display:flex;position:absolute;top:64px;left:0;right:0;background:var(--bg-deep);flex-direction:column;padding:20px 24px;gap:16px;border-bottom:1px solid var(--border2)}
+  .features-grid{grid-template-columns:1fr}
+  .modules-grid{grid-template-columns:1fr}
+  .dash-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .dash-stat .val{font-size:1.2rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding:100px 0 60px}
+  .section{padding:60px 0}
+  .strat-metrics{flex-wrap:wrap;gap:16px}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column}
+  .hero-btns .btn-primary,.hero-btns .btn-ghost{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Nav ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="atom">
+        <svg viewBox="0 0 32 32">
+          <defs>
+            <radialGradient id="atomNuc" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1de9b6"/>
+              <stop offset="60%" stop-color="#00d4aa"/>
+              <stop offset="100%" stop-color="#00bfa5"/>
+            </radialGradient>
+            <filter id="atomGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="1.2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- 三条椭圆轨道，电子沿轨道匀速运行 -->
+          <ellipse class="orbit" cx="16" cy="16" rx="14" ry="5.5"/>
+          <ellipse class="orbit" cx="16" cy="16" rx="14" ry="5.5" transform="rotate(60 16 16)"/>
+          <ellipse class="orbit" cx="16" cy="16" rx="14" ry="5.5" transform="rotate(120 16 16)"/>
+          <g transform="rotate(0 16 16)">
+            <ellipse class="electron-trail" cx="16" cy="16" rx="14" ry="5.5"/>
+            <circle class="electron" r="2"><animateMotion dur="5s" repeatCount="indefinite" path="M 2,16 A 14,5.5 0 1,1 30,16 A 14,5.5 0 1,1 2,16 Z"/></circle>
+          </g>
+          <g transform="rotate(60 16 16)">
+            <ellipse class="electron-trail" cx="16" cy="16" rx="14" ry="5.5"/>
+            <circle class="electron" r="2"><animateMotion dur="7s" repeatCount="indefinite" path="M 2,16 A 14,5.5 0 1,1 30,16 A 14,5.5 0 1,1 2,16 Z"/></circle>
+          </g>
+          <g transform="rotate(120 16 16)">
+            <ellipse class="electron-trail" cx="16" cy="16" rx="14" ry="5.5"/>
+            <circle class="electron" r="2"><animateMotion dur="9s" repeatCount="indefinite" path="M 2,16 A 14,5.5 0 1,1 30,16 A 14,5.5 0 1,1 2,16 Z"/></circle>
+          </g>
+          <!-- 中心核（脉动） -->
+          <circle class="nucleus" cx="16" cy="16" r="3.5">
+            <animate attributeName="r" values="3.5;4.2;3.5" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0.85;1" dur="3s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </span>
+      <span>青藤量化</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">核心功能</a></li>
+      <li><a href="#core-modules">功能展示</a></li>
+      <li><a href="#strategies">策略体系</a></li>
+      <li><a href="#performance">数据表现</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">开始体验</button>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-tag"><span class="dot"></span> 实时行情 · 智能分析 · 自动化交易</div>
+        <h1>让数据<span class="grad">驱动</span>每一次<br>投资决策</h1>
+        <p>青藤量化融合缠论结构分析、ICT 聪明钱理论与多因子量化模型，为专业投资者提供从信号生成到风险管理的全链路量化工具。</p>
+        <div class="hero-btns">
+          <button class="btn-primary">查看策略体系 →</button>
+          <button class="btn-ghost">数据表现示例</button>
+        </div>
+      </div>
+      <div class="hero-dash">
+        <div class="dash-head">
+          <div class="dash-title"><span class="live"></span> 实时数据看板 · 示例</div>
+          <div class="dash-time" id="dashTime">--:--:--</div>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-stat"><div class="val up" id="statReturn">+12.34%</div><div class="lbl">年化收益</div></div>
+          <div class="dash-stat"><div class="val up" id="statSharpe">1.85</div><div class="lbl">夏普比率</div></div>
+          <div class="dash-stat"><div class="val down" id="statDD">-7.16%</div><div class="lbl">最大回撤</div></div>
+        </div>
+        <div class="dash-chart" id="heroChart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Features ===== -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div class="num">01 / CORE FEATURES</div>
+      <h2>核心功能</h2>
+      <p>从行情接入到信号输出，覆盖量化投资全链路的六大核心模块。</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up stagger-1">
+        <div class="feature-icon">📊</div>
+        <h3>缠论结构分析</h3>
+        <p>自动识别分型、笔、线段、中枢，支持背驰检测与三类买卖点标注。包含处理、间隔4标准笔、中枢三笔求交延伸，严格遵循缠论理论。</p>
+        <span class="tag">CH-R01 ~ CH-R09</span>
+      </div>
+      <div class="feature-card fade-up stagger-2">
+        <div class="feature-icon">💡</div>
+        <h3>ICT 聪明钱理论</h3>
+        <p>基于 Order Block、FVG、流动性池、OTE 等 ICT 核心概念，识别机构资金进出痕迹，捕捉市场结构转换节点。</p>
+        <span class="tag">ICT-R01 ~ ICT-R12</span>
+      </div>
+      <div class="feature-card fade-up stagger-3">
+        <div class="feature-icon">📈</div>
+        <h3>多因子量化模型</h3>
+        <p>集成动量、反转、波动率、量价、基本面等多维度因子，支持因子合成与正交化，构建稳健 Alpha 策略。</p>
+        <span class="tag">FACTOR-R01 ~ FACTOR-R08</span>
+      </div>
+      <div class="feature-card fade-up stagger-4">
+        <div class="feature-icon">⚡</div>
+        <h3>实时行情接入</h3>
+        <p>多源行情聚合（腾讯主源 + 新浪备源），毫秒级推送，支持 A 股、期货、ETF 多品种实时数据。</p>
+        <span class="tag">DATA-R01</span>
+      </div>
+      <div class="feature-card fade-up stagger-5">
+        <div class="feature-icon">🛡️</div>
+        <h3>风险管理系统</h3>
+        <p>仓位管理、止损止盈、最大回撤监控、波动率预警。VaR 模型与压力测试，确保组合风险可控。</p>
+        <span class="tag">RISK-R01 ~ RISK-R06</span>
+      </div>
+      <div class="feature-card fade-up stagger-6">
+        <div class="feature-icon">🖥️</div>
+        <h3>桌面终端</h3>
+        <p>Electron 桌面应用，支持 Windows/macOS，自动更新、托盘常驻、全局快捷键，离线可用。</p>
+        <span class="tag">DESKTOP v0.3.0</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Core Modules: 五法融合 + 宏观指数 ===== -->
+<section class="section" id="core-modules">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div class="num">02 / CORE MODULES</div>
+      <h2>核心功能展示</h2>
+      <p>五大核心方法论各司其职又概念互通，统一收敛于多因子容器；另附宏观经济指数面板，为策略提供环境变量。</p>
+    </div>
+    <div class="modules-grid">
+      <div class="module-card fade-up stagger-1">
+        <div class="module-head"><h3>缠论结构分析</h3><span class="module-no">CHAN</span></div>
+        <p class="module-desc">分型→笔→线段→中枢递归分解走势，MACD 面积背驰检测 + 一/二/三类买卖点闭环标注。</p>
+        <div class="module-fields">
+          <span class="module-field">分型/笔/线段</span><span class="module-field">中枢 ZG/ZD</span><span class="module-field">背驰面积比</span><span class="module-field">三类买卖点</span>
+        </div>
+        <div class="module-foot"><span>关键指标：中枢高度 · 背驰阈值 0.8</span><span class="freq">更新：实时 K 线收盘</span></div>
+      </div>
+      <div class="module-card fade-up stagger-2">
+        <div class="module-head"><h3>量价关系</h3><span class="module-no">VOL-PRICE</span></div>
+        <p class="module-desc">量能确认突破有效性：放量突破为真、缩量假突破为伪，天量天价与地量地价识别情绪极值。</p>
+        <div class="module-fields">
+          <span class="module-field">量比</span><span class="module-field">OBV</span><span class="module-field">量价背离</span><span class="module-field">换手率</span>
+        </div>
+        <div class="module-foot"><span>关键指标：量比阈值 1.5 · 背离窗口 20 日</span><span class="freq">更新：日线收盘</span></div>
+      </div>
+      <div class="module-card fade-up stagger-3">
+        <div class="module-head"><h3>ICT 聪明钱理论</h3><span class="module-no">ICT</span></div>
+        <p class="module-desc">从订单流与流动性视角识别机构痕迹：Order Block、FVG、流动性池、OTE 区域与止损猎杀。</p>
+        <div class="module-fields">
+          <span class="module-field">Order Block</span><span class="module-field">FVG</span><span class="module-field">流动性池</span><span class="module-field">OTE 0.618</span>
+        </div>
+        <div class="module-foot"><span>关键指标：FVG 回补率 · 猎杀确认量能</span><span class="freq">更新：日内 15min</span></div>
+      </div>
+      <div class="module-card fade-up stagger-4">
+        <div class="module-head"><h3>价格行为</h3><span class="module-no">PA</span></div>
+        <p class="module-desc">最底层的裸 K 语言：pin bar、假突破、吞没形态与动能背离，其他方法论对其的抽象表达。</p>
+        <div class="module-fields">
+          <span class="module-field">Pin Bar</span><span class="module-field">假突破</span><span class="module-field">吞没形态</span><span class="module-field">动能背离</span>
+        </div>
+        <div class="module-foot"><span>关键指标：形态胜率 · ATR 归一化</span><span class="freq">更新：实时 K 线</span></div>
+      </div>
+      <div class="module-card fade-up stagger-5">
+        <div class="module-head"><h3>多因子量化模型</h3><span class="module-no">FACTOR</span></div>
+        <p class="module-desc">系统化容器：结构/量能/区域/情绪四类因子统一表达、合成与正交化，构建稳健 Alpha 组合。</p>
+        <div class="module-fields">
+          <span class="module-field">因子 IC/IR</span><span class="module-field">正交化</span><span class="module-field">风险平价</span><span class="module-field">月度调仓</span>
+        </div>
+        <div class="module-foot"><span>关键指标：IC 均值 0.05+ · 换手约束</span><span class="freq">更新：月度</span></div>
+      </div>
+      <div class="module-card fade-up stagger-6" style="display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,rgba(0,212,170,.07) 0%,rgba(0,229,255,.03) 100%);border-color:var(--border)">
+        <div class="module-head"><h3>概念互通层</h3><span class="module-no">OVERLAP</span></div>
+        <p class="module-desc">五法共享四大概念：动能背离→反转预警、突破回踩→趋势延续、量能确认→突破有效性、极端情绪→均值回归。</p>
+        <div class="module-fields">
+          <span class="module-field">动能背离</span><span class="module-field">突破回踩</span><span class="module-field">量能确认</span><span class="module-field">极端情绪</span>
+        </div>
+        <div class="module-foot"><span>统一因子映射：结构 / 量能 / 区域 / 情绪</span><span class="freq">融合框架 v0.3</span></div>
+      </div>
+    </div>
+
+    <!-- 宏观经济指数（动态数据） -->
+    <div class="macro-card fade-up">
+      <div class="macro-head">
+        <h3>宏观经济指数面板</h3>
+        <div class="macro-actions">
+          <span class="macro-status" id="macroStatus">加载中…</span>
+          <button class="macro-btn" id="macroRefresh" onclick="loadMacro()"><span class="btn-icon">↻</span> 刷新</button>
+        </div>
+      </div>
+      <div class="macro-error" id="macroError">
+        <span id="macroErrorText"></span><span class="retry-link" onclick="loadMacro()">重试</span>
+      </div>
+      <div class="macro-body">
+        <div>
+          <table class="macro-table" id="macroTable">
+            <thead>
+              <tr><th>指数</th><th>当前值</th><th>环比</th><th>同比</th></tr>
+            </thead>
+            <tbody id="macroTbody">
+              <tr class="macro-skeleton"><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td></tr>
+              <tr class="macro-skeleton"><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td></tr>
+              <tr class="macro-skeleton"><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td></tr>
+              <tr class="macro-skeleton"><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td></tr>
+              <tr class="macro-skeleton"><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td></tr>
+              <tr class="macro-skeleton"><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td><td><span class="sk"></span></td></tr>
+            </tbody>
+          </table>
+          <p class="macro-note" id="macroNote">* 宏观数据由 AKShare（国家统计局 / 央行公开数据）抓取，由 GitHub Actions 每日定时更新至 macro-data.json；单位随指标（% / 指数 / 亿元），变化值单位跟随指标。不构成投资建议。</p>
+        </div>
+        <div class="macro-chart-box" id="macroChart"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Strategies ===== -->
+<section class="section" id="strategies">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div class="num">03 / STRATEGY SYSTEM</div>
+      <h2>策略体系</h2>
+      <p>五大策略引擎，覆盖不同市场周期与风险偏好，所有数据为示例展示。</p>
+    </div>
+    <div class="strategy-grid">
+      <div class="strategy-card fade-up stagger-1">
+        <div class="strat-top">
+          <div class="strat-badge chan">缠论 · CHAN</div>
+          <h3>缠论多级别共振策略</h3>
+          <div class="sub">日线+周线双级别联立，中枢突破 + 背驰确认入场</div>
+        </div>
+        <div class="strat-metrics">
+          <div class="strat-metric"><div class="v green">+12.34%</div><div class="l">年化收益</div></div>
+          <div class="strat-metric"><div class="v green">1.85</div><div class="l">夏普比率</div></div>
+          <div class="strat-metric"><div class="v red">-7.16%</div><div class="l">最大回撤</div></div>
+          <div class="strat-metric"><div class="v amber">32.5%</div><div class="l">胜率</div></div>
+        </div>
+        <div class="strat-footer">
+          <span>期货 · 日线+周线</span>
+          <span class="risk">中高风险</span>
+        </div>
+      </div>
+      <div class="strategy-card fade-up stagger-2">
+        <div class="strat-top">
+          <div class="strat-badge ict">ICT · SMART MONEY</div>
+          <h3>ICT 聪明钱拐点策略</h3>
+          <div class="sub">Order Block + FVG + 流动性猎杀，捕捉机构资金转向</div>
+        </div>
+        <div class="strat-metrics">
+          <div class="strat-metric"><div class="v green">+18.72%</div><div class="l">年化收益</div></div>
+          <div class="strat-metric"><div class="v green">2.14</div><div class="l">夏普比率</div></div>
+          <div class="strat-metric"><div class="v red">-9.83%</div><div class="l">最大回撤</div></div>
+          <div class="strat-metric"><div class="v amber">38.4%</div><div class="l">胜率</div></div>
+        </div>
+        <div class="strat-footer">
+          <span>外汇 · 4H+1H</span>
+          <span class="risk">高风险</span>
+        </div>
+      </div>
+      <div class="strategy-card fade-up stagger-3">
+        <div class="strat-top">
+          <div class="strat-badge factor">FACTOR · QUANT</div>
+          <h3>多因子 Alpha 组合策略</h3>
+          <div class="sub">量价+动量+波动率+基本面因子合成，月度调仓</div>
+        </div>
+        <div class="strat-metrics">
+          <div class="strat-metric"><div class="v green">+9.56%</div><div class="l">年化收益</div></div>
+          <div class="strat-metric"><div class="v green">1.42</div><div class="l">夏普比率</div></div>
+          <div class="strat-metric"><div class="v red">-5.23%</div><div class="l">最大回撤</div></div>
+          <div class="strat-metric"><div class="v amber">45.2%</div><div class="l">胜率</div></div>
+        </div>
+        <div class="strat-footer">
+          <span>A股 · 月度调仓</span>
+          <span class="risk">中低风险</span>
+        </div>
+      </div>
+      <div class="strategy-card fade-up stagger-4">
+        <div class="strat-top">
+          <div class="strat-badge pa">PA · PRICE ACTION</div>
+          <h3>价格行为拐点策略</h3>
+          <div class="sub">Pin Bar + 假突破 + 吞没形态，裸 K 语言捕捉情绪拐点</div>
+        </div>
+        <div class="strat-metrics">
+          <div class="strat-metric"><div class="v green">+14.08%</div><div class="l">年化收益</div></div>
+          <div class="strat-metric"><div class="v green">1.76</div><div class="l">夏普比率</div></div>
+          <div class="strat-metric"><div class="v red">-8.42%</div><div class="l">最大回撤</div></div>
+          <div class="strat-metric"><div class="v amber">35.6%</div><div class="l">胜率</div></div>
+        </div>
+        <div class="strat-footer">
+          <span>外汇+期货 · 1H+15min</span>
+          <span class="risk">中高风险</span>
+        </div>
+      </div>
+      <div class="strategy-card fade-up stagger-5">
+        <div class="strat-top">
+          <div class="strat-badge chan">缠论 · EXECUTION</div>
+          <h3>缠论执行层策略</h3>
+          <div class="sub">30分钟信号密度提升，大级别方向一票否决</div>
+        </div>
+        <div class="strat-metrics">
+          <div class="strat-metric"><div class="v green">+3.06%</div><div class="l">年化收益</div></div>
+          <div class="strat-metric"><div class="v green">0.91</div><div class="l">盈亏比</div></div>
+          <div class="strat-metric"><div class="v red">-6.64%</div><div class="l">最大回撤</div></div>
+          <div class="strat-metric"><div class="v amber">28.1%</div><div class="l">胜率</div></div>
+        </div>
+        <div class="strat-footer">
+          <span>期货 · 30min+日线</span>
+          <span class="risk">中风险</span>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text3);font-size:12px;margin-top:20px">* 以上数据均为示例展示数据，不构成投资建议，不代表任何真实业绩承诺。</p>
+  </div>
+</section>
+
+<!-- ===== Performance Charts ===== -->
+<section class="section charts-section" id="performance">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div class="num">04 / PERFORMANCE</div>
+      <h2>数据表现</h2>
+      <p>示例数据展示策略回测与实盘模拟的绩效指标，所有图表数据为占位示例。</p>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card fade-up stagger-1">
+        <div class="chart-head">
+          <h4>累计收益率曲线</h4>
+          <span class="badge">示例 · 2016-2026</span>
+        </div>
+        <div class="chart-body" id="chartReturn"></div>
+      </div>
+      <div class="chart-card fade-up stagger-2">
+        <div class="chart-head">
+          <h4>最大回撤图</h4>
+          <span class="badge">示例 · 滚动回撤</span>
+        </div>
+        <div class="chart-body" id="chartDrawdown"></div>
+      </div>
+      <div class="chart-card chart-wide fade-up stagger-3">
+        <div class="chart-head">
+          <h4>月度收益热力图</h4>
+          <span class="badge">示例 · 月度盈亏分布</span>
+        </div>
+        <div class="chart-body" id="chartHeatmap"></div>
+      </div>
+    </div>
+
+    <!-- Param Table -->
+    <div class="param-table fade-up">
+      <table>
+        <thead>
+          <tr>
+            <th>策略参数</th>
+            <th>缠论共振</th>
+            <th>ICT 拐点</th>
+            <th>多因子组合</th>
+            <th>价格行为</th>
+            <th>执行层</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>入场周期</td><td class="mono">日线+周线</td><td class="mono">4H+1H</td><td class="mono">日线</td><td class="mono">1H+15min</td><td class="mono">30min+日线</td></tr>
+          <tr><td>信号密度</td><td class="mono">低（~12/年）</td><td class="mono">中（~48/年）</td><td class="mono">中（~36/年）</td><td class="mono">中高（~52/年）</td><td class="mono">高（~67/年）</td></tr>
+          <tr><td>止损机制</td><td class="mono">中枢 ZD 下方</td><td class="mono">FVG 边界外 1ATR</td><td class="mono">因子合成阈值</td><td class="mono">K线结构低点</td><td class="mono">笔终点下方</td></tr>
+          <tr><td>止盈机制</td><td class="mono">背驰点 / 中枢 ZG</td><td class="mono">OTE 0.618</td><td class="mono">月度调仓</td><td class="mono">2:1 风险报酬比</td><td class="mono">盈亏比 ≥ 1.5</td></tr>
+          <tr><td>仓位管理</td><td class="mono">凯利公式 25%</td><td class="mono">固定风险 1.5%</td><td class="mono">风险平价</td><td class="mono">ATR 仓位法</td><td class="mono">信号强度加权</td></tr>
+          <tr><td>手续费假设</td><td class="mono">双边 0.03%</td><td class="mono">双边 0.02%</td><td class="mono">双边 0.15%</td><td class="mono">双边 0.02%</td><td class="mono">双边 0.03%</td></tr>
+          <tr><td>滑点假设</td><td class="mono">1 tick</td><td class="mono">2 ticks</td><td class="mono">0.1%</td><td class="mono">1 tick</td><td class="mono">1 tick</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="text-align:center;color:var(--text3);font-size:12px;margin-top:12px">* 参数为示例配置，实际交易需结合市场环境动态调整。</p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head fade-up">
+      <div class="num">05 / FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-up">
+        <div class="faq-q">青藤量化支持哪些市场品种？<span class="arrow">▼</span></div>
+        <div class="faq-a"><div class="faq-a-inner">当前支持 A 股（沪深京）、期货（上期所/大商所/郑商所/中金所）、ETF、可转债。外汇与加密货币品种正在规划中。行情数据通过腾讯主源 + 新浪备源双链路接入，保证数据稳定性。</div></div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">缠论分析的核心逻辑是什么？<span class="arrow">▼</span></div>
+        <div class="faq-a"><div class="faq-a-inner">缠论分析包含包含处理、分型识别、笔构建、线段划分、中枢识别五个核心步骤。我们严格遵循"间隔4标准笔"规则，中枢采用"三笔求交延伸"算法。在此基础上扩展了背驰检测（MACD面积对比）和三类买卖点自动识别，实现从结构分析到交易信号的完整链路。</div></div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">策略回测数据是真实的吗？<span class="arrow">▼</span></div>
+        <div class="faq-a"><div class="faq-a-inner">本页面展示的所有回测数据均为示例占位数据，仅用于展示产品功能与数据可视化效果，不代表任何真实业绩承诺。历史回测数据曾基于五品种期货（AG/MA/M/RB/SA）进行，但相关数据已于 2026-12-30 移除。如需真实回测，请联系团队获取。</div></div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">桌面终端支持哪些操作系统？<span class="arrow">▼</span></div>
+        <div class="faq-a"><div class="faq-a-inner">当前支持 Windows 10/11（64位）。macOS 版本正在开发中。桌面终端基于 Electron 构建，支持自动更新、托盘常驻、全局快捷键（Ctrl+Alt+Q 唤起窗口），离线可用。安装包通过 NSIS 打包，支持静默安装。</div></div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">如何接入实盘交易？<span class="arrow">▼</span></div>
+        <div class="faq-a"><div class="faq-a-inner">当前版本暂不支持实盘下单。项目定位为量化分析与信号生成工具，不直接对接券商交易接口。实盘接入需通过券商 API 或第三方交易网关，后续版本将提供条件单与网格策略等自动化交易功能。</div></div>
+      </div>
+      <div class="faq-item fade-up">
+        <div class="faq-q">数据安全与隐私如何保障？<span class="arrow">▼</span></div>
+        <div class="faq-a"><div class="faq-a-inner">平台通过 ISO 27001 信息安全管理体系认证与等保三级备案。用户数据本地存储，不上传云端。行情数据通过加密通道传输，API 密钥本地加密保存。桌面端支持单实例锁定，防止数据冲突。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3><span class="atom" style="width:22px;height:22px;display:inline-block;flex-shrink:0"><svg viewBox="0 0 32 32"><defs><radialGradient id="atomNuc2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1de9b6"/><stop offset="100%" stop-color="#00bfa5"/></radialGradient><filter id="atomGlow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#00d4aa" stroke-width="1" opacity=".18"/><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#00d4aa" stroke-width="1" opacity=".18" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#00d4aa" stroke-width="1" opacity=".18" transform="rotate(120 16 16)"/><g transform="rotate(0 16 16)"><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#1de9b6" stroke-width=".6" opacity=".12" stroke-dasharray="1.5 2.5"/><circle r="2" fill="#1de9b6" filter="url(#atomGlow2)"><animateMotion dur="5s" repeatCount="indefinite" path="M 2,16 A 14,5.5 0 1,1 30,16 A 14,5.5 0 1,1 2,16 Z"/></circle></g><g transform="rotate(60 16 16)"><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#1de9b6" stroke-width=".6" opacity=".12" stroke-dasharray="1.5 2.5"/><circle r="2" fill="#1de9b6" filter="url(#atomGlow2)"><animateMotion dur="7s" repeatCount="indefinite" path="M 2,16 A 14,5.5 0 1,1 30,16 A 14,5.5 0 1,1 2,16 Z"/></circle></g><g transform="rotate(120 16 16)"><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#1de9b6" stroke-width=".6" opacity=".12" stroke-dasharray="1.5 2.5"/><circle r="2" fill="#1de9b6" filter="url(#atomGlow2)"><animateMotion dur="9s" repeatCount="indefinite" path="M 2,16 A 14,5.5 0 1,1 30,16 A 14,5.5 0 1,1 2,16 Z"/></circle></g><circle cx="16" cy="16" r="3.5" fill="url(#atomNuc2)" filter="url(#atomGlow2)"><animate attributeName="r" values="3.5;4.2;3.5" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.85;1" dur="3s" repeatCount="indefinite"/></circle></svg></span> 青藤量化</h3>
+        <p>智能量化投资平台，融合缠论、ICT 与多因子模型，为专业投资者提供全链路量化分析工具。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#core-modules">功能展示</a></li>
+          <li><a href="#strategies">策略体系</a></li>
+          <li><a href="#performance">数据表现</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>资源</h4>
+        <ul>
+          <li><a href="#">规则库文档</a></li>
+          <li><a href="#">API 文档</a></li>
+          <li><a href="#">更新日志</a></li>
+          <li><a href="#">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>联系</h4>
+        <ul>
+          <li><a href="#">contact@qingteng.example</a></li>
+          <li><a href="#">微信群</a></li>
+          <li><a href="#">知乎专栏</a></li>
+          <li><a href="#">GitHub Issues</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="compliance">
+      <strong>合规声明：</strong>本页面所有展示数据均为示例占位数据，不构成任何投资建议或业绩承诺。量化投资存在风险，过往表现不代表未来收益。用户应基于自身风险承受能力独立做出投资决策。青藤量化不对因使用本页面信息而产生的任何投资损失承担责任。
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 青藤量化 QingTeng Quant · 保留所有权利</p>
+      <p>ICP备案号：京ICP备XXXXXXXX号 · 增值电信业务经营许可证</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== Nav Toggle =====
+document.getElementById('navToggle').onclick = () => {
+  document.getElementById('navLinks').classList.toggle('open');
+};
+
+// ===== Scroll Fade-in =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ===== Hero Time =====
+function updateTime() {
+  const d = new Date();
+  document.getElementById('dashTime').textContent =
+    d.toLocaleTimeString('zh-CN', { hour12: false });
+}
+setInterval(updateTime, 1000); updateTime();
+
+// ===== Hero Mini Chart =====
+const heroChart = echarts.init(document.getElementById('heroChart'));
+const heroDates = []; const heroVals = [];
+let base = 100;
+for (let i = 0; i < 60; i++) {
+  const d = new Date(); d.setDate(d.getDate() - (59 - i));
+  heroDates.push((d.getMonth()+1) + '/' + d.getDate());
+  base += (Math.random() - 0.42) * 1.8;
+  heroVals.push(+base.toFixed(2));
+}
+heroChart.setOption({
+  grid: { left: 0, right: 0, top: 8, bottom: 0 },
+  xAxis: { type: 'category', data: heroDates, show: false },
+  yAxis: { type: 'value', show: false },
+  series: [{
+    type: 'line', data: heroVals, smooth: true, symbol: 'none',
+    lineStyle: { width: 2, color: '#00d4aa' },
+    areaStyle: {
+      color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+        { offset: 0, color: 'rgba(0,212,170,.25)' },
+        { offset: 1, color: 'rgba(0,212,170,0)' }
+      ])
+    }
+  }]
+});
+
+// ===== Return Curve =====
+const chartReturn = echarts.init(document.getElementById('chartReturn'));
+const retDates = []; const retStrategy = []; const retBenchmark = [];
+let strat = 100, bench = 100;
+for (let i = 0; i < 120; i++) {
+  const d = new Date(2016, 0, 1); d.setMonth(d.getMonth() + i);
+  retDates.push(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'));
+  strat += (Math.random() - 0.38) * 2.5;
+  bench += (Math.random() - 0.42) * 1.2;
+  retStrategy.push(+strat.toFixed(2));
+  retBenchmark.push(+bench.toFixed(2));
+}
+chartReturn.setOption({
+  tooltip: { trigger: 'axis', backgroundColor: 'rgba(13,21,32,.95)', borderColor: 'rgba(0,212,170,.3)', textStyle: { color: '#e8f0f5', fontSize: 12 } },
+  legend: { data: ['策略净值', '基准净值'], textStyle: { color: '#8fa3b8', fontSize: 11 }, top: 0, right: 0 },
+  grid: { left: 40, right: 16, top: 36, bottom: 28 },
+  xAxis: { type: 'category', data: retDates, axisLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } }, axisLabel: { color: '#5a6f82', fontSize: 10, interval: 11 } },
+  yAxis: { type: 'value', scale: true, axisLine: { show: false }, splitLine: { lineStyle: { color: 'rgba(255,255,255,.04)' } }, axisLabel: { color: '#5a6f82', fontSize: 10 } },
+  series: [
+    { name: '策略净值', type: 'line', data: retStrategy, smooth: true, symbol: 'none',
+      lineStyle: { width: 2.5, color: '#00d4aa' },
+      areaStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(0,212,170,.15)'},{offset:1,color:'rgba(0,212,170,0)'}]) } },
+    { name: '基准净值', type: 'line', data: retBenchmark, smooth: true, symbol: 'none',
+      lineStyle: { width: 1.5, color: 'rgba(255,255,255,.25)', type: 'dashed' } }
+  ]
+});
+
+// ===== Drawdown Chart =====
+const chartDD = echarts.init(document.getElementById('chartDrawdown'));
+const ddDates = []; const ddVals = [];
+let peak = 100, cur = 100;
+for (let i = 0; i < 120; i++) {
+  const d = new Date(2016, 0, 1); d.setMonth(d.getMonth() + i);
+  ddDates.push(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'));
+  cur += (Math.random() - 0.42) * 2.8;
+  if (cur > peak) peak = cur;
+  ddVals.push(+((cur - peak) / peak * 100).toFixed(2));
+}
+chartDD.setOption({
+  tooltip: { trigger: 'axis', backgroundColor: 'rgba(13,21,32,.95)', borderColor: 'rgba(255,82,82,.3)', textStyle: { color: '#e8f0f5', fontSize: 12 }, formatter: p => p[0].axisValue + '<br/>回撤: ' + p[0].value + '%' },
+  grid: { left: 40, right: 16, top: 16, bottom: 28 },
+  xAxis: { type: 'category', data: ddDates, axisLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } }, axisLabel: { color: '#5a6f82', fontSize: 10, interval: 11 } },
+  yAxis: { type: 'value', axisLine: { show: false }, splitLine: { lineStyle: { color: 'rgba(255,255,255,.04)' } }, axisLabel: { color: '#5a6f82', fontSize: 10, formatter: '{value}%' } },
+  series: [{
+    type: 'line', data: ddVals, smooth: true, symbol: 'none',
+    lineStyle: { width: 2, color: '#ff5252' },
+    areaStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(255,82,82,.2)'},{offset:1,color:'rgba(255,82,82,.02)'}]) }
+  }]
+});
+
+// ===== Heatmap =====
+const chartHeat = echarts.init(document.getElementById('chartHeatmap'));
+const heatData = [];
+const months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+for (let y = 2016; y <= 2025; y++) {
+  for (let m = 0; m < 12; m++) {
+    const v = +(Math.random() * 8 - 3).toFixed(2);
+    heatData.push([m, y - 2016, v]);
+  }
+}
+chartHeat.setOption({
+  tooltip: { backgroundColor: 'rgba(13,21,32,.95)', borderColor: 'rgba(0,212,170,.3)', textStyle: { color: '#e8f0f5', fontSize: 12 }, formatter: p => months[p.value[0]] + ' ' + (2016 + p.value[1]) + '<br/>收益: ' + p.value[2] + '%' },
+  grid: { left: 50, right: 16, top: 16, bottom: 40 },
+  xAxis: { type: 'category', data: months, splitArea: { show: true }, axisLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } }, axisLabel: { color: '#5a6f82', fontSize: 10 } },
+  yAxis: { type: 'category', data: Array.from({length:10},(_,i)=>2016+i), splitArea: { show: true }, axisLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } }, axisLabel: { color: '#5a6f82', fontSize: 10 } },
+  visualMap: { min: -5, max: 6, calculable: true, orient: 'horizontal', left: 'center', bottom: 0, textStyle: { color: '#5a6f82', fontSize: 10 },
+    inRange: { color: ['#ff5252','#1a1a2e','#00d4aa'] } },
+  series: [{ type: 'heatmap', data: heatData, label: { show: false },
+    emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0,0,0,.5)' } } }]
+});
+
+// ===== Macro Indices（动态拉取真实数据） =====
+const macroChart = echarts.init(document.getElementById('macroChart'));
+const macroStatus = document.getElementById('macroStatus');
+const macroError = document.getElementById('macroError');
+const macroErrorText = document.getElementById('macroErrorText');
+const macroRefreshBtn = document.getElementById('macroRefresh');
+const fmtVal = (v, unit) => {
+  if (v == null) return '—';
+  const s = unit === '指数' ? v.toFixed(1) : v.toFixed(2);
+  return unit === '%' ? s + '%' : unit === '亿元' ? s + ' 亿元' : s;
+};
+// 变化值格式化：单位跟随指标（% / 指数点 / 亿元），不硬编码 pp
+const fmtChg = (v, unit) => (v == null ? '—' : (v >= 0 ? '+' : '') + (unit === '亿元' ? v.toFixed(0) : v.toFixed(2)) + (unit === '%' ? '%' : unit === '亿元' ? ' 亿元' : ''));
+
+async function loadMacro() {
+  macroRefreshBtn.disabled = true;
+  macroRefreshBtn.classList.add('spin');
+  macroStatus.textContent = '拉取中…';
+  macroStatus.classList.remove('err');
+  macroError.classList.remove('show');
+  try {
+    // 静态部署：直接 fetch 同源 macro-data.json（GitHub Actions 定时由 AKShare 更新）
+    // 本地预览：macro-api-server.mjs 提供同路径实时数据
+    const url = './macro-data.json?_t=' + Date.now();
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data.items || !data.items.length) throw new Error('数据文件为空');
+    renderMacro(data);
+    const t = new Date(data.updatedAt);
+    const srcNote = data.sources && data.sources.akshare === 'ok'
+      ? '（AKShare · 国家统计局/央行）'
+      : '（AKShare 部分接口异常）';
+    macroStatus.textContent = '已更新 ' + t.toLocaleTimeString('zh-CN', { hour12: false }) + srcNote;
+  } catch (e) {
+    macroStatus.textContent = '加载失败';
+    macroStatus.classList.add('err');
+    macroErrorText.textContent = '宏观数据加载失败：' + e.message + '。请稍后点击「刷新」重试。';
+    macroError.classList.add('show');
+    macroChart.clear();
+  } finally {
+    macroRefreshBtn.disabled = false;
+    macroRefreshBtn.classList.remove('spin');
+  }
+}
+
+function renderMacro(data) {
+  const rows = data.items.map(it => {
+    const momCls = it.mom == null ? '' : (it.mom >= 0 ? 'up' : 'down');
+    const yoyCls = it.yoy == null ? '' : (it.yoy >= 0 ? 'up' : 'down');
+    return `<tr><td>${it.name}<span class="sample-tag">${it.source}</span></td>` +
+      `<td class="val">${fmtVal(it.value, it.unit)}</td>` +
+      `<td class="${momCls}">${fmtChg(it.mom, it.unit)}</td>` +
+      `<td class="${yoyCls}">${fmtChg(it.yoy, it.unit)}</td></tr>`;
+  }).join('');
+  document.getElementById('macroTbody').innerHTML = rows;
+
+  // 图表：环比优先、否则同比；社融单位为亿元（量纲不同）不纳入柱状对比
+  const chartItems = data.items.filter(i => i.unit !== '亿元' && (i.mom != null || i.yoy != null));
+  const names = chartItems.map(i => i.name);
+  const chgVals = chartItems.map(i => i.mom != null ? i.mom : i.yoy);
+  macroChart.setOption({
+    title: { text: '环比 / 同比变化', left: 0, top: 0, textStyle: { color: '#8fa3b8', fontSize: 12, fontWeight: 600 } },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: 'rgba(13,21,32,.95)', borderColor: 'rgba(0,212,170,.3)', textStyle: { color: '#e8f0f5', fontSize: 12 } },
+    grid: { left: 90, right: 24, top: 40, bottom: 24 },
+    xAxis: { type: 'value', axisLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } }, axisLabel: { color: '#5a6f82', fontSize: 10 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,.05)' } } },
+    yAxis: { type: 'category', data: names, axisLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } }, axisLabel: { color: '#8fa3b8', fontSize: 11 } },
+    series: [{
+      type: 'bar', barWidth: 12, data: chgVals.map(v => ({
+        value: v,
+        itemStyle: { color: v >= 0 ? '#00d4aa' : '#ff5252', borderRadius: v >= 0 ? [0,3,3,0] : [3,0,0,3] }
+      })),
+      label: { show: true, position: 'right', color: '#8fa3b8', fontSize: 10, formatter: p => fmtChg(p.value, chartItems[p.dataIndex].unit) }
+    }]
+  }, true);
+}
+
+loadMacro(false);
+
+// ===== FAQ Toggle =====
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').onclick = () => item.classList.toggle('open');
+});
+
+// ===== Resize =====
+window.addEventListener('resize', () => {
+  [heroChart, chartReturn, chartDD, chartHeat, macroChart].forEach(c => c.resize());
+});
+</script>
+</body>
+</html>
