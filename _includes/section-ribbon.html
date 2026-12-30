@@ -1,25 +1,23 @@
 {% comment %}
   栏目丝带 —— 全局导航唯一常驻形态（Phase 1 §1 / Phase 2 §1.3）
   栏目 chip 横排；当前栏目 aria-current="page" + 沙金 + 点阵底
-  2026-12-31：旧文档站栏目（AIGC/Document/Novel/Real/Operate/Data/Manage/Share）页面已清空，
-  ribbon_order 收敛为现存栏目 + 笔记入口
+  数据源：_data/navigation.yml（与 docs-sidebar / 首页图谱 / page.html 序号同源）
+  2026-12-31：旧文档站栏目页面已清空，ribbon_order 收敛为现存栏目 + 笔记入口；
+  quant（青藤量化独立展示页 /quant/）作为栏目入口挂入
 {% endcomment %}
 
-{% assign ribbon_order = "notes, demo, guide, slides" | split: ", " %}
+{% assign sections = site.data.navigation.sections %}
 <nav class="section-ribbon" aria-label="栏目导航">
-  {% for key in ribbon_order %}
-    {% capture chip_url %}
-      {% if key == 'notes' %}{{ site.baseurl }}/{% elsif key == 'slides' %}{{ site.baseurl }}/slides.html{% else %}{{ site.baseurl }}/{{ key }}/{% endif %}
-    {% endcapture %}
+  {% for item in sections %}
     {% assign is_current = false %}
-    {% if page.path %}
+    {% if page.path and item.key != 'notes' %}
       {% assign page_dir = page.path | split: '/' | first %}
-      {% if page_dir == key %}{% assign is_current = true %}{% endif %}
-      {% if key == 'slides' and page.url == '/slides.html' %}{% assign is_current = true %}{% endif %}
-      {% if key == 'notes' and page.url == '/' %}{% assign is_current = true %}{% endif %}
+      {% if page_dir == item.key %}{% assign is_current = true %}{% endif %}
     {% endif %}
+    {% if item.key == 'notes' and page.url == '/' %}{% assign is_current = true %}{% endif %}
+    {% if item.url == '/slides.html' and page.url == '/slides.html' %}{% assign is_current = true %}{% endif %}
     <a class="ribbon__chip{% if is_current %} is-current{% endif %}"
-       href="{{ chip_url }}"
-       {% if is_current %}aria-current="page"{% endif %}>{{ key }}</a>
+       href="{{ site.baseurl }}{{ item.url }}"
+       {% if is_current %}aria-current="page"{% endif %}>{{ item.label }}</a>
   {% endfor %}
 </nav>

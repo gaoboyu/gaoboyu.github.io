@@ -14,9 +14,10 @@ layout: default
 	<h1 class="post-title">{{ page.title | escape }}</h1>
 
 	<div class="post__info">
+		{% comment %}作者页（/about/）已于 2026-12-31 前下线，署名不再链向死链{% endcomment %}
 		<div class="post__author">
 			<span>By</span>
-			<a href="{{ site.baseurl }}/about/" class="author-name">{{site.data.settings.author.name}}</a>
+			<span class="author-name">{{site.data.settings.author.name}}</span>
 		</div>
 
 		{% if page.tags.size >= 1 %}

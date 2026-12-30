@@ -18,6 +18,9 @@
 ├── Gemfile              # Ruby 依赖声明
 ├── index.html           # 首页（hero + Sections Atlas 图谱 + 最新文章杂志网格分页）
 ├── slides.md            # 幻灯片演示页（permalink /slides.html，scroll-snap 舞台）
+├── quant/               # 青藤量化展示页（独立静态站，/quant/，同源读取 macro-data.json）
+├── scripts/             # macro_fetch.py（AKShare 宏观数据抓取，供 Actions 定时调用）
+├── _data/navigation.yml # 栏目导航唯一数据源（丝带/抽屉/首页图谱/栏目序号同源）
 ├── _posts/              # 博客文章（layout: post，带 image/tags）
 ├── demo/                # 功能演示页
 ├── guide/               # 指南页
@@ -35,7 +38,9 @@
 
 > 2026-12-31：清空旧文档站栏目（AIGC / Document / Novel / Real / Operate /
 > Data / Manage / Share 共 17 个页面），站点收敛为「笔记（首页文章流）+
-> demo + guide + slides」四入口，栏目丝带导航与首页图谱已同步收缩。
+> demo + guide + slides」四栏目入口，另加 quant（青藤量化 `/quant/`）独立展示页入口，
+> 共 5 个 chip；栏目导航统一由 `_data/navigation.yml` 驱动，栏目丝带、移动端抽屉、
+> 首页图谱三处自动同步（新增栏目只需追加一项）。
 
 ## 构建与运行
 

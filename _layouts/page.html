@@ -12,10 +12,10 @@ layout: default
 {% endcomment %}
 
 {% assign section = page.path | split: '/' | first | split: '.' | first %}
-{% assign ribbon_order = "notes, demo, guide, slides" | split: ", " %}
+{% assign ribbon_sections = site.data.navigation.sections %}
 {% assign section_serial = 0 %}
-{% for key in ribbon_order %}
-	{% if key == section %}{% assign section_serial = forloop.index0 | plus: 1 %}{% endif %}
+{% for item in ribbon_sections %}
+	{% if item.key == section %}{% assign section_serial = forloop.index0 | plus: 1 %}{% endif %}
 {% endfor %}
 {% assign serial_label = section_serial | prepend: '0' %}
 

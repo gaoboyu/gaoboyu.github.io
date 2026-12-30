@@ -2,26 +2,26 @@
   移动端抽屉内容 —— 退役常驻侧栏后，抽屉改为「首页 + 栏目 chip 纵列」
   复用现有 .docs-sidebar 容器 + common.js 焦点陷阱 + scroll-lock + Esc 关闭 + resize>768 自动关
   Liquid 逻辑零 JS 依赖
-  2026-12-31：旧文档站栏目页面已清空，抽屉内仅保留现存栏目（首页 chip 已在上方）
+  数据源：_data/navigation.yml（跳过 notes —— 首页 chip 已在最上方单列）
+  2026-12-31：旧文档站栏目页面已清空，抽屉内保留现存栏目 + quant 入口
 {% endcomment %}
 
-{% assign ribbon_order = "demo, guide, slides" | split: ", " %}
+{% assign sections = site.data.navigation.sections %}
 <aside class="docs-sidebar" id="docs-sidebar" role="dialog" aria-modal="true" aria-label="栏目导航">
   <nav class="docs-nav" aria-label="栏目导航">
     <a class="docs-single docs-home" href="{{ site.baseurl }}/">首页</a>
-    {% for key in ribbon_order %}
-      {% capture chip_url %}
-        {% if key == 'slides' %}{{ site.baseurl }}/slides.html{% else %}{{ site.baseurl }}/{{ key }}/{% endif %}
-      {% endcapture %}
+    {% for item in sections %}
+      {% if item.key != 'notes' %}
       {% assign is_current = false %}
       {% if page.path %}
         {% assign page_dir = page.path | split: '/' | first %}
-        {% if page_dir == key %}{% assign is_current = true %}{% endif %}
-        {% if key == 'slides' and page.url == '/slides.html' %}{% assign is_current = true %}{% endif %}
+        {% if page_dir == item.key %}{% assign is_current = true %}{% endif %}
+        {% if item.url == '/slides.html' and page.url == '/slides.html' %}{% assign is_current = true %}{% endif %}
       {% endif %}
       <a class="docs-single{% if is_current %} is-active{% endif %}"
-         href="{{ chip_url }}"
-         {% if is_current %}aria-current="page"{% endif %}>{{ key }}</a>
+         href="{{ site.baseurl }}{{ item.url }}"
+         {% if is_current %}aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% endif %}
     {% endfor %}
   </nav>
 </aside>
