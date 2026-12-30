@@ -1,5 +1,1 @@
-
-User-agent:*
-Disallow:
-
-Sitemap: https://gaoboyu.gitee.io/sitemap.xml
+Sitemap: https://gaoboyu.github.io/sitemap.xml
