@@ -24,22 +24,31 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     transition: all .35s;
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, .15);
-    background: $white;
+    border: 1px solid $border-color;
+    border-radius: $global-radius;
+    background: $surface-color;
   }
 
   .next-link,
   .previous-link {
-    color: $dark;
-
+    color: $gray;
+    position: relative;
+    overflow: hidden;
+    // 流光边框 hover：边框渐变 + 微光晕
     &:hover {
-      color: $black;
+      color: $shimmer-gold;
+      border-color: transparent;
+      background:
+        linear-gradient($surface-color, $surface-color) padding-box,
+        $shimmer-gradient-static border-box;
+      box-shadow: 0 0 24px rgba(246, 177, 65, 0.18);
     }
   }
 
   .disabled {
-    color: $gray;
+    color: #5a5a5a;
     cursor: not-allowed;
+    opacity: 0.6;
   }
 
   .counter-box {
@@ -47,11 +56,16 @@
     a, span {
       padding: 0 5px;
       font-size: 15px;
-      color: $dark;
+      color: $gray;
+    }
+
+    a:hover {
+      color: $shimmer-gold;
     }
 
     .active-link {
       font-weight: 700;
+      @include shimmer-text($animated: false);
     }
   }
 

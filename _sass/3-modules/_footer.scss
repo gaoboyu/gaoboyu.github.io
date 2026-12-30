@@ -2,8 +2,20 @@
   position: relative;
   padding: 80px 0 40px;
   text-align: center;
-  border-top: 1px solid $light-gray;
-  background: #f5f5f5;
+  border-top: 1px solid $border-color;
+  background: $background-color;
+
+  // 顶部分隔线升级为静态流光细线
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $shimmer-gold 30%, $shimmer-violet 70%, transparent);
+    opacity: 0.6;
+  }
 
   .contact {
     margin-bottom: 15px;
@@ -11,9 +23,10 @@
 
   .copyright {
     a {
-      color: $dark;
+      color: $gray;
+      transition: color .35s ease;
       &:hover {
-        color: $brand-color;
+        @include shimmer-text($animated: false);
       }
     }
   }

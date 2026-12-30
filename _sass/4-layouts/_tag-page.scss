@@ -1,7 +1,9 @@
 .arhive-head {
   padding: 80px 0;
   margin-bottom: 40px;
-  background: #f5f5f5;
+  background: $surface-color;
+  border: 1px solid $border-color;
+  border-radius: $global-radius;
 
   .archive-title {
     text-align: center;
@@ -9,6 +11,7 @@
     
     span {
       font-weight: 700;
+      @include shimmer-text($animated: false);
     }
   }
 

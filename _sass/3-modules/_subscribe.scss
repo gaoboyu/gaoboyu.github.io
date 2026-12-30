@@ -29,11 +29,19 @@
       text-align: center;
       outline: none;
       border: none;
-      border-bottom: 3px solid $light-gray;
+      color: $white;
+      background: $surface-color;
+      border-bottom: 3px solid $border-color;
+      transition: border-color .35s ease;
+
+      &:focus {
+        border-image: $shimmer-gradient-static 1;
+        outline: none;
+      }
 
       &::placeholder {
         font-size: 18px;
-        color: $light-gray;
+        color: #7a7a7a;
       }
     }
 
@@ -45,13 +53,15 @@
       letter-spacing: 0.5px;
       border-radius: 30px;
       border: none;
-      background: $light-gray;
+      color: $black;
+      background: linear-gradient(110deg, #f6b141 0%, #ffe9b3 40%, #c79bff 70%, #f6b141 100%);
+      background-size: 200% auto;
       cursor: pointer;
       transition: all .35s;
 
       &:hover {
-        color: $white;
-        background: $dark;
+        background-position: right center;
+        box-shadow: 0 0 24px rgba(246, 177, 65, 0.3);
       }
     }
   }

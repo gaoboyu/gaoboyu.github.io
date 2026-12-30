@@ -12,7 +12,9 @@
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    background-color: $light-gray;
+    background-color: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: $global-radius;
     &:hover {
       opacity: 0.9;
     }
@@ -31,14 +33,26 @@
     margin-left: -10%;
     z-index: 1;
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.98);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    background: $surface-color;
+    border: 1px solid $border-color;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+    transition: border-color .35s ease, box-shadow .35s ease;
+
+    // 卡片 hover：流光描边浮现 + 金色微光晕
+    &:hover {
+      border-color: transparent;
+      background:
+        linear-gradient($surface-color, $surface-color) padding-box,
+        $shimmer-gradient-static border-box;
+      box-shadow: 0 0 30px rgba(246, 177, 65, 0.12);
+    }
 
     .article__tag {
       font-size: 12px;
       letter-spacing: 0.5px;
       font-weight: 700;
       text-transform: uppercase;
+      @include shimmer-text($animated: false);
     }
 
     .article__title {
@@ -46,9 +60,9 @@
       font-size: 30px;
       
       a {
-        color: $dark;
+        color: $white;
         &:hover {
-          color: $black;
+          @include shimmer-text($animated: false);
         }
       }
     }
@@ -57,6 +71,7 @@
       margin-bottom: 20px;
       font-size: 16px;
       line-height: 26px;
+      color: $text-color;
     }
 
     .article__meta {
@@ -79,9 +94,11 @@
         text-transform: uppercase;
         border-bottom: 1px solid transparent;
         color: $gray;
+        transition: color .35s ease, border-image .35s ease;
         &:hover {
-          color: $dark;
-          border-color: $brand-color;
+          color: $shimmer-gold;
+          border-image: $shimmer-gradient-static 1;
+          border-bottom: 1px solid transparent;
         }
       }
     }

@@ -9,12 +9,12 @@
     bottom: 0;
     left: 0;
     z-index: 10;
-    background-color: rgba(17,17,17,0.7);
+    background-color: rgba(0, 0, 0, 0.75);
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
     transition: all 0.5s ease;
-    
+
     @media only screen and (max-width: $desktop) {
       &.is-visible {
         opacity: 1;
@@ -29,18 +29,19 @@
   top: 50%;
   left: 0;
   transform: translateY(-50%);
-  
+
   .logo__link {
     font-size: 30px;
     font-weight: 700;
     letter-spacing: 0.5px;
-    color: $dark;
+    color: $white;
     text-decoration: none;
+    @include shimmer-text($animated: true);
     &:hover {
-      color: $black;
+      color: transparent;
     }
   }
-  
+
   .logo__image {
     max-height: 50px;
   }
@@ -58,7 +59,7 @@
     text-align: right;
     cursor: pointer;
     &:hover {
-      color: $black;
+      color: $white;
     }
   }
 
@@ -68,7 +69,7 @@
 
   .nav__list {
     white-space: nowrap;
-    
+
     .nav__item {
       display: inline-block;
 
@@ -79,9 +80,28 @@
         font-weight: 700;
         letter-spacing: 0.5px;
         text-transform: uppercase;
-        color: $dark;
+        color: $gray;
+        @include shimmer-focus-ring;
+        position: relative;
+        // 流光下划线：默认宽度 0，hover 时展开
+        &::after {
+          content: "";
+          position: absolute;
+          left: 30px;
+          right: 30px;
+          bottom: 4px;
+          height: 2px;
+          background-image: $shimmer-gradient-static;
+          background-size: 200% auto;
+          transform: scaleX(0);
+          transition: transform .35s ease;
+        }
         &:hover {
-          color: $black;
+          color: $white;
+          &::after {
+            transform: scaleX(1);
+            animation: shimmer-sweep $shimmer-speed linear infinite;
+          }
         }
       }
     }
@@ -99,7 +119,8 @@
     height: 100vh;
     padding: 40px 30px 30px;
     transition: right 0.5s cubic-bezier(0.7, 0.4, 0, 1);
-    background: $white;
+    background: $surface-color;
+    border-left: 1px solid $border-color;
     &.is-open {
       right: 0;
     }
@@ -114,7 +135,7 @@
       padding-bottom: 7px;
       margin-bottom: 10px;
       color: $gray;
-      border-bottom: 1px solid $light-gray;
+      border-bottom: 1px solid $border-color;
     }
 
     .nav__list {
@@ -131,22 +152,23 @@
   right: 0;
   transform: translateY(-50%);
   font-size: 21px;
-  
+
   .nav__icon {
-    color: $dark;
+    color: $gray;
     cursor: pointer;
+    transition: color .35s ease;
     &:hover {
-      color: $black;
+      color: $shimmer-gold;
     }
   }
-  
+
   .nav__icon-menu {
     display: none;
     margin-right: 10px;
     &:hover {
-      color: $black;
+      color: $shimmer-gold;
     }
-    
+
     @media only screen and (max-width: $desktop) {
       display: inline-block;
     }

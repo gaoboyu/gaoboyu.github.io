@@ -1,0 +1,88 @@
+// *****************
+// Shimmer Effects — 流光视觉语言核心
+// 设计原则：默认静默（保证可读性），hover/焦点时才启动扫光；
+// prefers-reduced-motion 下全部动画停用。
+// *****************
+
+// 扫光动画：渐变带沿水平方向循环移动
+@keyframes shimmer-sweep {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+// 边框流光：亮度呼吸（通过 filter 实现，不改布局）
+@keyframes shimmer-glow {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.35); }
+}
+
+// 流光文字：渐变裁切到文字，背景放大 200% 供扫光移动
+// $animated: false 时为静态渐变（默认），true 时 hover 触发扫光
+@mixin shimmer-text($animated: false) {
+  background: $shimmer-gradient-static;
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent; // 保险：防止个别浏览器 text-fill 失效后露出黑字
+
+  @if $animated {
+    transition: background-position .6s ease;
+    &:hover {
+      animation: shimmer-sweep $shimmer-speed linear infinite;
+    }
+  }
+}
+
+// 流光底边线：用于链接 hover 时的流光下划线
+@mixin shimmer-underline($height: 1px) {
+  background-image: $shimmer-gradient-static;
+  background-repeat: no-repeat;
+  background-size: 100% $height;
+  background-position: 0 100%;
+}
+
+// 流光边框容器：双层实现（外层渐变做边，内层留 padding 露出边）
+// 用法：元素自身设 border: transparent + background-clip 双层
+@mixin shimmer-border($width: 1px, $radius: 3px) {
+  position: relative;
+  border: $width solid transparent;
+  border-radius: $radius;
+  background:
+    linear-gradient($surface-color, $surface-color) padding-box,
+    $shimmer-gradient-static border-box;
+}
+
+// hover 时显示流光边框（默认显示暗边框，不抢视线）
+@mixin shimmer-border-hover($width: 1px, $radius: 3px) {
+  border: $width solid $border-color;
+  border-radius: $radius;
+  transition: border-color .35s ease, box-shadow .35s ease;
+
+  &:hover {
+    border-color: transparent;
+    background:
+      linear-gradient($surface-color-raised, $surface-color-raised) padding-box,
+      $shimmer-gradient-static border-box;
+    box-shadow: 0 0 24px rgba(246, 177, 65, 0.18);
+  }
+}
+
+// 焦点可见性：键盘导航时的流光描边（无障碍）
+@mixin shimmer-focus-ring {
+  &:focus-visible {
+    outline: 2px solid $shimmer-gold;
+    outline-offset: 2px;
+  }
+}
+
+// 减少动态效果偏好：停用所有扫光动画（保留静态渐变）
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

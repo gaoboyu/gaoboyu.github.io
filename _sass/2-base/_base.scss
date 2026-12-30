@@ -2,6 +2,11 @@
   box-sizing: border-box;
 }
 
+html {
+  background-color: $background-color;
+  color-scheme: dark; // 原生滚动条/表单控件跟随暗色
+}
+
 body {
   font-family: $base-font-family;
   font-size: $base-font-size;
@@ -17,18 +22,18 @@ body {
 			border-color: #e02f40;
 		}
 		&:required:valid {
-			border-color: #34a74e;
+			border-color: #3fae5c;
 		}
 	}
 }
 
 ::placeholder {
-	color: #666;
+	color: #7a7a7a;
 }
 
 *::selection {
-  color: $white;
-  background-color: $dark;
+  color: $black;
+  background-color: $shimmer-gold;
 }
 
 h1,
@@ -40,6 +45,7 @@ h6 {
   font-family: $heading-font-family;
   line-height: initial;
   letter-spacing: 0.5px;
+  color: $heading-font-color;
 }
 
 h1 {
@@ -73,7 +79,8 @@ blockquote {
   letter-spacing: 0.5px;
   font-style: normal;
   text-align: center;
-  
+  color: $white;
+
   @media only screen and (max-width: $tablet) {
     margin: 30px 0;
     font-size: 24px;
@@ -89,6 +96,9 @@ pre {
   white-space: pre-wrap;
   word-wrap: break-word;
   word-break: break-all;
+  background: $surface-color;
+  border: 1px solid $border-color;
+  border-radius: $global-radius;
 }
 
 img,
@@ -110,11 +120,12 @@ a {
     text-decoration: none;
     color: $link-color;
     transition: $global-transition;
+    @include shimmer-focus-ring;
     &:hover {
-      color: darken($link-color, 10%);
+      color: $link-color-hover;
     }
     &:active {
-      color: darken($link-color, 20%);
+      color: $shimmer-violet;
     }
 }
 
@@ -123,5 +134,21 @@ hr {
   height: 1px;
   margin: 40px 0;
   border: 0;
-  background: $light-gray;
+  background: linear-gradient(90deg, transparent, $shimmer-gold 30%, $shimmer-violet 70%, transparent);
+}
+
+// 暗色滚动条：暗轨 + 金把手
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: $background-color;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 5px;
+  &:hover {
+    background: $shimmer-gold;
+  }
 }

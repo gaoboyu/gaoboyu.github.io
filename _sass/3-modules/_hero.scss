@@ -1,7 +1,9 @@
 .hero {
   padding: 80px 0;
   margin-bottom: 80px;
-  background: #f5f5f5;
+  background: $surface-color;
+  border: 1px solid $border-color;
+  border-radius: $global-radius;
 
   .last-item {
     display: flex;
@@ -17,12 +19,18 @@
     .hero__title {
       font-size: 38px;
       font-weight: normal;
+      @include shimmer-text($animated: false);
+      // 静态流光标题（不常亮动画），hover 时扫光
+      &:hover {
+        animation: shimmer-sweep $shimmer-speed linear infinite;
+      }
     }
 
     .hero__subtitle {
       font-size: 18px;
       line-height: 32px;
       letter-spacing: 0.5px;
+      color: $text-color;
     }
 
     .hero__social {
@@ -31,13 +39,14 @@
 
     .hero__social-title {
       font-weight: 700;
+      color: $white;
     }
 
   }
 
   .hero__image {
     img {
-      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+      box-shadow: 0 0 30px rgba(246, 177, 65, 0.15);
     }
   }
 

@@ -15,12 +15,14 @@
     top: 50%;
     transform: translateY(-50%); 
     height: 1px;
-    background: $light-gray;
+    background: linear-gradient(90deg, transparent, $shimmer-gold);
+    opacity: 0.5;
   }
 
   &:after {
     width: calc(50% - 90px);
     left: 0;
+    transform: translateY(-50%) scaleX(-1); // 左侧线：渐变从中线向外淡出
   }
 
   &:before {

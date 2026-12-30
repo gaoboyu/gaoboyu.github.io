@@ -7,17 +7,23 @@
   height: 35px;
   text-align: center;
   line-height: 35px;
-	background-color: $dark;
-	color: $white;
+	background-color: $surface-color-raised;
+  border: 1px solid $border-color;
+	color: $gray;
 	cursor: pointer;
 	transition: all .25s ease;
-  
+
   &.is-active {
     right: 40px;
   }
 
   &:hover {
-    background-color: $black;
+    color: $shimmer-gold;
+    border-color: transparent;
+    background:
+      linear-gradient($surface-color-raised, $surface-color-raised) padding-box,
+      $shimmer-gradient-static border-box;
+    box-shadow: 0 0 18px rgba(246, 177, 65, 0.25);
   }
 
 }
