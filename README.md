@@ -55,12 +55,11 @@ Windows 下可直接双击 `_build.bat` / `_start.bat`。
 ## 部署
 
 推送到 `master` 分支后，`.github/workflows/deploy-docs.yml`
-自动构建并把产物提交到 `gh-pages` 分支。
+自动构建并把产物提交到 `gh-pages` 分支；GitHub Pages 以
+**Deploy from a branch → gh-pages → / (root)** 模式发布到 https://gaoboyu.github.io。
 
-**首次需手动配置一次 GitHub Pages**（仓库 Settings → Pages）：
-
-- Build and deployment → Source 选 **Deploy from a branch**
-- Branch 选 **gh-pages**，Directory 选 **/ (root)**
-- 保存后站点即上线：https://gaoboyu.github.io
-
-此后每次推送 master，CI 重建 gh-pages，Pages 自动生效。
+> 已知问题：peaceiris/actions-gh-pages 的 force-push 偶发不触发 Pages 重建
+> （部署记录无新条目、线上仍是旧内容）。若推送后线上未更新，向 `gh-pages`
+> 推一个空 commit 即可手动触发：
+> `git push origin gh-pages`（在 gh-pages 分支上 `git commit --allow-empty`）。
+> 实测 2026-12-30 有效。
