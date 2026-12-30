@@ -17,7 +17,6 @@
 ├── _data/settings.yml   # 主题设置（站名、作者、社交链接、Disqus 等）
 ├── Gemfile              # Ruby 依赖声明
 ├── index.html           # 首页（hero + 最新文章分页列表）
-├── Me.md                # 简历页
 ├── _posts/              # 博客文章（layout: post，带 image/tags）
 ├── AIGC/                # AIGC 分区索引
 ├── Document/            # 产品笔记分区

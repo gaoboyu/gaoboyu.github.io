@@ -8,7 +8,7 @@
 
 {% assign docs_pages = site.pages | where_exp: "p", "p.layout == 'page' and p.name != '404.html'" | sort: "path" %}
 {% assign docs_groups = docs_pages | group_by_exp: "p", "p.path | split: '/' | first | split: '.' | first" %}
-{% assign docs_order = "Me, AIGC, Document, Novel, demo, guide, Real, Operate, Data, Manage, Share, slides" | split: ", " %}
+{% assign docs_order = "AIGC, Document, Novel, demo, guide, Real, Operate, Data, Manage, Share, slides" | split: ", " %}
 <aside class="docs-sidebar" id="docs-sidebar">
   <nav class="docs-nav" aria-label="文档目录">
     {% for key in docs_order %}
