@@ -264,6 +264,11 @@
   }
 }
 
+// col-4 容器内两张 compact 纵向堆叠的间距（首页杂志网格右侧栏）
+.folio-grid .col .card--compact + .card--compact {
+  margin-top: $space-s;
+}
+
 // mid：col-6，封面 16:10 卡内，衬线 20px，摘要 2 行，仅日期，hover 上浮 2px
 .card--mid {
   &:hover {

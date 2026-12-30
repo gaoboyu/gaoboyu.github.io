@@ -30,17 +30,17 @@ layout: default
 		</div>
 		{% endif %}
 
-		{% if card_count >= 2 %}
-		{% assign p1 = cards[1] %}
+		{% if card_count >= 2 or card_count >= 3 %}
 		<div class="col col-4">
+			{% if card_count >= 2 %}
+			{% assign p1 = cards[1] %}
 			{% include article-content.html p=p1 card="compact" %}
-		</div>
-		{% endif %}
+			{% endif %}
 
-		{% if card_count >= 3 %}
-		{% assign p2 = cards[2] %}
-		<div class="col col-4">
+			{% if card_count >= 3 %}
+			{% assign p2 = cards[2] %}
 			{% include article-content.html p=p2 card="compact" %}
+			{% endif %}
 		</div>
 		{% endif %}
 
