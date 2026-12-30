@@ -1,28 +1,33 @@
 # 野美笔记
 
-个人博客站点，由 VuePress (vuepress-theme-hope) 迁移至 Jekyll。
+个人博客站点，由 VuePress (vuepress-theme-hope) 迁移至 Jekyll，主题使用 [Zolan](https://github.com/artemsheludko/zolan)（极简个人博客主题，MIT 协议）。
 
 ## 技术栈
 
 - **静态站点生成器**：Jekyll 4.x
-- **主题**：minima 2.5
+- **主题**：Zolan（`_layouts/` + `_includes/` + `_sass/` + `js/`，自带布局与样式）
 - **Markdown 引擎**：kramdown (GFM input)
 - **依赖管理**：Bundler（Gemfile）
+- **插件**：jekyll-feed、jekyll-sitemap、jekyll-paginate（首页分页）、jekyll-tagging（标签页）
 
 ## 目录结构
 
 ```
-├── _config.yml          # 站点配置
+├── _config.yml          # 站点配置（permalink: pretty、分页、标签页）
+├── _data/settings.yml   # 主题设置（站名、作者、社交链接、Disqus 等）
 ├── Gemfile              # Ruby 依赖声明
-├── index.md             # 首页（layout: home）
+├── index.html           # 首页（hero + 最新文章分页列表）
 ├── Me.md                # 简历页
-├── _posts/              # 博客文章（layout: post，带日期）
+├── _posts/              # 博客文章（layout: post，带 image/tags）
 ├── AIGC/                # AIGC 分区索引
 ├── Document/            # 产品笔记分区
 ├── Novel/               # 小说分区
 ├── demo/                # 功能演示页
 ├── guide/               # 指南页
-├── assets/              # 静态资源（图标、插图、示例图片）
+├── images/              # 文章封面图与 logo（主题引用 /images/）
+├── js/                  # 主题脚本（搜索、instafeed 等）
+├── search.json          # 站内搜索数据
+├── 404.html             # 404 页
 ├── favicon.ico / logo.svg / logo.png
 ├── _build.bat           # 构建脚本
 └── _start.bat           # 本地预览脚本
@@ -39,6 +44,13 @@ bundle exec jekyll serve     # 本地预览 http://localhost:4000
 ```
 
 Windows 下可直接双击 `_build.bat` / `_start.bat`。
+
+## 常用定制
+
+- 站名 / 作者 / 简介 / 社交链接：编辑 `_data/settings.yml`
+- 文章封面与标签：文章 front matter 的 `image`（放 `images/`）与 `tags`
+- Disqus 评论：`_data/settings.yml` 的 `disqus-identifier`
+- 分页数量：`_config.yml` 的 `paginate`
 
 ## 部署
 

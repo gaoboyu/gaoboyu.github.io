@@ -1,5 +1,4 @@
-# 野美笔记 —— Jekyll 站点配置
-# 从 VuePress (vuepress-theme-hope) 迁移而来
+# 野美笔记 —— Jekyll 站点配置（Zolan 主题）
 
 title: 野美笔记
 description: 仅在这里书写我的片面之言而已
@@ -9,39 +8,42 @@ email: boyu.gao@qq.com
 url: https://gaoboyu.github.io
 baseurl: ""
 
-# 主题与 Markdown 引擎
-theme: minima
 markdown: kramdown
+permalink: pretty
 
-# 插件（jekyll、minima 已含在 Gemfile 中）
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+  - jekyll-paginate
+  - jekyll/tagging
 
-# 站点 Logo（minima 头部）
-logo: /assets/logo.svg
+# 分页
+paginate: 5
+paginate_path: "/page/:num"
 
-# 摘要分隔符（与 VuePress 的 <!-- more --> 一致）
+# 标签页
+tag_page_dir: tag
+tag_page_layout: tag_page
+tag_permalink_style: pretty
+
+# 摘要分隔符
 excerpt_separator: "\n<!-- more -->\n"
 
-# 排除项
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
-  - package.json
-  - package-lock.json
-  - node_modules/
-  - src/
   - vendor/
   - .bundle/
   - .jekyll-cache/
   - .github/
   - _build.bat
-  - _deploy.bat
   - _start.bat
 
-# kramdown 选项
+sass:
+  sass_dir: _sass
+  style: compressed
+
 kramdown:
   show_warnings: false
   input: GFM
