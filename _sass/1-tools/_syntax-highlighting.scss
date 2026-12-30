@@ -1,73 +1,73 @@
 /*
-  Syntax Highlighting — Shimmer Noir (One Dark palette on black)
+  Syntax Highlighting — Dot Matrix（暖近黑 + 沙金点阵编辑风）
 */
 
 .highlight {
-  background: $surface-color;
-  border: 1px solid $border-color;
+  background: #0d0b09;
+  border: 1px solid $line-strong;
   border-radius: $global-radius;
 
   .highlighter-rouge & {
-    background: $surface-color;
+    background: #0d0b09;
   }
 
-  .c     { color: #7f848e; font-style: italic } // Comment
-  .err   { color: #f97583; background-color: rgba(224, 47, 64, 0.15) } // Error
-  .k     { color: #c678dd; font-weight: bold } // Keyword
+  .c     { color: #8a8073; font-style: italic } // Comment
+  .err   { color: #e06c75; background-color: rgba(224, 108, 117, 0.15) } // Error
+  .k     { color: #d8c49c; font-weight: 700 } // Keyword
   .o     { color: #abb2bf; font-weight: bold } // Operator
-  .cm    { color: #7f848e; font-style: italic } // Comment.Multiline
+  .cm    { color: #8a8073; font-style: italic } // Comment.Multiline
   .cp    { color: #9da5b4; font-weight: bold } // Comment.Preproc
-  .c1    { color: #7f848e; font-style: italic } // Comment.Single
+  .c1    { color: #8a8073; font-style: italic } // Comment.Single
   .cs    { color: #9da5b4; font-weight: bold; font-style: italic } // Comment.Special
   .gd    { color: #e06c75; background-color: rgba(224, 108, 117, 0.15) } // Generic.Deleted
   .gd .x { color: #e06c75; background-color: rgba(224, 108, 117, 0.25) } // Generic.Deleted.Specific
   .ge    { font-style: italic } // Generic.Emph
-  .gr    { color: #f97583 } // Generic.Error
-  .gh    { color: #e5c07b } // Generic.Heading
-  .gi    { color: #98c379; background-color: rgba(152, 195, 121, 0.15) } // Generic.Inserted
-  .gi .x { color: #98c379; background-color: rgba(152, 195, 121, 0.25) } // Generic.Inserted.Specific
-  .go    { color: #7f848e } // Generic.Output
+  .gr    { color: #e06c75 } // Generic.Error
+  .gh    { color: #d8c49c } // Generic.Heading
+  .gi    { color: #9fb0a8; background-color: rgba(159, 176, 168, 0.15) } // Generic.Inserted
+  .gi .x { color: #9fb0a8; background-color: rgba(159, 176, 168, 0.25) } // Generic.Inserted.Specific
+  .go    { color: #8a8073 } // Generic.Output
   .gp    { color: #abb2bf } // Generic.Prompt
   .gs    { font-weight: bold } // Generic.Strong
-  .gu    { color: #e5c07b } // Generic.Subheading
-  .gt    { color: #f97583 } // Generic.Traceback
-  .kc    { color: #c678dd; font-weight: bold } // Keyword.Constant
-  .kd    { color: #c678dd; font-weight: bold } // Keyword.Declaration
-  .kp    { color: #c678dd; font-weight: bold } // Keyword.Pseudo
-  .kr    { color: #c678dd; font-weight: bold } // Keyword.Reserved
-  .kt    { color: #e5c07b; font-weight: bold } // Keyword.Type
-  .m     { color: #d19a66 } // Literal.Number
-  .s     { color: #98c379 } // Literal.String
-  .na    { color: #d19a66 } // Name.Attribute
-  .nb    { color: #61afef } // Name.Builtin
-  .nc    { color: #e5c07b; font-weight: bold } // Name.Class
-  .no    { color: #d19a66 } // Name.Constant
-  .ni    { color: #c79bff } // Name.Entity
-  .ne    { color: #f97583; font-weight: bold } // Name.Exception
-  .nf    { color: #61afef; font-weight: bold } // Name.Function
+  .gu    { color: #d8c49c } // Generic.Subheading
+  .gt    { color: #e06c75 } // Generic.Traceback
+  .kc    { color: #d8c49c; font-weight: 700 } // Keyword.Constant
+  .kd    { color: #d8c49c; font-weight: 700 } // Keyword.Declaration
+  .kp    { color: #d8c49c; font-weight: 700 } // Keyword.Pseudo
+  .kr    { color: #d8c49c; font-weight: 700 } // Keyword.Reserved
+  .kt    { color: #d8c49c; font-weight: 700 } // Keyword.Type
+  .m     { color: #c9a86a } // Literal.Number
+  .s     { color: #9fb0a8 } // Literal.String
+  .na    { color: #c9a86a } // Name.Attribute
+  .nb    { color: #8fa3c9 } // Name.Builtin
+  .nc    { color: #d8c49c; font-weight: bold } // Name.Class
+  .no    { color: #c9a86a } // Name.Constant
+  .ni    { color: #b08d7a } // Name.Entity
+  .ne    { color: #e06c75; font-weight: bold } // Name.Exception
+  .nf    { color: #8fa3c9; font-weight: bold } // Name.Function
   .nn    { color: #abb2bf } // Name.Namespace
   .nt    { color: #e06c75 } // Name.Tag
   .nv    { color: #e06c75 } // Name.Variable
-  .ow    { color: #c678dd; font-weight: bold } // Operator.Word
+  .ow    { color: #d8c49c; font-weight: bold } // Operator.Word
   .w     { color: #5c6370 } // Text.Whitespace
-  .mf    { color: #d19a66 } // Literal.Number.Float
-  .mh    { color: #d19a66 } // Literal.Number.Hex
-  .mi    { color: #d19a66 } // Literal.Number.Integer
-  .mo    { color: #d19a66 } // Literal.Number.Oct
-  .sb    { color: #98c379 } // Literal.String.Backtick
-  .sc    { color: #98c379 } // Literal.String.Char
-  .sd    { color: #98c379 } // Literal.String.Doc
-  .s2    { color: #98c379 } // Literal.String.Double
-  .se    { color: #f6b141 } // Literal.String.Escape（流光金点缀）
-  .sh    { color: #98c379 } // Literal.String.Heredoc
-  .si    { color: #f6b141 } // Literal.String.Interpol
-  .sx    { color: #98c379 } // Literal.String.Other
+  .mf    { color: #c9a86a } // Literal.Number.Float
+  .mh    { color: #c9a86a } // Literal.Number.Hex
+  .mi    { color: #c9a86a } // Literal.Number.Integer
+  .mo    { color: #c9a86a } // Literal.Number.Oct
+  .sb    { color: #9fb0a8 } // Literal.String.Backtick
+  .sc    { color: #9fb0a8 } // Literal.String.Char
+  .sd    { color: #9fb0a8 } // Literal.String.Doc
+  .s2    { color: #9fb0a8 } // Literal.String.Double
+  .se    { color: #c9a86a } // Literal.String.Escape（沙金点缀）
+  .sh    { color: #9fb0a8 } // Literal.String.Heredoc
+  .si    { color: #c9a86a } // Literal.String.Interpol
+  .sx    { color: #9fb0a8 } // Literal.String.Other
   .sr    { color: #56b6c2 } // Literal.String.Regex
-  .s1    { color: #98c379 } // Literal.String.Single
-  .ss    { color: #c79bff } // Literal.String.Symbol
+  .s1    { color: #9fb0a8 } // Literal.String.Single
+  .ss    { color: #b08d7a } // Literal.String.Symbol
   .bp    { color: #abb2bf } // Name.Builtin.Pseudo
   .vc    { color: #e06c75 } // Name.Variable.Class
   .vg    { color: #e06c75 } // Name.Variable.Global
   .vi    { color: #e06c75 } // Name.Variable.Instance
-  .il    { color: #d19a66 } // Literal.Number.Integer.Long
+  .il    { color: #c9a86a } // Literal.Number.Integer.Long
 }

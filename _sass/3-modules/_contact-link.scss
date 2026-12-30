@@ -7,8 +7,9 @@
       a {
         font-size: 18px;
         color: $gray;
+        transition: color .35s ease;
         &:hover {
-          color: $dark;
+          color: $sand-bright;
         }
       }
     }

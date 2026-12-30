@@ -1,7 +1,11 @@
 ---
 layout: default
 ---
+
 {% include hero.html %}
+
+<!-- 点阵带：hero ↔ 文章流主轴缝（48px，dot-field 24px） -->
+<div class="dot-band" aria-hidden="true"></div>
 
 <div class="container">
 	<div class="row">
@@ -13,13 +17,102 @@ layout: default
 	</div>
 </div>
 
-<div class="container">
+<div class="container folio-grid">
 	<div class="row">
-	{% if site.posts.size > 0 %}
-		{% for post in paginator.posts %}
-			{% include article-content.html %}
+	{% if paginator.posts.size > 0 %}
+		{% assign cards = paginator.posts %}
+		{% assign card_count = cards | size %}
+
+		{% if card_count >= 1 %}
+		{% assign p0 = cards[0] %}
+		<div class="col col-8">
+			{% include article-content.html p=p0 card="featured" %}
+		</div>
+		{% endif %}
+
+		{% if card_count >= 2 %}
+		{% assign p1 = cards[1] %}
+		<div class="col col-4">
+			{% include article-content.html p=p1 card="compact" %}
+		</div>
+		{% endif %}
+
+		{% if card_count >= 3 %}
+		{% assign p2 = cards[2] %}
+		<div class="col col-4">
+			{% include article-content.html p=p2 card="compact" %}
+		</div>
+		{% endif %}
+
+		{% if card_count >= 4 %}
+		{% assign p3 = cards[3] %}
+		<div class="col col-6">
+			{% include article-content.html p=p3 card="mid" %}
+		</div>
+		{% endif %}
+
+		{% if card_count >= 5 %}
+		{% assign p4 = cards[4] %}
+		<div class="col col-6">
+			{% include article-content.html p=p4 card="mid" %}
+		</div>
+		{% endif %}
+
+		{% if card_count >= 6 %}
+		{% assign p5 = cards[5] %}
+		<div class="col col-12">
+			{% include article-content.html p=p5 card="row" %}
+		</div>
+		{% endif %}
+
+		{% for post in cards %}
+		{% unless forloop.index <= 6 %}
+		<div class="col col-12">
+			{% include article-content.html p=post card="mid" %}
+		</div>
+		{% endunless %}
 		{% endfor %}
 	{% endif %}
 	</div>
 </div>
+
+<!-- 点阵带：文章流 ↔ 图谱 -->
+<div class="dot-band" aria-hidden="true"></div>
+
+<!-- 栏目图谱 SECTIONS ATLAS：全局目录（Phase 2 §1.2-2） -->
+<section class="atlas" aria-label="栏目图谱">
+	<div class="container">
+		<div class="row">
+			<div class="col col-12">
+				<h4 class="lates-title">Sections Atlas</h4>
+				<p class="atlas__hint">点击进入栏目档案</p>
+			</div>
+		</div>
+	</div>
+	<div class="container atlas__grid">
+		{% assign ribbon_order = "AIGC, Document, Novel, demo, guide, Real, Operate, Data, Manage, Share, slides" | split: ", " %}
+		{% for key in ribbon_order %}
+			{% capture chip_url %}
+				{% if key == 'slides' %}{{ site.baseurl }}/slides.html{% else %}{{ site.baseurl }}/{{ key }}/{% endif %}
+			{% endcapture %}
+			{% assign page_count = 0 %}
+			{% assign serial = forloop.index0 | plus: 1 %}
+			{% if serial < 10 %}{% assign serial_label = serial | prepend: '0' %}{% else %}{% assign serial_label = serial %}{% endif %}
+			{% for p in site.pages %}
+				{% if p.layout == 'page' and p.name != '404.html' %}
+					{% assign p_dir = p.path | split: '/' | first | split: '.' | first %}
+					{% if p_dir == key %}{% assign page_count = page_count | plus: 1 %}{% endif %}
+				{% endif %}
+			{% endfor %}
+			<a class="atlas__cell" href="{{ chip_url }}" aria-label="栏目 {{ key }}，{{ page_count }} 篇">
+				<span class="atlas__serial">{{ serial_label }}</span>
+				<span class="atlas__name">{{ key }}</span>
+				<span class="atlas__count">{{ page_count }} PAGES</span>
+			</a>
+		{% endfor %}
+		<!-- 第 12 格：dotted 空底留白（档案尚未完结信号） -->
+		<div class="atlas__cell atlas__cell--empty" aria-hidden="true"></div>
+	</div>
+</section>
+
 {% include pagination.html %}

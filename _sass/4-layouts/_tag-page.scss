@@ -2,16 +2,17 @@
   padding: 80px 0;
   margin-bottom: 40px;
   background: $surface-color;
-  border: 1px solid $border-color;
+  border: 1px solid $line-strong;
   border-radius: $global-radius;
 
   .archive-title {
     text-align: center;
     font-weight: normal;
-    
+    font-family: $heading-font-family;
+
     span {
       font-weight: 700;
-      @include shimmer-text($animated: false);
+      color: $sand-bright;
     }
   }
 

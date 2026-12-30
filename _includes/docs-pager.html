@@ -1,13 +1,17 @@
 {% comment %}
-  底部上下篇导航 —— 参照 Vue 3 文档站底部 prev/next 结构
-  排序与侧边栏一致（按 path），当前页定位后取前后各一
+  底部上下篇导航 —— 文章页在 site.posts（按日期序），页面在 site.pages（按 path 序）
   注意：Liquid 数组下标不支持过滤器表达式，须先赋值中间变量
 {% endcomment %}
 
-{% assign docs_pages = site.pages | where_exp: "p", "p.layout == 'page' and p.name != '404.html'" | sort: "path" %}
-{% assign docs_idx = 0 %}
+{% if page.layout == 'post' %}
+  {% assign docs_pages = site.posts | sort: 'date' %}
+{% else %}
+  {% assign docs_pages = site.pages | where_exp: "p", "p.layout == 'page' and p.name != '404.html'" | sort: "path" %}
+{% endif %}
+
+{% assign docs_idx = -1 %}
 {% for p in docs_pages %}
-  {% if p.url == page.url %}{% assign docs_idx = forloop.index0 %}{% endif %}
+  {% if p.url == page.url %}{% assign docs_idx = forloop.index0 %}{% break %}{% endif %}
 {% endfor %}
 
 {% if docs_idx > 0 or docs_idx < docs_pages.size | minus: 1 %}

@@ -1,71 +1,86 @@
 ---
 layout: default
 ---
+
+{% comment %} 文章页（Phase 1 §2.3）：面包屑 → 标题块 → 封面 plate → 740px 正文 → tags 档案条 → dotted rule → pager {% endcomment %}
+
+{% include folio-breadcrumb.html crumbs="首页~Latest Posts" links="/~/" %}
+
 <div class="post-title-box">
-  <div class="post__date">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{page.date | date: '%b %d, %Y'}}</time>
-  </div>
+	<div class="post__date">
+		<time datetime="{{ page.date | date_to_xmlschema }}">{{page.date | date: '%b %d, %Y'}}</time>
+	</div>
 
-  <h1 class="post-title">{{ page.title | escape }}</h1>
+	<h1 class="post-title">{{ page.title | escape }}</h1>
 
-  <div class="post__info">
-    <div class="post__author">
-      <span>By</span>
-      <a href="{{ site.baseurl }}/about/" class="author-name">{{site.data.settings.author.name}}</a>
-    </div>
+	<div class="post__info">
+		<div class="post__author">
+			<span>By</span>
+			<a href="{{ site.baseurl }}/about/" class="author-name">{{site.data.settings.author.name}}</a>
+		</div>
 
-    {% if page.tags.size >= 1 %}
-    <div class="post__tags">
-      {% for tag in page.tags %}
-        <a href="{{ site.baseurl }}/tag/{{ tag | downcase | replace: " ", "-" }}" class="post__tags-tag">{{ tag }}</a>
-      {% endfor %}
-    </div>
-    {% endif %}
-  </div>
+		{% if page.tags.size >= 1 %}
+		<div class="post__tags">
+			{% for tag in page.tags %}
+				<a href="{{ site.baseurl }}/tag/{{ tag | downcase | replace: " ", "-" }}" class="post__tags-tag">{{ tag }}</a>
+			{% endfor %}
+		</div>
+		{% endif %}
+	</div>
 </div>
 
-{% assign no-image = nil %}
+{% assign no_image = nil %}
 {% if page.image %}
-  <div class="post__head">
-    <div class="post-image" style="background-image: url({{site.baseurl}}/images/{{page.image}})"></div>
-  </div>
+<div class="post__head">
+	<div class="post-image" style="background-image: url({{site.baseurl}}/images/{{page.image}})"></div>
+</div>
 {% else %}
-  {% assign no-image = 'post-no-image' %}
+{% assign no_image = 'post-no-image' %}
 {% endif %}
 
-<article class="post {{ no-image }}">
+<article class="post {{ no_image }}">
 
-  <div class="post__content">
-    {{ content }}
-  </div>
+	<div class="post__content">
+		{{ content }}
+	</div>
 
-  <div class="post__share">
-    <span class="share__title">Share this article:</span>
-    <ul class="share__list list-reset">
-      <li class="share__item">
-        <a class="share__facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ site.url }}{{ site.baseurl }}{{ page.url }}"
-          onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;"
-          title="Share on Facebook" rel="nofollow"><i class="ion ion-logo-facebook"></i></a>
-      </li>
+	{% if page.tags.size >= 1 %}
+	{% comment %} tags 档案条：横向，dotted 分隔 {% endcomment %}
+	<nav class="post-tags-strip" aria-label="文章标签">
+		{% for tag in page.tags %}
+			<a class="post-tags-strip__tag" href="{{ site.baseurl }}/tag/{{ tag | downcase | replace: " ", "-" }}">{{ tag }}</a>
+		{% endfor %}
+	</nav>
+	{% include folio-divider.html %}
+	{% endif %}
 
-      <li class="share__item">
-        <a class="share__twitter" href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ site.url }}{{ site.baseurl }}{{ page.url }}"
-          onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;"
-          title="Share on Twitter" rel="nofollow"><i class="ion ion-logo-twitter"></i></a>
-      </li>
+	<div class="post__share">
+		<span class="share__title">Share this article:</span>
+		<ul class="share__list list-reset">
+			<li class="share__item">
+				<a class="share__facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ site.url }}{{ site.baseurl }}{{ page.url }}"
+					onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;"
+					title="Share on Facebook" rel="nofollow"><i class="ion ion-logo-facebook"></i></a>
+			</li>
 
-      <li class="share__item">
-        <a class="share__linkedin" href="https://www.linkedin.com/shareArticle?mini=true&url={{ site.url }}{{ site.baseurl }}{{ page.url }}&title={{ page.title | uri_escape }}&summary={{ page.description | uri_escape }}&source={{ site.title | uri_escape }}"
-          onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on LinkedIn" rel="nofollow"><i class="ion ion-logo-linkedin"></i></a>
-      </li>
+			<li class="share__item">
+				<a class="share__twitter" href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ site.url }}{{ site.baseurl }}{{ page.url }}"
+					onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;"
+					title="Share on Twitter" rel="nofollow"><i class="ion ion-logo-twitter"></i></a>
+			</li>
 
-      <li class="share__item">
-        <a class="share__pinterest" href="http://pinterest.com/pin/create/button/?url={{ site.url }}{{ page.url }}&amp;media={{ site.url }}{{ site.baseurl }}/images/{{ page.image }}&amp;description={{ page.title | uri_escape }}"
-          onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=900,height=500,toolbar=1,resizable=0'); return false;" title="Share on Pinterest"
-          rel="nofollow"><i class="ion ion-logo-pinterest"></i></a>
-      </li>
-    </ul>
-  </div>
+			<li class="share__item">
+				<a class="share__linkedin" href="https://www.linkedin.com/shareArticle?mini=true&url={{ site.url }}{{ site.baseurl }}{{ page.url }}&title={{ page.title | uri_escape }}&summary={{ page.description | uri_escape }}&source={{ site.title | escape }}"
+					onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on LinkedIn" rel="nofollow"><i class="ion ion-logo-linkedin"></i></a>
+			</li>
+
+			<li class="share__item">
+				<a class="share__pinterest" href="http://pinterest.com/pin/create/button/?url={{ site.url }}{{ page.url }}&amp;media={{ site.url }}{{ site.baseurl }}/images/{{ page.image }}&amp;description={{ page.title | uri_escape }}"
+					onclick="window.open(this.href, 'pop-up', 'left=20,top=20,width=900,height=500,toolbar=1,resizable=0'); return false;" title="Share on Pinterest"
+					rel="nofollow"><i class="ion ion-logo-pinterest"></i></a>
+			</li>
+		</ul>
+	</div>
 </article>
 
 {% if site.data.settings.disqus-identifier %} {% include disqus-comments.html %} {% endif %}

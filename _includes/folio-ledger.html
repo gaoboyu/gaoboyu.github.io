@@ -1,0 +1,45 @@
+{% comment %}
+  档案行 ledger —— Phase 2 §4：衬线序号 + 标题 + dotted leader + meta
+  参数：section = 栏目 key；grouped = 'true' 时按第二层目录分组（guide/Novel），组内序号重计
+  Liquid 4 兼容：内部单循环 site.pages 渲染行 HTML（不依赖 push/where_exp 过滤器表达式）
+{% endcomment %}
+{% assign section = include.section %}
+{% assign grouped = include.grouped %}
+{% assign rows_html = "" %}
+{% assign serial_counter = 0 %}
+{% assign current_group = "" %}
+
+{% for p in site.pages %}
+  {% if p.layout == 'page' and p.name != '404.html' %}
+    {% assign p_dir = p.path | split: '/' | first %}
+    {% if p_dir == section and p.path != page.path %}
+      {% if grouped %}
+        {% assign group_key = p.path | split: '/' | slice: 1, 1 | join: '/' %}
+        {% if group_key != current_group %}
+          {% assign current_group = group_key %}
+          {% assign serial_counter = 0 %}
+          {% capture group_heading %}
+            <h2 class="ledger__group">{{ group_key | capitalize }}</h2>
+          {% endcapture %}
+          {% assign rows_html = rows_html | append: group_heading %}
+        {% endif %}
+      {% endif %}
+      {% assign serial_counter = serial_counter | plus: 1 %}
+      {% if serial_counter < 10 %}{% assign serial_label = serial_counter | prepend: '0' %}{% else %}{% assign serial_label = serial_counter %}{% endif %}
+      {% assign meta_label = p.path | split: '/' | last | replace: 'index.md', 'Index' | replace: '.md', '' %}
+      {% capture row %}
+        <a class="ledger__row" href="{{ p.url | prepend: site.baseurl }}">
+          <span class="ledger__serial">{{ serial_label }}</span>
+          <span class="ledger__title">{{ p.title }}</span>
+          <span class="ledger__meta">{{ meta_label }}</span>
+        </a>
+      {% endcapture %}
+      {% assign rows_html = rows_html | append: row %}
+      {% unless grouped %}
+        {% assign current_group = p.path %}
+      {% endunless %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{{ rows_html }}

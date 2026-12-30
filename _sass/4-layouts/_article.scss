@@ -38,13 +38,21 @@
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
     transition: border-color .35s ease, box-shadow .35s ease;
 
-    // 卡片 hover：流光描边浮现 + 金色微光晕
+    // 卡片 hover：边框→sand + 点阵显影（无 glow）
     &:hover {
-      border-color: transparent;
-      background:
-        linear-gradient($surface-color, $surface-color) padding-box,
-        $shimmer-gradient-static border-box;
-      box-shadow: 0 0 30px rgba(246, 177, 65, 0.12);
+      border-color: $sand-bright;
+      box-shadow: none;
+      position: relative;
+      overflow: hidden;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        @include dot-field($dot-grid, $dot-color-raised);
+        opacity: 0.5;
+        pointer-events: none;
+      }
     }
 
     .article__tag {
@@ -52,17 +60,17 @@
       letter-spacing: 0.5px;
       font-weight: 700;
       text-transform: uppercase;
-      @include shimmer-text($animated: false);
+      color: $sand-bright;
     }
 
     .article__title {
       margin-bottom: 20px;
       font-size: 30px;
-      
+
       a {
         color: $white;
         &:hover {
-          @include shimmer-text($animated: false);
+          color: $sand-bright;
         }
       }
     }
@@ -92,13 +100,12 @@
         line-height: 18px;
         letter-spacing: 1px;
         text-transform: uppercase;
-        border-bottom: 1px solid transparent;
+        border-bottom: 1px dotted transparent;
         color: $gray;
-        transition: color .35s ease, border-image .35s ease;
+        transition: color .35s ease, border-color .35s ease;
         &:hover {
-          color: $shimmer-gold;
-          border-image: $shimmer-gradient-static 1;
-          border-bottom: 1px solid transparent;
+          color: $sand-bright;
+          border-bottom: 1px dotted $sand-bright;
         }
       }
     }

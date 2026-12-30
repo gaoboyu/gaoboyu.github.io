@@ -1,7 +1,10 @@
 <div class="container">
   <div class="row">
     <div class="col col-12">
-      <!-- begin header —— 文档站式顶栏：logo 左、导航右、汉堡+搜索 -->
+      <!-- skip link：跳到正文（DOM 首位，键盘用户首站） -->
+      <a class="skip-link" href="#main">跳到正文</a>
+
+      <!-- begin header —— 顶栏：logo 左、栏目丝带中、汉堡+搜索右 -->
       <header class="header">
 
         <div class="logo">
@@ -14,39 +17,14 @@
           </a>
         </div>
 
-        <nav class="main-nav" aria-label="主导航">
-
-          <div class="main-nav__box">
-            <div class="nav-icon__close">
-              <i class="ion ion-ios-close-circle-outline"></i>
-            </div>
-
-            <div class="nav__title">Menu</div>
-
-            <ul class="nav__list list-reset">
-              <li class="nav__item">
-                <a href="{{site.baseurl}}/" class="nav__link">Home</a>
-              </li>
-              {% for page in site.pages %}
-                {% unless page.name == 'tags.html' or page.name == '404.html' or page.nav == false %}
-              {% if page.title %}
-              <li class="nav__item">
-                <a href="{{ page.url | prepend: site.baseurl }}" class="nav__link">{{ page.title }}</a>
-              </li>
-              {% endif %}
-                {% endunless %}
-              {% endfor %}
-            </ul>
-
-          </div>
-        </nav>
+        {% include section-ribbon.html %}
 
         <div class="nav-buttons">
-          <i class="nav__icon nav__icon-menu ion ion-md-menu" aria-label="Menu Icon"></i>
-          <i class="nav__icon nav__icon-search ion ion-md-search" aria-label="Search Icon"></i>
+          <i class="nav__icon nav__icon-menu ion ion-md-menu" id="menu-toggle" role="button" tabindex="0" aria-label="打开目录" aria-controls="docs-sidebar" aria-expanded="false"></i>
+          <i class="nav__icon nav__icon-search ion ion-md-search" role="button" tabindex="0" aria-label="搜索"></i>
         </div>
 
-        <div class="header__overlay"></div>
+        <div class="header__overlay" aria-hidden="true"></div>
       </header>
       <!-- end header -->
     </div>

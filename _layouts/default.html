@@ -11,19 +11,17 @@
 
   {% include header.html %}
 
-  <!-- begin docs shell —— Vue 3 文档站式布局：顶栏 + 左侧栏 + 右侧正文 -->
-  <div class="docs-layout">
+  <!-- begin folio shell —— 单页编辑稿：丝带上提导航，正文单列壳；移动端抽屉复用 docs-sidebar 容器 -->
+  <div class="folio-main">
     {% include docs-sidebar.html %}
-    <div class="docs-main">
-      <main class="content" aria-label="Content">
-        {{ content }}
-      </main>
-      {% if page.layout == 'page' or page.layout == 'post' %}
-      {% include docs-pager.html %}
-      {% endif %}
-    </div>
+    <main class="content" id="main" aria-label="Content">
+      {{ content }}
+    </main>
+    {% if page.layout == 'post' %}
+    {% include docs-pager.html %}
+    {% endif %}
   </div>
-  <!-- end docs shell -->
+  <!-- end folio shell -->
 
   <div class="top ion ion-ios-arrow-up" title="Top"></div>
 

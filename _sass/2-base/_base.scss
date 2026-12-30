@@ -31,9 +31,27 @@ body {
 	color: #7a7a7a;
 }
 
-*::selection {
+// Skip link：视觉隐藏，键盘聚焦时浮现
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
   color: $black;
-  background-color: $shimmer-gold;
+  background: $sand-bright;
+  border-radius: $global-radius;
+  transition: top .25s ease;
+  &:focus {
+    top: 12px;
+  }
+}
+
+::selection {
+  color: $black;
+  background-color: $sand-bright;
 }
 
 h1,
@@ -46,18 +64,23 @@ h6 {
   line-height: initial;
   letter-spacing: 0.5px;
   color: $heading-font-color;
+  text-align: left;
 }
 
+// CJK 标题间距（Phase 2 §排版规范）
 h1 {
   font-size: $font-size-h1;
+  margin: 32px 0 12px;
 }
 
 h2 {
   font-size: $font-size-h2;
+  margin: 28px 0 10px;
 }
 
 h3 {
   font-size: $font-size-h3;
+  margin: 20px 0 8px;
 }
 
 h4 {
@@ -80,6 +103,8 @@ blockquote {
   font-style: normal;
   text-align: center;
   color: $white;
+  border-left: 3px solid $brand-color;
+  padding-left: 20px;
 
   @media only screen and (max-width: $tablet) {
     margin: 30px 0;
@@ -120,24 +145,25 @@ a {
     text-decoration: none;
     color: $link-color;
     transition: $global-transition;
-    @include shimmer-focus-ring;
+    @include dot-focus-ring;
     &:hover {
       color: $link-color-hover;
     }
     &:active {
-      color: $shimmer-violet;
+      color: $sand-bright;
     }
 }
 
 hr {
   display: block;
   height: 1px;
-  margin: 40px 0;
+  width: 60%;
+  margin: 40px auto;
   border: 0;
-  background: linear-gradient(90deg, transparent, $shimmer-gold 30%, $shimmer-violet 70%, transparent);
+  border-top: 1px dotted $border-color;
 }
 
-// 暗色滚动条：暗轨 + 金把手
+// 暗色滚动条：暖近黑轨 + 沙金把手
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -146,9 +172,9 @@ hr {
   background: $background-color;
 }
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #2c2824;
   border-radius: 5px;
   &:hover {
-    background: $shimmer-gold;
+    background: $sand-bright;
   }
 }

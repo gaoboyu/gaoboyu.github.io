@@ -7,32 +7,27 @@
   height: 35px;
   text-align: center;
   line-height: 35px;
-	background-color: $surface-color-raised;
-  border: 1px solid $border-color;
+  background-color: $surface-color-raised;
+  border: 1px solid $line-strong;
 	color: $gray;
 	cursor: pointer;
 	transition: all .25s ease;
 
-  &.is-active {
-    right: 40px;
-  }
+	&.is-active {
+		right: 40px;
+	}
 
-  &:hover {
-    color: $shimmer-gold;
-    border-color: transparent;
-    background:
-      linear-gradient($surface-color-raised, $surface-color-raised) padding-box,
-      $shimmer-gradient-static border-box;
-    box-shadow: 0 0 18px rgba(246, 177, 65, 0.25);
-  }
-
+	&:hover {
+		color: $sand-bright;
+		border-color: $sand-bright;
+	}
 }
 
 @media only screen and (max-width: $tablet) {
-  .top {
-    bottom: 25px;
-    &.is-active {
-      right: 30px;
-    }
-  }
+	.top {
+		bottom: 25px;
+		&.is-active {
+			right: 30px;
+		}
+	}
 }

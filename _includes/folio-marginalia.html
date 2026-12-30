@@ -1,0 +1,13 @@
+{% comment %}
+  批注栏 marginalia —— Phase 2 §5：同栏目兄弟页索引（桌面 sticky；移动「本栏目」块由 CSS 控制显隐）
+  参数：items = 已渲染的链接 HTML 串（page.html 单循环 capture 生成，避免 Liquid 4 无 push 过滤器）
+{% endcomment %}
+{% assign items = include.items %}
+
+<aside class="marginalia" aria-label="本栏目索引">
+	<div class="marginalia__label">本期目录</div>
+	<nav class="marginalia__list" aria-label="本栏目页面">
+		{{ items }}
+	</nav>
+	<a class="marginalia__back" href="{{ site.baseurl }}/">← 返回栏目图谱</a>
+</aside>

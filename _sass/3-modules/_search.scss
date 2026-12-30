@@ -7,11 +7,11 @@
   z-index: -1;
   transform: scale(0.95);
   opacity: 0;
-  background: rgba(0, 0, 0, 0.98);
+  background: rgba(8, 7, 6, 0.97);
   transition: all 250ms ease;
   &.is-visible  {
     transform: scale(1);
-    z-index: 100;
+    z-index: 120; // Phase 2 §8.3：search 遮罩 z-index 120（高于抽屉 110）
     opacity: 1;
     transition: all 250ms ease;
   }
@@ -21,12 +21,12 @@
   width: 50%;
   margin: 0 auto;
   padding-top: 100px;
-  
+
   @media only screen and (max-width: $desktop) {
     width: 70%;
     padding-top: 70px;
   }
-  
+
   @media only screen and (max-width: $mobile) {
     width: 100%;
     padding-top: 30px;
@@ -44,26 +44,24 @@
     color: $gray;
     transition: color .35s ease;
     &:hover {
-      color: $shimmer-gold;
+      color: $sand-bright;
     }
   }
 
   .search__text {
     width: 100%;
-    padding: 20px 20px 20px 30px;
+    padding: 16px 20px;
     letter-spacing: 0.5px;
     border-radius: 30px;
-    border: 1px solid $border-color;
+    border: 1px solid $line-strong;
     color: $white;
     background: $surface-color-raised;
     transition: border-color .35s ease, box-shadow .35s ease;
     &:focus {
-      border-color: transparent;
       outline: none;
-      background:
-        linear-gradient($surface-color-raised, $surface-color-raised) padding-box,
-        $shimmer-gradient-static border-box;
-      box-shadow: 0 0 24px rgba(246, 177, 65, 0.18);
+      border-color: $sand-bright;
+      // 底部 2px dotted 下划线
+      box-shadow: inset 0 -2px 0 dotted $sand-bright;
     }
     &::placeholder {
       letter-spacing: 0.5px;
@@ -85,10 +83,11 @@
     padding-left: 10px;
     padding-bottom: 10px;
     font-weight: 700;
-    border-bottom: 1px solid $border-color;
+    // 结果项分隔 dotted
+    border-bottom: 1px dotted $border-color;
     &:first-child {
       padding-top: 20px;
-      border-top: 1px solid $border-color;
+      border-top: 1px dotted $border-color;
     }
   }
 
@@ -97,9 +96,9 @@
     font-weight: 700;
     letter-spacing: 0.5px;
     color: $white;
-    @include shimmer-focus-ring;
+    @include dot-focus-ring;
     &:hover {
-      @include shimmer-text($animated: false);
+      color: $sand-bright;
     }
   }
 
@@ -114,7 +113,7 @@
     font-size: 18px;
     font-weight: 700;
     letter-spacing: 0.5px;
-    border-top: 1px solid $border-color;
-    border-bottom: 1px solid $border-color;
+    border-top: 1px dotted $border-color;
+    border-bottom: 1px dotted $border-color;
   }
 }

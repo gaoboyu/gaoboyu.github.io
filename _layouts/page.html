@@ -1,13 +1,231 @@
 ---
 layout: default
 ---
-<div class="page-title-box">
-	<h1 class="page-title">{{ page.title | escape }}</h1>
+
+{% comment %}
+  页面类型分派（Phase 1 §2）：
+  - slides（/slides.html）→ 幻灯片舞台
+  - 多页栏目（Document/demo/guide/Novel）索引页 → 面包屑 + 标题块 + 档案行 + 批注栏
+  - 多页栏目子页 → 面包屑 + 标题块 + 内容 + 批注栏
+  - 单页栏目（Real/Operate/Data/Manage/Share/AIGC）→ 面包屑 + 大衬线标题 + 栏目序号 + 内容
+{% endcomment %}
+
+{% assign section = page.path | split: '/' | first %}
+{% assign ribbon_order = "AIGC, Document, Novel, demo, guide, Real, Operate, Data, Manage, Share, slides" | split: ", " %}
+{% assign section_serial = 0 %}
+{% for key in ribbon_order %}
+	{% if key == section %}{% assign section_serial = forloop.index0 | plus: 1 %}{% endif %}
+{% endfor %}
+{% assign serial_label = section_serial | prepend: '0' %}
+
+{% assign multi_sections = "Document, demo, guide, Novel" | split: ", " %}
+{% assign is_multi = false %}
+{% for key in multi_sections %}
+	{% if key == section %}{% assign is_multi = true %}{% endif %}
+{% endfor %}
+
+{% assign is_slides = false %}
+{% if page.path == 'slides.md' %}{% assign is_slides = true %}{% endif %}
+
+{% if is_slides %}
+{% comment %} ---- 幻灯片页：CSS scroll-snap 舞台（Phase 2 §6）---- {% endcomment %}
+{% comment %} content 已是渲染后 HTML，按 <h2 切页（首块为前言，跳过） {% endcomment %}
+{% assign slide_chunks = content | split: '<h2' %}
+{% assign slide_count = slide_chunks | size | minus: 1 %}
+
+<div class="section-head">
+	<h1 class="page-title section-title">{{ page.title }}</h1>
+	<div class="section-meta">
+		<span class="section-serial">{{ serial_label }}</span>
+	</div>
 </div>
+{% include folio-breadcrumb.html crumbs="首页~slides" links="/~/slides.html" %}
+
+<div class="slides-stage" aria-label="幻灯片演示">
+	{% assign slide_index = 0 %}
+	{% for chunk in slide_chunks %}
+		{% unless forloop.index0 == 0 %}
+		{% assign slide_index = forloop.index0 %}
+		<article class="slide" id="slide-{{ slide_index }}" aria-label="第 {{ slide_index | plus: 1 }} 页">
+			{{ chunk }}
+		</article>
+		{% endunless %}
+	{% endfor %}
+
+	{% if slide_count > 0 %}
+	<a class="slides-arrow slides-arrow--prev" href="#slide-0" aria-label="上一页">‹</a>
+	{% endif %}
+	{% if slide_count > 1 %}
+	<a class="slides-arrow slides-arrow--next" href="#slide-{{ slide_count }}" aria-label="下一页">›</a>
+	{% endif %}
+
+	<nav class="slides-dots" aria-label="幻灯片页码">
+		{% assign dot_index = 0 %}
+		{% for chunk in slide_chunks %}
+			{% unless forloop.index0 == 0 %}
+			<a class="slides-dot{% if dot_index == 0 %} is-current{% endif %}"
+			   href="#slide-{{ dot_index }}" aria-label="第 {{ dot_index | plus: 1 }} 页">{{ dot_index | plus: 1 }}</a>
+			{% assign dot_index = dot_index | plus: 1 %}
+			{% endunless %}
+		{% endfor %}
+	</nav>
+</div>
+
+<div class="slides-note">
+	<span class="slides-note__title" id="slides-note-title">幻灯片演示</span>
+	<span class="slides-note__section">栏目 slides · {{ serial_label }}</span>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stage = document.querySelector('.slides-stage');
+  if (!stage) return;
+
+  // 滚轮横向翻页（reduced-motion 下直接 return，纵向原生滚动）
+  if (!reduce) {
+    stage.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        stage.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+  }
+
+  // IntersectionObserver 补 aria-current（无 JS 降级：dots 全部可点）
+  if ('IntersectionObserver' in window) {
+    var dots = stage.querySelectorAll('.slides-dot');
+    var noteTitle = document.getElementById('slides-note-title');
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          dots.forEach(function (d) { d.classList.remove('is-current'); });
+          var dot = stage.querySelector('.slides-dot[href="#' + entry.target.id + '"]');
+          if (dot) dot.classList.add('is-current');
+          if (noteTitle && entry.target.querySelector('h2')) {
+            noteTitle.textContent = entry.target.querySelector('h2').textContent;
+          }
+        }
+      });
+    }, { root: stage, threshold: 0.6 });
+    stage.querySelectorAll('.slide').forEach(function (s) { obs.observe(s); });
+  }
+})();
+</script>
+
+{% elsif is_multi %}
+{% comment %} ---- 多页栏目 ---- {% endcomment %}
+{% assign path_last = page.path | split: '/' | last %}
+{% assign is_index = false %}
+{% if path_last == 'index.md' %}{% assign is_index = true %}{% endif %}
+
+{% if is_index %}
+{% comment %} 栏目索引页：面包屑 → 标题块（衬线 h1 + 栏目序号 + 篇数）→ 档案行 + 批注栏 {% endcomment %}
+{% assign section_pages_count = 0 %}
+{% for p in site.pages %}
+	{% if p.layout == 'page' and p.name != '404.html' %}
+		{% assign p_dir = p.path | split: '/' | first | split: '.' | first %}
+		{% if p_dir == section %}{% assign section_pages_count = section_pages_count | plus: 1 %}{% endif %}
+	{% endif %}
+{% endfor %}
+{% assign grouped = false %}
+{% if section == 'guide' or section == 'Novel' %}{% assign grouped = 'true' %}{% endif %}
+
+{% comment %} 批注栏条目（同栏目兄弟页，当前页高亮）—— Liquid 4 无 push，capture 拼接 {% endcomment %}
+{% assign marginalia_items = "" %}
+{% for p in site.pages %}
+	{% if p.layout == 'page' and p.name != '404.html' %}
+		{% assign p_dir = p.path | split: '/' | first | split: '.' | first %}
+		{% if p_dir == section %}
+			{% assign is_current = false %}
+			{% if p.url == page.url %}{% assign is_current = true %}{% endif %}
+			{% capture m_item %}
+				<a class="marginalia__link{% if is_current %} is-current{% endif %}"
+				   href="{{ p.url | prepend: site.baseurl }}"
+				   {% if is_current %}aria-current="page"{% endif %}>{{ p.title }}</a>
+			{% endcapture %}
+			{% assign marginalia_items = marginalia_items | append: m_item %}
+		{% endif %}
+	{% endif %}
+{% endfor %}
+
+{% capture bc_crumbs %}首页~{{ section }}{% endcapture %}
+{% capture bc_links %}{{ site.baseurl }}/~{{ site.baseurl }}/{{ section }}/{% endcapture %}
+{% include folio-breadcrumb.html crumbs=bc_crumbs links=bc_links %}
+
+<div class="section-head">
+	<h1 class="page-title section-title">{{ page.title }}</h1>
+	<div class="section-meta">
+		<span class="section-serial">{{ serial_label }}</span>
+		<span class="section-count">{{ section_pages_count }} 篇</span>
+	</div>
+</div>
+{% include folio-divider.html %}
+
+<div class="ledger-wrap">
+	<div class="ledger-col">
+		{% include folio-ledger.html section=section grouped=grouped %}
+	</div>
+	{% include folio-marginalia.html items=marginalia_items %}
+</div>
+
+{% else %}
+{% comment %} 多页栏目子页：面包屑（首页 / 栏目）+ 标题块 + 内容 + 批注栏 {% endcomment %}
+{% assign marginalia_items = "" %}
+{% for p in site.pages %}
+	{% if p.layout == 'page' and p.name != '404.html' %}
+		{% assign p_dir = p.path | split: '/' | first | split: '.' | first %}
+		{% if p_dir == section %}
+			{% assign is_current = false %}
+			{% if p.url == page.url %}{% assign is_current = true %}{% endif %}
+			{% capture m_item %}
+				<a class="marginalia__link{% if is_current %} is-current{% endif %}"
+				   href="{{ p.url | prepend: site.baseurl }}"
+				   {% if is_current %}aria-current="page"{% endif %}>{{ p.title }}</a>
+			{% endcapture %}
+			{% assign marginalia_items = marginalia_items | append: m_item %}
+		{% endif %}
+	{% endif %}
+{% endfor %}
+
+{% capture bc_crumbs %}首页~{{ section }}{% endcapture %}
+{% capture bc_links %}{{ site.baseurl }}/~{{ site.baseurl }}/{{ section }}/{% endcapture %}
+{% include folio-breadcrumb.html crumbs=bc_crumbs links=bc_links %}
+
+<div class="section-head">
+	<h1 class="page-title section-title">{{ page.title }}</h1>
+	<div class="section-meta">
+		<span class="section-serial">{{ serial_label }}</span>
+	</div>
+</div>
+{% include folio-divider.html %}
+
+<article class="page">
+	<div class="page__content">
+		{{ content }}
+	</div>
+</article>
+
+{% include folio-marginalia.html items=marginalia_items %}
+{% endif %}
+
+{% else %}
+{% comment %} ---- 单页栏目：大衬线标题 + 栏目序号 + dotted rule + 内容 ---- {% endcomment %}
+{% capture bc_crumbs %}首页~{{ section }}{% endcapture %}
+{% capture bc_links %}{{ site.baseurl }}/~{{ site.baseurl }}/{{ section }}/{% endcapture %}
+{% include folio-breadcrumb.html crumbs=bc_crumbs links=bc_links %}
+
+<div class="section-head">
+	<h1 class="page-title section-title">{{ page.title }}</h1>
+	<div class="section-meta">
+		<span class="section-serial">{{ serial_label }}</span>
+	</div>
+</div>
+{% include folio-divider.html %}
 
 {% if page.image %}
 <div class="page__head">
-	<div class="page-image" style="background-image: url({{site.baseurl}}/images/{{page.image}})"></div>
+	<div class="page-image" style="background-image: url({{ site.baseurl }}/images/{{ page.image }})"></div>
 </div>
 {% endif %}
 
@@ -16,3 +234,7 @@ layout: default
 		{{ content }}
 	</div>
 </article>
+
+{% comment %} 回访补偿（Phase 2 风险 #5）：返回栏目图谱弱链接 {% endcomment %}
+<p class="back-atlas"><a href="{{ site.baseurl }}/">← 返回栏目图谱</a></p>
+{% endif %}

@@ -38,7 +38,7 @@
 
 
 @import '0-settings/variables';
-@import '0-settings/shimmer';
+@import '0-settings/dot-matrix';
 @import '0-settings/mixins';
 @import '0-settings/helpers';
 
@@ -109,6 +109,9 @@
 
 // 4.6 Docs Layout（文档站式布局，须在 page 之后以覆盖其容器样式）
 @import '4-layouts/docs-layout';
+
+// 4.7 Folio Layout（自由布局：丝带/图谱/档案行/批注栏/slides）
+@import '4-layouts/folio';
 
 // 4.3 Article
 @import '4-layouts/article';

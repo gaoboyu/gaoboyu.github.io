@@ -1,0 +1,50 @@
+// *****************
+// Dot Matrix Effects — 点阵编辑风视觉核心
+// 设计原则：静态点阵纹理（保证可读性），hover 时点阵显影 + 沙金提亮；
+// prefers-reduced-motion 下动画全部停用（静态点阵图案保留）。
+// *****************
+
+// 点阵场：双层错位 radial-gradient 点阵
+// $size: 网格尺寸（如 $dot-grid: 24px 24px，或单值 18px）；$color: 点颜色
+@mixin dot-field($size: $dot-grid, $color: $dot-color) {
+  $sx: if(length($size) > 1, nth($size, 1), $size);
+  $sy: if(length($size) > 1, nth($size, 2), $size);
+  background-image:
+    radial-gradient(circle at center, $color 1px, transparent 1.5px),
+    radial-gradient(circle at center, $color 1px, transparent 1.5px);
+  background-size: $sx $sy, $sx $sy;
+  background-position: 0 0, calc($sx / 2) calc($sy / 2);
+  background-repeat: repeat;
+}
+
+// 点阵显影层：悬停时叠加更亮一层点阵（opacity 过渡浮现）
+@mixin dot-field-raised($size: $dot-grid, $color: $dot-color-raised) {
+  @include dot-field($size, $color);
+}
+
+// 点状分隔线：1px dotted
+@mixin dotted-rule {
+  border: 0;
+  border-top: 1px dotted $border-color;
+  height: 0;
+  margin: 0;
+}
+
+// 焦点可见性：键盘导航时的沙金描边（无障碍）
+@mixin dot-focus-ring {
+  &:focus-visible {
+    outline: 2px solid $brand-color;
+    outline-offset: 2px;
+  }
+}
+
+// 减少动态效果偏好：停用所有动画（保留静态点阵图案）
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

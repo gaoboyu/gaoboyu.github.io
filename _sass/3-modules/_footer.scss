@@ -5,16 +5,18 @@
   border-top: 1px solid $border-color;
   background: $background-color;
 
-  // 顶部分隔线升级为静态流光细线
+  // 顶部分隔线：1px dotted 沙金，两端 mask 淡出
   &::before {
     content: "";
     position: absolute;
     top: -1px;
     left: 10%;
     right: 10%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, $shimmer-gold 30%, $shimmer-violet 70%, transparent);
-    opacity: 0.6;
+    height: 0;
+    border-top: 1px dotted $sand-bright;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+    opacity: 0.5;
   }
 
   .contact {
@@ -26,7 +28,7 @@
       color: $gray;
       transition: color .35s ease;
       &:hover {
-        @include shimmer-text($animated: false);
+        color: $sand-bright;
       }
     }
   }
