@@ -1,2 +1,3 @@
-cd C:\Users\gaobo\OneDrive\Vuepress
-npm run build
+@echo off
+rem 构建 Jekyll 站点（输出到 _site/）
+bundle exec jekyll build
