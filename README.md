@@ -16,21 +16,26 @@
 ├── _config.yml          # 站点配置（permalink: pretty、分页、标签页）
 ├── _data/settings.yml   # 主题设置（站名、作者、社交链接、Disqus 等）
 ├── Gemfile              # Ruby 依赖声明
-├── index.html           # 首页（hero + 最新文章分页列表）
+├── index.html           # 首页（hero + Sections Atlas 图谱 + 最新文章杂志网格分页）
+├── slides.md            # 幻灯片演示页（permalink /slides.html，scroll-snap 舞台）
 ├── _posts/              # 博客文章（layout: post，带 image/tags）
-├── AIGC/                # AIGC 分区索引
-├── Document/            # 产品笔记分区
-├── Novel/               # 小说分区
 ├── demo/                # 功能演示页
 ├── guide/               # 指南页
 ├── images/              # 文章封面图与 logo（主题引用 /images/）
-├── js/                  # 主题脚本（搜索、instafeed 等）
+├── js/                  # 主题脚本（搜索、移动端抽屉焦点陷阱等）
+├── _includes/           # 布局组件（栏目丝带、档案行、批注栏等 folio-*）
+├── _layouts/            # 页面布局（default/page/post，page 三分支分派）
+├── _sass/               # 样式（Dot Matrix 点阵编辑风 + folio 布局系统）
 ├── search.json          # 站内搜索数据
 ├── 404.html             # 404 页
 ├── favicon.ico / logo.svg / logo.png
 ├── _build.bat           # 构建脚本
 └── _start.bat           # 本地预览脚本
 ```
+
+> 2026-12-31：清空旧文档站栏目（AIGC / Document / Novel / Real / Operate /
+> Data / Manage / Share 共 17 个页面），站点收敛为「笔记（首页文章流）+
+> demo + guide + slides」四入口，栏目丝带导航与首页图谱已同步收缩。
 
 ## 构建与运行
 

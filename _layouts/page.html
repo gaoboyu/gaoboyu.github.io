@@ -5,20 +5,21 @@ layout: default
 {% comment %}
   页面类型分派（Phase 1 §2）：
   - slides（/slides.html）→ 幻灯片舞台
-  - 多页栏目（Document/demo/guide/Novel）索引页 → 面包屑 + 标题块 + 档案行 + 批注栏
+  - 多页栏目（demo/guide）索引页 → 面包屑 + 标题块 + 档案行 + 批注栏
   - 多页栏目子页 → 面包屑 + 标题块 + 内容 + 批注栏
-  - 单页栏目（Real/Operate/Data/Manage/Share/AIGC）→ 面包屑 + 大衬线标题 + 栏目序号 + 内容
+  - 单页栏目（slides 之外无）→ 面包屑 + 大衬线标题 + 栏目序号 + 内容
+  2026-12-31：旧文档站栏目页面已清空，仅存 demo/guide/slides
 {% endcomment %}
 
-{% assign section = page.path | split: '/' | first %}
-{% assign ribbon_order = "AIGC, Document, Novel, demo, guide, Real, Operate, Data, Manage, Share, slides" | split: ", " %}
+{% assign section = page.path | split: '/' | first | split: '.' | first %}
+{% assign ribbon_order = "notes, demo, guide, slides" | split: ", " %}
 {% assign section_serial = 0 %}
 {% for key in ribbon_order %}
 	{% if key == section %}{% assign section_serial = forloop.index0 | plus: 1 %}{% endif %}
 {% endfor %}
 {% assign serial_label = section_serial | prepend: '0' %}
 
-{% assign multi_sections = "Document, demo, guide, Novel" | split: ", " %}
+{% assign multi_sections = "demo, guide" | split: ", " %}
 {% assign is_multi = false %}
 {% for key in multi_sections %}
 	{% if key == section %}{% assign is_multi = true %}{% endif %}
@@ -129,7 +130,7 @@ layout: default
 	{% endif %}
 {% endfor %}
 {% assign grouped = false %}
-{% if section == 'guide' or section == 'Novel' %}{% assign grouped = 'true' %}{% endif %}
+{% if section == 'guide' %}{% assign grouped = 'true' %}{% endif %}
 
 {% comment %} 批注栏条目（同栏目兄弟页，当前页高亮）—— Liquid 4 无 push，capture 拼接 {% endcomment %}
 {% assign marginalia_items = "" %}

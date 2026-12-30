@@ -1,10 +1,11 @@
 {% comment %}
-  移动端抽屉内容 —— 退役常驻侧栏后，抽屉改为「首页 + 11 栏目 chip 纵列」
+  移动端抽屉内容 —— 退役常驻侧栏后，抽屉改为「首页 + 栏目 chip 纵列」
   复用现有 .docs-sidebar 容器 + common.js 焦点陷阱 + scroll-lock + Esc 关闭 + resize>768 自动关
   Liquid 逻辑零 JS 依赖
+  2026-12-31：旧文档站栏目页面已清空，抽屉内仅保留现存栏目（首页 chip 已在上方）
 {% endcomment %}
 
-{% assign ribbon_order = "AIGC, Document, Novel, demo, guide, Real, Operate, Data, Manage, Share, slides" | split: ", " %}
+{% assign ribbon_order = "demo, guide, slides" | split: ", " %}
 <aside class="docs-sidebar" id="docs-sidebar" role="dialog" aria-modal="true" aria-label="栏目导航">
   <nav class="docs-nav" aria-label="栏目导航">
     <a class="docs-single docs-home" href="{{ site.baseurl }}/">首页</a>
