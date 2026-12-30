@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Bar 功能
+nav: false
 permalink: /guide/bar/
 ---
 

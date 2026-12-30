@@ -1,6 +1,7 @@
 ---
 layout: page
 title: 密码加密的文章
+nav: false
 permalink: /demo/encrypt.html
 ---
 

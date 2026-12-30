@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Foo 功能
+nav: false
 permalink: /guide/foo/
 ---
 

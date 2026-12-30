@@ -1,6 +1,7 @@
 ---
 layout: page
 title: 页面配置
+nav: false
 permalink: /demo/page.html
 ---
 

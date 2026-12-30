@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Markdown 展示
+nav: false
 permalink: /demo/markdown.html
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: page
 title: 神秘的白虎涧
+nav: false
 permalink: /Novel/
 ---
 

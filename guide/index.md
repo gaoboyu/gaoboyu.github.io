@@ -1,6 +1,7 @@
 ---
 layout: page
 title: 指南
+nav: false
 permalink: /guide/
 ---
 

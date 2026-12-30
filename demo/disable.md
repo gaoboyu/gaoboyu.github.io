@@ -1,6 +1,7 @@
 ---
 layout: page
 title: 布局与功能禁用
+nav: false
 permalink: /demo/disable.html
 ---
 

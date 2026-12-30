@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Baz
+nav: false
 permalink: /guide/bar/baz.html
 ---
 
