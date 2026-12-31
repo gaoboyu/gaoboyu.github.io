@@ -17,18 +17,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: 设置 Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: 3.4
-          bundler-cache: true
-
-      - name: 安装依赖
-        run: bundle install
-
-      - name: 构建文档
-        run: bundle exec jekyll build
-
       - name: 部署文档
         uses: peaceiris/actions-gh-pages@v4
         with:

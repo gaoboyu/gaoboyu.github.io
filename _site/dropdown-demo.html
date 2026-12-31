@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dropdown Menu — 下拉菜单完整样式方案</title>
+<link rel="stylesheet" href="dropdown.css">
+<style>
+  /* 演示页专用样式（非组件样式） */
+  body {
+    margin: 0;
+    padding: 48px 24px;
+    font-family: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    background: #131722;
+    color: #D1D4DC;
+  }
+  .demo-wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; color: #EAECEF; margin: 0 0 4px; }
+  .demo-sub { color: #8E95A4; font-size: 13px; margin: 0 0 32px; }
+  h2 { font-size: 15px; font-weight: 500; color: #EAECEF; margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .demo-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 12px; }
+  .demo-cell { position: relative; }
+  .demo-label { font-size: 11px; color: #8E95A4; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .theme-toggle {
+    position: fixed; top: 16px; right: 16px;
+    padding: 6px 14px; font-size: 12px;
+    background: #2A2E39; color: #D1D4DC;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 3px; cursor: pointer;
+  }
+  .theme-toggle:hover { background: #363A45; }
+  code { background: #2A2E39; padding: 1px 5px; border-radius: 2px; font-size: 12px; color: #7FB1FF; }
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">切换浅色主题</button>
+
+<div class="demo-wrap">
+  <h1>Dropdown Menu — 下拉菜单完整样式方案</h1>
+  <p class="demo-sub">TradingView Terminal 冷色终端风 · 深色/浅色双主题 · 桌面+移动 · 键盘可访问</p>
+
+  <!-- 触发按钮状态 -->
+  <h2>触发按钮 — 状态矩阵</h2>
+  <div class="demo-row">
+    <div class="demo-cell">
+      <div class="demo-label">默认</div>
+      <div class="dropdown">
+        <button class="dropdown__trigger" aria-haspopup="true" aria-expanded="false">默认触发器</button>
+        <div class="dropdown__panel"><ul class="dropdown__list" role="menu"></ul></div>
+      </div>
+    </div>
+    <div class="demo-cell">
+      <div class="demo-label">悬停</div>
+      <div class="dropdown">
+        <button class="dropdown__trigger" style="background:var(--dd-raised);color:var(--dd-text-bright);border-color:var(--dd-border-focus)" aria-haspopup="true">悬停态</button>
+        <div class="dropdown__panel"><ul class="dropdown__list" role="menu"></ul></div>
+      </div>
+    </div>
+    <div class="demo-cell">
+      <div class="demo-label">聚焦</div>
+      <div class="dropdown">
+        <button class="dropdown__trigger" style="outline:2px solid var(--dd-accent);outline-offset:2px" aria-haspopup="true">聚焦态</button>
+        <div class="dropdown__panel"><ul class="dropdown__list" role="menu"></ul></div>
+      </div>
+    </div>
+    <div class="demo-cell">
+      <div class="demo-label">禁用</div>
+      <div class="dropdown">
+        <button class="dropdown__trigger" disabled aria-haspopup="true">禁用触发器</button>
+        <div class="dropdown__panel"><ul class="dropdown__list" role="menu"></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下拉面板：完整结构 -->
+  <h2>下拉面板 — 分组 + 分隔 + 快捷键</h2>
+  <div class="demo-row">
+    <div class="demo-cell" style="min-width:260px">
+      <div class="demo-label">完整面板（深色）</div>
+      <div class="dropdown" id="dd1">
+        <button class="dropdown__trigger" aria-haspopup="true" aria-expanded="false"
+          onclick="toggleDropdown('dd1')">选择工具 ▾</button>
+        <div class="dropdown__panel is-open" role="menu">
+          <div class="dropdown__group">
+            <div class="dropdown__group-label">筛选工具</div>
+            <a class="dropdown__item is-selected" role="menuitem" href="#">
+              <svg class="dropdown__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h12M4 8h8M6 12h4"/></svg>
+              筛选器 <span class="dropdown__item-shortcut">Ctrl+F</span>
+            </a>
+            <a class="dropdown__item" role="menuitem" href="#">
+              <svg class="dropdown__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 7h12M6 3v11"/></svg>
+              条件预警 <span class="dropdown__item-shortcut">Ctrl+A</span>
+            </a>
+            <a class="dropdown__item" role="menuitem" href="#">
+              <svg class="dropdown__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3 3"/></svg>
+              多因子选股 <span class="dropdown__item-shortcut">Ctrl+M</span>
+            </a>
+          </div>
+          <div class="dropdown__group">
+            <div class="dropdown__group-label">数据工具</div>
+            <a class="dropdown__item" role="menuitem" href="#">
+              <svg class="dropdown__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14V8M6 14V4M10 14v-6M14 14V2"/></svg>
+              宏观地图
+            </a>
+            <a class="dropdown__item" role="menuitem" href="#">
+              <svg class="dropdown__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg>
+              热力图
+            </a>
+            <a class="dropdown__item is-disabled" role="menuitem" aria-disabled="true" href="#">
+              <svg class="dropdown__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M2 8h12"/></svg>
+              高级回测（付费）
+            </a>
+          </div>
+          <div class="dropdown__group">
+            <div class="dropdown__group-label">账户</div>
+            <a class="dropdown__item" role="menuitem" href="#">
+              <svg class="dropdown__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-4 3-6 6-6s6 2 6 6"/></svg>
+              我的持仓
+            </a>
+            <a class="dropdown__item dropdown__item--danger" role="menuitem" href="#">
+              <svg class="dropdown__item-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h10M6 5V3h4v2M5 5l1 8h4l1-8"/></svg>
+              退出登录
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右对齐变体 -->
+  <h2>右对齐变体</h2>
+  <div class="demo-row" style="justify-content:flex-end">
+    <div class="demo-cell">
+      <div class="dropdown dropdown--align-right" id="dd2">
+        <button class="dropdown__trigger" aria-haspopup="true" aria-expanded="false"
+          onclick="toggleDropdown('dd2')">右对齐 ▾</button>
+        <div class="dropdown__panel is-open" role="menu">
+          <a class="dropdown__item" role="menuitem" href="#">设置</a>
+          <a class="dropdown__item" role="menuitem" href="#">帮助</a>
+          <a class="dropdown__item" role="menuitem" href="#">关于</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 键盘操作说明 -->
+  <h2>键盘操作与 ARIA</h2>
+  <div style="background:#1E222D;border:1px solid rgba(255,255,255,0.08);border-radius:3px;padding:16px 20px;font-size:13px;line-height:2">
+    <div><strong style="color:#EAECEF">Tab</strong> — 聚焦触发器 → 展开后焦点自动移入第一个菜单项</div>
+    <div><strong style="color:#EAECEF">↑ ↓</strong> — 上下移动菜单项（循环）</div>
+    <div><strong style="color:#EAECEF">Home / End</strong> — 跳到首/末项</div>
+    <div><strong style="color:#EAECEF">Enter / Space</strong> — 激活当前项（或收起）</div>
+    <div><strong style="color:#EAECEF">Esc</strong> — 收起面板，焦点回到触发器</div>
+    <div><strong style="color:#EAECEF">ARIA</strong> — <code>role="menu"</code> + <code>role="menuitem"</code> + <code>aria-haspopup="true"</code> + <code>aria-expanded</code> + <code>aria-disabled</code></div>
+  </div>
+</div>
+
+<script>
+  function toggleDropdown(id) {
+    const dd = document.getElementById(id);
+    const trigger = dd.querySelector('.dropdown__trigger');
+    const panel = dd.querySelector('.dropdown__panel');
+    const open = panel.classList.toggle('is-open');
+    trigger.setAttribute('aria-expanded', open);
+    if (open) {
+      const first = panel.querySelector('.dropdown__item:not([disabled])');
+      if (first) first.focus();
+    }
+  }
+
+  // 面板内键盘导航
+  document.querySelectorAll('.dropdown__panel').forEach(panel => {
+    panel.addEventListener('keydown', e => {
+      const items = [...panel.querySelectorAll('.dropdown__item:not([disabled])')];
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') {
+        const dd = panel.closest('.dropdown');
+        const trigger = dd.querySelector('.dropdown__trigger');
+        panel.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+        e.preventDefault();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        items[(idx + 1) % items.length].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        items[(idx - 1 + items.length) % items.length].focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        items[0].focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        items[items.length - 1].focus();
+      }
+    });
+  });
+
+  // 点击外部关闭
+  document.addEventListener('click', e => {
+    document.querySelectorAll('.dropdown').forEach(dd => {
+      if (!dd.contains(e.target)) {
+        dd.querySelector('.dropdown__panel')?.classList.remove('is-open');
+        dd.querySelector('.dropdown__trigger')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  // 主题切换
+  function toggleTheme() {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    document.querySelector('.theme-toggle').textContent = next === 'dark' ? '切换浅色主题' : '切换深色主题';
+  }
+</script>
+</body>
+</html>

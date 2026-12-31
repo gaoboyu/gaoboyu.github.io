@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>筛选器</title>
+  <meta name='description' content='筛选器是多条件组合选股工具。条件自由叠加：市值区间、PE 区间、涨跌幅、成交量异动、行业归属……筛出的标的可一键加入自选表或导出数据。'>
+
+  <link rel="canonical" href="https://gaoboyu.github.io/products/screener/">
+  <link rel="alternate" type="application/rss+xml" title="野美笔记" href="/feed.xml">
+
+  <!-- Fonts: Inter（终端无衬线正文 + tabular-nums；preconnect + display=swap 防 FOIT） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+  
+  @media(prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}.text-left{text-align:left}.text-right{text-align:right}.text-center{text-align:center}.text-justify{text-align:justify}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.vertical-center{display:flex;align-items:center;justify-content:center}.show{display:block}.hide{display:none}.invisible{visibility:hidden}.float-left{float:left}.float-right{float:right}.no-padding{padding:0}.no-margin{margin:0}.list-reset{list-style-type:none;margin:0;padding:0}.clearfix::after,.clearfix ::before{content:"";display:table;clear:both}.screen-reader-text{clip:rect(1px, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;width:1px;word-wrap:normal !important}/*! normalize.css v8.0.0 | MIT License | github.com/necolas/normalize.css */html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}h1{font-size:2em;margin:.67em 0}hr{box-sizing:content-box;height:0;overflow:visible}pre{font-family:monospace,monospace;font-size:1em}a{background-color:rgba(0,0,0,0)}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}code,kbd,samp{font-family:monospace,monospace;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-0.25em}sup{top:-0.5em}img{border-style:none}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:0}button,input{overflow:visible}button,select{text-transform:none}button,[type=button],[type=reset],[type=submit]{-webkit-appearance:button}button::-moz-focus-inner,[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner{border-style:none;padding:0}button:-moz-focusring,[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring{outline:1px dotted ButtonText}fieldset{padding:.35em .75em .625em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{vertical-align:baseline}textarea{overflow:auto}[type=checkbox],[type=radio]{box-sizing:border-box;padding:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}details{display:block}summary{display:list-item}template{display:none}[hidden]{display:none}body,h1,h2,h3,h4,h5,h6,p,blockquote,pre,dl,dd,ol,ul,fieldset,legend,figure,hr{margin:0;padding:0}li>ul,li>ol{margin-bottom:0}table{border-collapse:collapse;border-spacing:0}h1,h2,h3,h4,h5,h6,ul,ol,dl,blockquote,p,address,hr,table,fieldset,figure,pre{margin-bottom:20px}ul,ol,dd{margin-left:20px}.highlight{background:#131722;border:1px solid rgba(255,255,255,.42);border-radius:3px}.highlighter-rouge .highlight{background:#131722}.highlight .c{color:#8e95a4;font-style:italic}.highlight .err{color:#ef5350;background-color:rgba(239,83,80,.15)}.highlight .k{color:#7fb1ff;font-weight:700}.highlight .o{color:#b7bcc6;font-weight:bold}.highlight .cm{color:#8e95a4;font-style:italic}.highlight .cp{color:#b7bcc6;font-weight:bold}.highlight .c1{color:#8e95a4;font-style:italic}.highlight .cs{color:#b7bcc6;font-weight:bold;font-style:italic}.highlight .gd{color:#ef5350;background-color:rgba(239,83,80,.15)}.highlight .gd .x{color:#ef5350;background-color:rgba(239,83,80,.25)}.highlight .ge{font-style:italic}.highlight .gr{color:#ef5350}.highlight .gh{color:#7fb1ff}.highlight .gi{color:#26a69a;background-color:rgba(38,166,154,.15)}.highlight .gi .x{color:#26a69a;background-color:rgba(38,166,154,.25)}.highlight .go{color:#8e95a4}.highlight .gp{color:#b7bcc6}.highlight .gs{font-weight:bold}.highlight .gu{color:#7fb1ff}.highlight .gt{color:#ef5350}.highlight .kc{color:#7fb1ff;font-weight:700}.highlight .kd{color:#7fb1ff;font-weight:700}.highlight .kp{color:#7fb1ff;font-weight:700}.highlight .kr{color:#7fb1ff;font-weight:700}.highlight .kt{color:#7fb1ff;font-weight:700}.highlight .m{color:#56b6c2}.highlight .s{color:#56b6c2}.highlight .na{color:#56b6c2}.highlight .nb{color:#b7bcc6}.highlight .nc{color:#7fb1ff;font-weight:bold}.highlight .no{color:#56b6c2}.highlight .ni{color:#b7bcc6}.highlight .ne{color:#ef5350;font-weight:bold}.highlight .nf{color:#7fb1ff;font-weight:bold}.highlight .nn{color:#b7bcc6}.highlight .nt{color:#ef5350}.highlight .nv{color:#ef5350}.highlight .ow{color:#7fb1ff;font-weight:bold}.highlight .w{color:#5c6370}.highlight .mf{color:#56b6c2}.highlight .mh{color:#56b6c2}.highlight .mi{color:#56b6c2}.highlight .mo{color:#56b6c2}.highlight .sb{color:#56b6c2}.highlight .sc{color:#56b6c2}.highlight .sd{color:#56b6c2}.highlight .s2{color:#56b6c2}.highlight .se{color:#56b6c2}.highlight .sh{color:#56b6c2}.highlight .si{color:#56b6c2}.highlight .sx{color:#56b6c2}.highlight .sr{color:#56b6c2}.highlight .s1{color:#56b6c2}.highlight .ss{color:#56b6c2}.highlight .bp{color:#b7bcc6}.highlight .vc{color:#ef5350}.highlight .vg{color:#ef5350}.highlight .vi{color:#ef5350}.highlight .il{color:#56b6c2}.container{max-width:1200px;padding-left:20px;padding-right:20px;margin:0 auto}.container-full{max-width:100%;padding-left:20px;padding-right:20px;margin:0 auto}.row{display:flex;flex-wrap:wrap;flex:0 1 auto;flex-direction:row;box-sizing:border-box;margin-left:-20px;margin-right:-20px}.col{padding-left:20px;padding-right:20px}[class^=col-]{flex:auto}.col-0{width:0%}.col-1{width:8.3333333333%}.col-2{width:16.6666666667%}.col-3{width:25%}.col-4{width:33.3333333333%}.col-5{width:41.6666666667%}.col-6{width:50%}.col-7{width:58.3333333333%}.col-8{width:66.6666666667%}.col-9{width:75%}.col-10{width:83.3333333333%}.col-11{width:91.6666666667%}.col-12{width:100%}.push-0{margin-left:0%}.push-1{margin-left:8.3333333333%}.push-2{margin-left:16.6666666667%}.push-3{margin-left:25%}.push-4{margin-left:33.3333333333%}.push-5{margin-left:41.6666666667%}.push-6{margin-left:50%}.push-7{margin-left:58.3333333333%}.push-8{margin-left:66.6666666667%}.push-9{margin-left:75%}.push-10{margin-left:83.3333333333%}.push-11{margin-left:91.6666666667%}.push-12{margin-left:100%}.pull-0{margin-right:0%}.pull-1{margin-right:8.3333333333%}.pull-2{margin-right:16.6666666667%}.pull-3{margin-right:25%}.pull-4{margin-right:33.3333333333%}.pull-5{margin-right:41.6666666667%}.pull-6{margin-right:50%}.pull-7{margin-right:58.3333333333%}.pull-8{margin-right:66.6666666667%}.pull-9{margin-right:75%}.pull-10{margin-right:83.3333333333%}.pull-11{margin-right:91.6666666667%}.pull-12{margin-right:100%}@media(max-width: 992px){.col-d-0{width:0%}.col-d-1{width:8.3333333333%}.col-d-2{width:16.6666666667%}.col-d-3{width:25%}.col-d-4{width:33.3333333333%}.col-d-5{width:41.6666666667%}.col-d-6{width:50%}.col-d-7{width:58.3333333333%}.col-d-8{width:66.6666666667%}.col-d-9{width:75%}.col-d-10{width:83.3333333333%}.col-d-11{width:91.6666666667%}.col-d-12{width:100%}.push-d-0{margin-left:0%}.push-d-1{margin-left:8.3333333333%}.push-d-2{margin-left:16.6666666667%}.push-d-3{margin-left:25%}.push-d-4{margin-left:33.3333333333%}.push-d-5{margin-left:41.6666666667%}.push-d-6{margin-left:50%}.push-d-7{margin-left:58.3333333333%}.push-d-8{margin-left:66.6666666667%}.push-d-9{margin-left:75%}.push-d-10{margin-left:83.3333333333%}.push-d-11{margin-left:91.6666666667%}.push-d-12{margin-left:100%}.pull-d-0{margin-right:0%}.pull-d-1{margin-right:8.3333333333%}.pull-d-2{margin-right:16.6666666667%}.pull-d-3{margin-right:25%}.pull-d-4{margin-right:33.3333333333%}.pull-d-5{margin-right:41.6666666667%}.pull-d-6{margin-right:50%}.pull-d-7{margin-right:58.3333333333%}.pull-d-8{margin-right:66.6666666667%}.pull-d-9{margin-right:75%}.pull-d-10{margin-right:83.3333333333%}.pull-d-11{margin-right:91.6666666667%}.pull-d-12{margin-right:100%}}@media(max-width: 768px){.col-t-0{width:0%}.col-t-1{width:8.3333333333%}.col-t-2{width:16.6666666667%}.col-t-3{width:25%}.col-t-4{width:33.3333333333%}.col-t-5{width:41.6666666667%}.col-t-6{width:50%}.col-t-7{width:58.3333333333%}.col-t-8{width:66.6666666667%}.col-t-9{width:75%}.col-t-10{width:83.3333333333%}.col-t-11{width:91.6666666667%}.col-t-12{width:100%}.push-t-0{margin-left:0%}.push-t-1{margin-left:8.3333333333%}.push-t-2{margin-left:16.6666666667%}.push-t-3{margin-left:25%}.push-t-4{margin-left:33.3333333333%}.push-t-5{margin-left:41.6666666667%}.push-t-6{margin-left:50%}.push-t-7{margin-left:58.3333333333%}.push-t-8{margin-left:66.6666666667%}.push-t-9{margin-left:75%}.push-t-10{margin-left:83.3333333333%}.push-t-11{margin-left:91.6666666667%}.push-t-12{margin-left:100%}.pull-t-0{margin-right:0%}.pull-t-1{margin-right:8.3333333333%}.pull-t-2{margin-right:16.6666666667%}.pull-t-3{margin-right:25%}.pull-t-4{margin-right:33.3333333333%}.pull-t-5{margin-right:41.6666666667%}.pull-t-6{margin-right:50%}.pull-t-7{margin-right:58.3333333333%}.pull-t-8{margin-right:66.6666666667%}.pull-t-9{margin-right:75%}.pull-t-10{margin-right:83.3333333333%}.pull-t-11{margin-right:91.6666666667%}.pull-t-12{margin-right:100%}}@media(max-width: 576px){.col-m-0{width:0%}.col-m-1{width:8.3333333333%}.col-m-2{width:16.6666666667%}.col-m-3{width:25%}.col-m-4{width:33.3333333333%}.col-m-5{width:41.6666666667%}.col-m-6{width:50%}.col-m-7{width:58.3333333333%}.col-m-8{width:66.6666666667%}.col-m-9{width:75%}.col-m-10{width:83.3333333333%}.col-m-11{width:91.6666666667%}.col-m-12{width:100%}.push-m-0{margin-left:0%}.push-m-1{margin-left:8.3333333333%}.push-m-2{margin-left:16.6666666667%}.push-m-3{margin-left:25%}.push-m-4{margin-left:33.3333333333%}.push-m-5{margin-left:41.6666666667%}.push-m-6{margin-left:50%}.push-m-7{margin-left:58.3333333333%}.push-m-8{margin-left:66.6666666667%}.push-m-9{margin-left:75%}.push-m-10{margin-left:83.3333333333%}.push-m-11{margin-left:91.6666666667%}.push-m-12{margin-left:100%}.pull-m-0{margin-right:0%}.pull-m-1{margin-right:8.3333333333%}.pull-m-2{margin-right:16.6666666667%}.pull-m-3{margin-right:25%}.pull-m-4{margin-right:33.3333333333%}.pull-m-5{margin-right:41.6666666667%}.pull-m-6{margin-right:50%}.pull-m-7{margin-right:58.3333333333%}.pull-m-8{margin-right:66.6666666667%}.pull-m-9{margin-right:75%}.pull-m-10{margin-right:83.3333333333%}.pull-m-11{margin-right:91.6666666667%}.pull-m-12{margin-right:100%}}@media(max-width: 992px){.col-d-0{width:0%}.col-d-1{width:8.3333333333%}.col-d-2{width:16.6666666667%}.col-d-3{width:25%}.col-d-4{width:33.3333333333%}.col-d-5{width:41.6666666667%}.col-d-6{width:50%}.col-d-7{width:58.3333333333%}.col-d-8{width:66.6666666667%}.col-d-9{width:75%}.col-d-10{width:83.3333333333%}.col-d-11{width:91.6666666667%}.col-d-12{width:100%}.push-d-0{margin-left:0%}.push-d-1{margin-left:8.3333333333%}.push-d-2{margin-left:16.6666666667%}.push-d-3{margin-left:25%}.push-d-4{margin-left:33.3333333333%}.push-d-5{margin-left:41.6666666667%}.push-d-6{margin-left:50%}.push-d-7{margin-left:58.3333333333%}.push-d-8{margin-left:66.6666666667%}.push-d-9{margin-left:75%}.push-d-10{margin-left:83.3333333333%}.push-d-11{margin-left:91.6666666667%}.push-d-12{margin-left:100%}.pull-d-0{margin-right:0%}.pull-d-1{margin-right:8.3333333333%}.pull-d-2{margin-right:16.6666666667%}.pull-d-3{margin-right:25%}.pull-d-4{margin-right:33.3333333333%}.pull-d-5{margin-right:41.6666666667%}.pull-d-6{margin-right:50%}.pull-d-7{margin-right:58.3333333333%}.pull-d-8{margin-right:66.6666666667%}.pull-d-9{margin-right:75%}.pull-d-10{margin-right:83.3333333333%}.pull-d-11{margin-right:91.6666666667%}.pull-d-12{margin-right:100%}}@media(max-width: 768px){.col-t-0{width:0%}.col-t-1{width:8.3333333333%}.col-t-2{width:16.6666666667%}.col-t-3{width:25%}.col-t-4{width:33.3333333333%}.col-t-5{width:41.6666666667%}.col-t-6{width:50%}.col-t-7{width:58.3333333333%}.col-t-8{width:66.6666666667%}.col-t-9{width:75%}.col-t-10{width:83.3333333333%}.col-t-11{width:91.6666666667%}.col-t-12{width:100%}.push-t-0{margin-left:0%}.push-t-1{margin-left:8.3333333333%}.push-t-2{margin-left:16.6666666667%}.push-t-3{margin-left:25%}.push-t-4{margin-left:33.3333333333%}.push-t-5{margin-left:41.6666666667%}.push-t-6{margin-left:50%}.push-t-7{margin-left:58.3333333333%}.push-t-8{margin-left:66.6666666667%}.push-t-9{margin-left:75%}.push-t-10{margin-left:83.3333333333%}.push-t-11{margin-left:91.6666666667%}.push-t-12{margin-left:100%}.pull-t-0{margin-right:0%}.pull-t-1{margin-right:8.3333333333%}.pull-t-2{margin-right:16.6666666667%}.pull-t-3{margin-right:25%}.pull-t-4{margin-right:33.3333333333%}.pull-t-5{margin-right:41.6666666667%}.pull-t-6{margin-right:50%}.pull-t-7{margin-right:58.3333333333%}.pull-t-8{margin-right:66.6666666667%}.pull-t-9{margin-right:75%}.pull-t-10{margin-right:83.3333333333%}.pull-t-11{margin-right:91.6666666667%}.pull-t-12{margin-right:100%}}@media(max-width: 576px){.col-m-0{width:0%}.col-m-1{width:8.3333333333%}.col-m-2{width:16.6666666667%}.col-m-3{width:25%}.col-m-4{width:33.3333333333%}.col-m-5{width:41.6666666667%}.col-m-6{width:50%}.col-m-7{width:58.3333333333%}.col-m-8{width:66.6666666667%}.col-m-9{width:75%}.col-m-10{width:83.3333333333%}.col-m-11{width:91.6666666667%}.col-m-12{width:100%}.push-m-0{margin-left:0%}.push-m-1{margin-left:8.3333333333%}.push-m-2{margin-left:16.6666666667%}.push-m-3{margin-left:25%}.push-m-4{margin-left:33.3333333333%}.push-m-5{margin-left:41.6666666667%}.push-m-6{margin-left:50%}.push-m-7{margin-left:58.3333333333%}.push-m-8{margin-left:66.6666666667%}.push-m-9{margin-left:75%}.push-m-10{margin-left:83.3333333333%}.push-m-11{margin-left:91.6666666667%}.push-m-12{margin-left:100%}.pull-m-0{margin-right:0%}.pull-m-1{margin-right:8.3333333333%}.pull-m-2{margin-right:16.6666666667%}.pull-m-3{margin-right:25%}.pull-m-4{margin-right:33.3333333333%}.pull-m-5{margin-right:41.6666666667%}.pull-m-6{margin-right:50%}.pull-m-7{margin-right:58.3333333333%}.pull-m-8{margin-right:66.6666666667%}.pull-m-9{margin-right:75%}.pull-m-10{margin-right:83.3333333333%}.pull-m-11{margin-right:91.6666666667%}.pull-m-12{margin-right:100%}}@media(max-width: 992px){.col-d-0{width:0%}.col-d-1{width:8.3333333333%}.col-d-2{width:16.6666666667%}.col-d-3{width:25%}.col-d-4{width:33.3333333333%}.col-d-5{width:41.6666666667%}.col-d-6{width:50%}.col-d-7{width:58.3333333333%}.col-d-8{width:66.6666666667%}.col-d-9{width:75%}.col-d-10{width:83.3333333333%}.col-d-11{width:91.6666666667%}.col-d-12{width:100%}.push-d-0{margin-left:0%}.push-d-1{margin-left:8.3333333333%}.push-d-2{margin-left:16.6666666667%}.push-d-3{margin-left:25%}.push-d-4{margin-left:33.3333333333%}.push-d-5{margin-left:41.6666666667%}.push-d-6{margin-left:50%}.push-d-7{margin-left:58.3333333333%}.push-d-8{margin-left:66.6666666667%}.push-d-9{margin-left:75%}.push-d-10{margin-left:83.3333333333%}.push-d-11{margin-left:91.6666666667%}.push-d-12{margin-left:100%}.pull-d-0{margin-right:0%}.pull-d-1{margin-right:8.3333333333%}.pull-d-2{margin-right:16.6666666667%}.pull-d-3{margin-right:25%}.pull-d-4{margin-right:33.3333333333%}.pull-d-5{margin-right:41.6666666667%}.pull-d-6{margin-right:50%}.pull-d-7{margin-right:58.3333333333%}.pull-d-8{margin-right:66.6666666667%}.pull-d-9{margin-right:75%}.pull-d-10{margin-right:83.3333333333%}.pull-d-11{margin-right:91.6666666667%}.pull-d-12{margin-right:100%}}@media(max-width: 768px){.col-t-0{width:0%}.col-t-1{width:8.3333333333%}.col-t-2{width:16.6666666667%}.col-t-3{width:25%}.col-t-4{width:33.3333333333%}.col-t-5{width:41.6666666667%}.col-t-6{width:50%}.col-t-7{width:58.3333333333%}.col-t-8{width:66.6666666667%}.col-t-9{width:75%}.col-t-10{width:83.3333333333%}.col-t-11{width:91.6666666667%}.col-t-12{width:100%}.push-t-0{margin-left:0%}.push-t-1{margin-left:8.3333333333%}.push-t-2{margin-left:16.6666666667%}.push-t-3{margin-left:25%}.push-t-4{margin-left:33.3333333333%}.push-t-5{margin-left:41.6666666667%}.push-t-6{margin-left:50%}.push-t-7{margin-left:58.3333333333%}.push-t-8{margin-left:66.6666666667%}.push-t-9{margin-left:75%}.push-t-10{margin-left:83.3333333333%}.push-t-11{margin-left:91.6666666667%}.push-t-12{margin-left:100%}.pull-t-0{margin-right:0%}.pull-t-1{margin-right:8.3333333333%}.pull-t-2{margin-right:16.6666666667%}.pull-t-3{margin-right:25%}.pull-t-4{margin-right:33.3333333333%}.pull-t-5{margin-right:41.6666666667%}.pull-t-6{margin-right:50%}.pull-t-7{margin-right:58.3333333333%}.pull-t-8{margin-right:66.6666666667%}.pull-t-9{margin-right:75%}.pull-t-10{margin-right:83.3333333333%}.pull-t-11{margin-right:91.6666666667%}.pull-t-12{margin-right:100%}}@media(max-width: 576px){.col-m-0{width:0%}.col-m-1{width:8.3333333333%}.col-m-2{width:16.6666666667%}.col-m-3{width:25%}.col-m-4{width:33.3333333333%}.col-m-5{width:41.6666666667%}.col-m-6{width:50%}.col-m-7{width:58.3333333333%}.col-m-8{width:66.6666666667%}.col-m-9{width:75%}.col-m-10{width:83.3333333333%}.col-m-11{width:91.6666666667%}.col-m-12{width:100%}.push-m-0{margin-left:0%}.push-m-1{margin-left:8.3333333333%}.push-m-2{margin-left:16.6666666667%}.push-m-3{margin-left:25%}.push-m-4{margin-left:33.3333333333%}.push-m-5{margin-left:41.6666666667%}.push-m-6{margin-left:50%}.push-m-7{margin-left:58.3333333333%}.push-m-8{margin-left:66.6666666667%}.push-m-9{margin-left:75%}.push-m-10{margin-left:83.3333333333%}.push-m-11{margin-left:91.6666666667%}.push-m-12{margin-left:100%}.pull-m-0{margin-right:0%}.pull-m-1{margin-right:8.3333333333%}.pull-m-2{margin-right:16.6666666667%}.pull-m-3{margin-right:25%}.pull-m-4{margin-right:33.3333333333%}.pull-m-5{margin-right:41.6666666667%}.pull-m-6{margin-right:50%}.pull-m-7{margin-right:58.3333333333%}.pull-m-8{margin-right:66.6666666667%}.pull-m-9{margin-right:75%}.pull-m-10{margin-right:83.3333333333%}.pull-m-11{margin-right:91.6666666667%}.pull-m-12{margin-right:100%}}img[data-action=zoom]{cursor:pointer;cursor:-webkit-zoom-in;cursor:-moz-zoom-in}.zoom-img,.zoom-img-wrap{position:relative;z-index:666;-webkit-transition:all 300ms;-o-transition:all 300ms;transition:all 300ms}img.zoom-img{cursor:pointer;cursor:-webkit-zoom-out;cursor:-moz-zoom-out}.zoom-overlay{z-index:420;background:rgba(19,23,34,.92);position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0;-webkit-transition:opacity 300ms;-o-transition:opacity 300ms;transition:opacity 300ms}.zoom-overlay-open .zoom-overlay{opacity:1}.zoom-overlay-open,.zoom-overlay-transitioning{cursor:default}*,*::after,*::before{box-sizing:border-box}html{background-color:#131722;color-scheme:dark}body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.75;color:#d1d4dc;background-color:#131722;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body input,body textarea{border:1px solid rgba(255,255,255,.16);outline:none}body input:focus:required:invalid,body textarea:focus:required:invalid{border-color:#ef5350}body input:required:valid,body textarea:required:valid{border-color:#26a69a}::placeholder{color:#8e95a4}.skip-link{position:absolute;top:-100px;left:16px;z-index:200;padding:10px 16px;font-size:14px;font-weight:700;color:#fff;background:#7fb1ff;border-radius:3px;transition:top .25s ease}.skip-link:focus{top:12px}::selection{color:#fff;background-color:#7fb1ff}h1,h2,h3,h4,h5,h6{font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;line-height:initial;letter-spacing:.5px;color:#eaecef;text-align:left}h1{font-size:36px;margin:32px 0 12px}h2{font-size:28px;margin:28px 0 10px}h3{font-size:24px;margin:20px 0 8px}h4{font-size:20px}h5{font-size:18px}h6{font-size:16px}blockquote{margin:30px -100px;font-size:28px;line-height:45px;letter-spacing:.5px;font-style:normal;text-align:center;color:#eaecef;border-left:3px solid #2962ff;padding-left:20px}@media only screen and (max-width: 768px){blockquote{margin:30px 0;font-size:24px;line-height:38px}}pre{overflow:auto;padding:15px;margin-bottom:0;font-size:14px;white-space:pre-wrap;word-wrap:break-word;word-break:break-all;background:#1e222d;border:1px solid rgba(255,255,255,.16);border-radius:3px}img,.zoom-img-wrap{max-width:100%;height:auto;vertical-align:middle}img+em,.zoom-img-wrap+em{text-align:center;display:block;font-style:normal;font-weight:normal;font-size:14px;color:#b7bcc6}a{text-decoration:none;color:#5b9bff;transition:all .15s ease-out}a:focus-visible{outline:2px solid rgba(91,155,255,.7);outline-offset:2px}a:hover{color:#7fb1ff}a:active{color:#7fb1ff}hr{display:block;height:1px;width:60%;margin:40px auto;border:0;border-top:1px solid rgba(255,255,255,.16)}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#131722}::-webkit-scrollbar-thumb{background:#2a2e39;border-radius:5px}::-webkit-scrollbar-thumb:hover{background:#7fb1ff}.header{position:relative;height:100px}.header .header__overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;background-color:rgba(19,23,34,.72);cursor:pointer;opacity:0;visibility:hidden;transition:all .5s ease}@media only screen and (max-width: 992px){.header .header__overlay.is-visible{opacity:1;visibility:visible}}.logo{position:absolute;top:50%;left:0;transform:translateY(-50%)}.logo .logo__link{font-size:30px;font-weight:700;letter-spacing:.5px;color:#eaecef;text-decoration:none;font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;transition:color .15s ease-out}.logo .logo__link:hover{color:#7fb1ff}.logo .logo__image{max-height:50px}.main-nav{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%)}.main-nav .nav-icon__close{display:none;font-size:24px;text-align:right;cursor:pointer}.main-nav .nav-icon__close:hover{color:#eaecef}.main-nav .nav__title{display:none}.main-nav .nav__list{white-space:nowrap}.main-nav .nav__list .nav__item{display:inline-block}.main-nav .nav__list .nav__item .nav__link{display:inline-block;padding:10px 30px;font-size:14px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#b7bcc6}.main-nav .nav__list .nav__item .nav__link:focus-visible{outline:2px solid rgba(91,155,255,.7);outline-offset:2px}.main-nav .nav__list .nav__item .nav__link{position:relative}.main-nav .nav__list .nav__item .nav__link::after{content:"";position:absolute;left:30px;right:30px;bottom:4px;height:2px;border-top:2px solid #7fb1ff;background:none;transform:scaleX(0);transition:transform .15s ease-out,opacity .15s ease-out;opacity:0}.main-nav .nav__list .nav__item .nav__link:hover{color:#eaecef}.main-nav .nav__list .nav__item .nav__link:hover::after{transform:scaleX(1);opacity:1}@media only screen and (max-width: 992px){.main-nav .main-nav__box{display:none}}@media only screen and (max-width: 768px){.main-nav .main-nav{display:none}}.nav-buttons{position:absolute;top:50%;right:0;transform:translateY(-50%);font-size:21px}.nav-buttons .nav__icon{color:#b7bcc6;cursor:pointer;transition:color .15s ease-out}.nav-buttons .nav__icon:hover{color:#7fb1ff}.nav-buttons .nav__icon-menu{display:none;margin-right:10px}.nav-buttons .nav__icon-menu:hover{color:#7fb1ff}@media only screen and (max-width: 992px){.nav-buttons .nav__icon-menu{display:inline-block}}.hero{padding:80px 0;margin-bottom:80px;position:relative;overflow:hidden;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);background-size:24px 24px;background-repeat:repeat;border:1px solid rgba(255,255,255,.42);border-radius:3px}.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg, transparent, rgba(19, 23, 34, 0.85));pointer-events:none}.hero .last-item{display:flex}.hero .hero__content{display:flex;flex-direction:column;justify-content:center;width:100%;padding:0 40px 0 0;position:relative;z-index:1}.hero .hero__content .hero__title{font-size:40px;font-weight:normal;font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;color:#eaecef;letter-spacing:1px;margin-bottom:16px}.hero .hero__content .hero__subtitle{font-size:18px;line-height:32px;letter-spacing:.5px;color:#d1d4dc}.hero .hero__content .hero__social{display:flex}.hero .hero__content .hero__social-title{font-weight:700;color:#eaecef}.hero .hero__image{position:relative}.hero .hero__image img{border:1px solid rgba(255,255,255,.42);display:block;max-width:100%}@media only screen and (max-width: 992px){.hero .hero__content{padding:0}.hero .hero__content .hero__subtitle{font-size:16px;line-height:28px}}@media only screen and (max-width: 768px){.hero{margin-bottom:40px}.hero .last-item{order:1}.hero .hero__content .hero__title{margin-bottom:20px;font-size:30px}.hero .hero__image{margin-bottom:20px}}@media only screen and (max-width: 576px){.hero{padding:40px 0}}.search{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;transform:scale(0.95);opacity:0;background:rgba(19,23,34,.97);transition:all 250ms ease}.search.is-visible{transform:scale(1);z-index:120;opacity:1;transition:all 250ms ease}.search__box{width:50%;margin:0 auto;padding-top:100px}@media only screen and (max-width: 992px){.search__box{width:70%;padding-top:70px}}@media only screen and (max-width: 576px){.search__box{width:100%;padding-top:30px}}.search__group{margin-bottom:50px}.search__group .search__close{margin-bottom:30px;font-size:27px;text-align:right;cursor:pointer;color:#b7bcc6;transition:color .15s ease-out}.search__group .search__close:hover{color:#7fb1ff}.search__group .search__text{width:100%;padding:16px 20px;letter-spacing:.5px;border-radius:30px;border:1px solid rgba(255,255,255,.42);color:#eaecef;background:#2a2e39;transition:border-color .15s ease-out,box-shadow .15s ease-out}.search__group .search__text:focus{outline:none;border-color:#7fb1ff;box-shadow:inset 0 -2px 0 #7fb1ff}.search__group .search__text::placeholder{letter-spacing:.5px;color:#8e95a4}.search-results-list{height:65vh;margin:0;padding:0 20px;list-style:decimal;overflow:auto;white-space:normal}.search-results-list .search-results__item{margin-bottom:10px;padding-left:10px;padding-bottom:10px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.16)}.search-results-list .search-results__item:first-child{padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}.search-results-list .search-results__link{font-size:18px;font-weight:700;letter-spacing:.5px;color:#eaecef}.search-results-list .search-results__link:focus-visible{outline:2px solid rgba(91,155,255,.7);outline-offset:2px}.search-results-list .search-results__link:hover{color:#7fb1ff}.search-results-list .search-results__date{font-size:12px;color:#b7bcc6}.search-results-list .no-results{list-style:none;padding:20px 0;font-size:18px;font-weight:700;letter-spacing:.5px;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}.pagination{margin:20px 0 40px;padding:40px 0;text-align:center}@media only screen and (max-width: 576px){.pagination{margin:0 0 20px}}.pagination__list{display:flex;justify-content:space-between;align-items:center}.pagination__list .next-link,.pagination__list .previous-link,.pagination__list .disabled{display:inline-block;width:140px;height:50px;line-height:50px;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:all .15s ease-out;border:1px solid rgba(255,255,255,.42);border-radius:3px;background:#1e222d}.pagination__list .next-link,.pagination__list .previous-link{color:#b7bcc6;position:relative;overflow:hidden}.pagination__list .next-link:hover,.pagination__list .previous-link:hover{color:#7fb1ff;border-color:#7fb1ff;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);background-size:24px 24px;background-repeat:repeat}.pagination__list .disabled{color:#8e95a4;cursor:not-allowed;opacity:.6}.pagination__list .counter-box a,.pagination__list .counter-box span{padding:0 5px;font-size:15px;color:#b7bcc6}.pagination__list .counter-box a:hover{color:#7fb1ff}.pagination__list .counter-box .active-link{font-weight:700;color:#7fb1ff}@media only screen and (max-width: 576px){.pagination__list{flex-direction:column}.pagination__list .next-link,.pagination__list .previous-link,.pagination__list .disabled{margin:10px 0}}.footer{position:relative;padding:80px 0 40px;text-align:center;border-top:1px solid rgba(255,255,255,.16);background:#131722}.footer::before{content:"";position:absolute;top:-1px;left:10%;right:10%;height:0;border-top:1px solid #7fb1ff;-webkit-mask-image:linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);mask-image:linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);opacity:.5}.footer .contact{margin-bottom:15px}.footer .copyright a{color:#b7bcc6;transition:color .15s ease-out}.footer .copyright a:hover{color:#7fb1ff}@media only screen and (max-width: 576px){.footer{padding:40px 0 20px}}.lates-title{position:relative;margin-bottom:80px;font-size:14px;line-height:24px;letter-spacing:1px;text-transform:uppercase;font-weight:normal;text-align:center}.lates-title:after,.lates-title:before{content:"";display:block;position:absolute;top:50%;transform:translateY(-50%);height:0;border-top:1px solid #7fb1ff;opacity:.5}.lates-title:after{width:calc(50% - 90px);left:0;transform:translateY(-50%) scaleX(-1)}.lates-title:before{width:calc(50% - 90px);right:0}@media only screen and (max-width: 768px){.lates-title{margin-bottom:40px}.lates-title:after,.lates-title:before{width:calc(50% - 70px)}}.page-title-box{padding:80px 0;border-top:1px solid rgba(255,255,255,.16)}.page-title-box .page-title{font-size:57px;line-height:70px;margin:0}@media only screen and (max-width: 576px){.page-title-box{padding:40px 0}.page-title-box .page-title{font-size:47px;line-height:53px}}.page__head .page-image{background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#1e222d;border:1px solid rgba(255,255,255,.16);border-radius:3px}.page{margin:80px auto}.page img{margin:30px 0}@media only screen and (max-width: 768px){.page{margin:40px auto}}.page-box{text-align:center}.page-box .back-arrow a{display:inline-block;margin-left:10px;color:#b7bcc6;font-weight:700;transition:color .15s ease-out}.page-box .back-arrow a:hover{color:#7fb1ff}.header{position:sticky;top:0;z-index:100;height:64px;background:rgba(19,23,34,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.16)}.header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg, transparent, #7FB1FF 50%, transparent);opacity:.5}.header .container{max-width:none}.header .logo{position:static;transform:none}.header .logo .logo__link{font-size:24px;line-height:64px}.header .nav-buttons{position:static;transform:none;display:flex;align-items:center;height:64px}.header .header__overlay{z-index:99}.folio-main{max-width:1280px;margin:0 auto;padding:0 20px}.docs-main{display:flex;flex-direction:column}.docs-main .content{width:100%;padding:60px 0}.docs-pager{display:flex;gap:16px;width:100%;max-width:740px;margin:60px auto 90px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16)}.docs-pager .docs-pager__item{flex:1 1 0;display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid rgba(255,255,255,.42);border-radius:3px;background:#1e222d;color:#d1d4dc;transition:border-color .15s ease-out}.docs-pager .docs-pager__item:focus-visible{outline:2px solid rgba(91,155,255,.7);outline-offset:2px}.docs-pager .docs-pager__item{position:relative;overflow:hidden}.docs-pager .docs-pager__item::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);background-size:18px 18px;background-repeat:repeat;opacity:0;transition:opacity .15s ease-out;pointer-events:none}.docs-pager .docs-pager__item:hover{border-color:#7fb1ff}.docs-pager .docs-pager__item:hover::before{opacity:1}.docs-pager .docs-pager__item .docs-pager__label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b7bcc6;position:relative;z-index:1}.docs-pager .docs-pager__item .docs-pager__title{font-size:15px;font-weight:700;color:#eaecef;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:1}.docs-pager .docs-pager__item i{font-size:16px;color:#7fb1ff;align-self:flex-start;position:relative;z-index:1}.docs-pager .docs-pager__prev{align-items:flex-start;text-align:left}.docs-pager .docs-pager__prev i{align-self:flex-start}.docs-pager .docs-pager__next{align-items:flex-end;text-align:right}.docs-pager .docs-pager__next i{align-self:flex-end}@media only screen and (max-width: 992px){.folio-main{padding:0 16px}.docs-main .content{padding-left:24px;padding-right:24px}}@media only screen and (max-width: 768px){.docs-pager{flex-direction:column;margin:40px auto 60px}.docs-pager .docs-pager__item{min-height:88px}.docs-pager .docs-pager__item i{align-self:flex-start}.docs-pager .docs-pager__next{align-items:flex-start;text-align:left}}#main{scroll-margin-top:80px}.content>.post,.content>.page{max-width:680px;margin-left:auto;margin-right:auto}.content hr{width:60%;margin:40px auto;border-top:1px solid rgba(255,255,255,.16);background:none}.docs-sidebar{position:fixed;top:0;left:0;bottom:0;width:300px;height:100vh;padding:70px 20px 40px;background:#1e222d;border-left:1px solid rgba(255,255,255,.42);transform:translateX(-100%);visibility:hidden;transition:transform .5s cubic-bezier(0.7, 0.4, 0, 1),visibility 0s .5s;z-index:110}.docs-sidebar.is-open{transform:translateX(0);visibility:visible;transition:transform .5s cubic-bezier(0.7, 0.4, 0, 1)}.docs-sidebar .docs-nav{display:flex;flex-direction:column}.docs-sidebar .docs-single{min-height:44px;display:flex;align-items:center;padding:12px 16px;margin-bottom:4px;font-size:14px;font-weight:700;color:#d1d4dc;border-radius:3px;transition:color .15s ease-out,background .15s ease-out}.docs-sidebar .docs-single:hover{color:#eaecef;background:#2a2e39}.docs-sidebar .docs-single.is-active{color:#7fb1ff;background:#2a2e39;border-left:3px solid #2962ff;padding-left:13px}.section-ribbon{position:absolute;left:140px;right:120px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden;white-space:nowrap}.section-ribbon .ribbon__chip{display:inline-block;padding:0 12px;min-height:44px;line-height:44px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b7bcc6;text-decoration:none;border-left:1px solid rgba(255,255,255,.16);transition:color .15s ease-out,background .15s ease-out}.section-ribbon .ribbon__chip:first-child{border-left:0}.section-ribbon .ribbon__chip:hover{color:#eaecef;background:#1e222d}.section-ribbon .ribbon__chip.is-current{color:#7fb1ff;background:#2a2e39;border-left:2px solid #2962ff;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);background-size:24px 24px;background-repeat:repeat}@media only screen and (max-width: 992px){.section-ribbon .ribbon__chip{padding:0 10px;font-size:12px;min-height:44px;line-height:44px;border-left:0}}@media only screen and (max-width: 768px){.section-ribbon{display:none}}.ribbon__finance{position:relative;display:inline-flex}.ribbon__finance .ribbon__chip--finance{border-left:1px solid rgba(255,255,255,.16)}.ribbon__finance:first-child .ribbon__chip--finance{border-left:0}.ribbon__finance.is-current .ribbon__chip--finance{color:#7fb1ff;background:#2a2e39;border-left:2px solid #2962ff;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);background-size:24px 24px;background-repeat:repeat}.ribbon__panel{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;max-width:min(320px,80vw);padding:12px 0;background:#1e222d;border:1px solid rgba(255,255,255,.34);box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease-out,transform .15s ease-out,visibility .15s;z-index:70}.ribbon__panel .ribbon__panel-list{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}.ribbon__panel .ribbon__panel-link{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 14px;font-size:13px;color:#b7bcc6;text-decoration:none;transition:color .12s ease-out,background .12s ease-out}.ribbon__panel .ribbon__panel-link:hover{color:#eaecef;background:#2a2e39;text-decoration:none}.ribbon__panel .ribbon__badge{font-size:10px;color:#8e95a4;border:1px solid rgba(255,255,255,.16);border-radius:2px;padding:0 3px;line-height:14px}.ribbon__finance:hover .ribbon__panel,.ribbon__finance:focus-within .ribbon__panel{opacity:1;visibility:visible;transform:translateY(0)}.finance-drawer{border-top:1px solid rgba(255,255,255,.16);margin-top:8px;padding-top:8px}.finance-drawer__summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-size:13px;font-weight:700;letter-spacing:1px;color:#b7bcc6;background:rgba(0,0,0,0);border:0;cursor:pointer;list-style:none}.finance-drawer__summary::-webkit-details-marker{display:none}.finance-drawer__summary::after{content:"▸";margin-left:auto;font-size:11px;color:#8e95a4;transition:transform .15s ease-out}.finance-drawer[open] .finance-drawer__summary{color:#eaecef;background:#1e222d;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);background-size:24px 24px;background-repeat:repeat}.finance-drawer[open] .finance-drawer__summary::after{transform:rotate(90deg)}.finance-drawer__summary:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #2962ff}.finance-drawer__count{font-size:10px;font-weight:400;letter-spacing:0;color:#8e95a4}.finance-drawer__body{display:grid;grid-template-columns:1fr;gap:2px;padding:4px 0 8px}.finance-drawer__group{padding:6px 12px}.finance-drawer__channel{margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8e95a4}.finance-drawer__items{display:grid;gap:2px;margin:0;padding:0;list-style:none}.finance-drawer__link{display:flex;align-items:center;justify-content:space-between;min-height:36px;font-size:14px;color:#b7bcc6;text-decoration:none;transition:color .15s ease-out}.finance-drawer__link:hover{color:#eaecef;background:#1e222d}@media only screen and (min-width: 769px){.docs-sidebar .finance-drawer{display:none}}.dot-band{height:48px;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);background-size:24px 24px;background-repeat:repeat;opacity:.6}.folio-grid{margin-bottom:80px}.card{display:block;position:relative;overflow:hidden;background:#1e222d;border:1px solid rgba(255,255,255,.34);border-radius:3px;text-decoration:none;color:inherit;transition:border-color .15s ease-out}.card:focus-visible{outline:2px solid rgba(91,155,255,.7);outline-offset:2px}.card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);background-size:18px 18px;background-repeat:repeat;opacity:0;transition:opacity .15s ease-out;pointer-events:none;z-index:0}.card:hover{border-color:#7fb1ff}.card:hover::before{opacity:1}.card .card__media,.card .card__body{position:relative;z-index:1}.card .card__media{width:100%;padding-top:62.5%;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#2a2e39}.card .card__body{padding:20px}.card .card__title{margin:0 0 10px;font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;color:#eaecef;transition:color .15s ease-out}.card--featured .card__title{font-size:24px;line-height:34px}.card--featured .card__excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px;color:#b7bcc6;font-size:15px;line-height:24px}.card--featured .card__meta{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b7bcc6}.card--featured .card__meta .card__tags{color:#2962ff}.card--compact .card__body{padding:16px}.card--compact .card__title{font-size:18px;line-height:26px}.folio-grid .col .card--compact+.card--compact{margin-top:20px}.card--mid .card__body{padding:16px}.card--mid .card__title{font-size:20px;line-height:30px}.card--mid .card__excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px;color:#b7bcc6;font-size:14px;line-height:22px}.card--row{display:flex;align-items:center;gap:20px;padding:20px 20px;background:rgba(0,0,0,0);border:0;border-top:1px solid rgba(255,255,255,.16);border-radius:0}.card--row::before{display:none}.card--row:hover{background:#1e222d;border-color:rgba(0,0,0,0);border-top-color:rgba(255,255,255,.16)}.card--row:hover .card__title{color:#7fb1ff}.card--row .card__media{width:96px;flex:0 0 96px;padding-top:60px;border:1px solid rgba(255,255,255,.16);border-radius:3px}.card--row .card__body{flex:1 1 auto;padding:0;display:flex;align-items:baseline;gap:20px}.card--row .card__title{flex:1 1 auto;margin:0;font-size:18px;line-height:26px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card--row .card__date{flex:0 0 auto;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b7bcc6}.card:hover .card__title{color:#7fb1ff}.atlas{margin-bottom:80px}.atlas .atlas__hint{margin:10px 0 0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b7bcc6}.atlas__grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:40px;margin-top:40px}.atlas__cell{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:32px 16px;min-height:110px;border:1px solid rgba(255,255,255,.34);border-radius:3px;text-decoration:none;transition:border-color .15s ease-out,background .15s ease-out}.atlas__cell:focus-visible{outline:2px solid rgba(91,155,255,.7);outline-offset:2px}.atlas__cell::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);background-size:24px 24px;background-repeat:repeat;opacity:0;transition:opacity .15s ease-out;pointer-events:none}.atlas__cell:hover{border-color:rgba(255,255,255,.34);background:#2a2e39}.atlas__cell:hover::before{opacity:1}.atlas__cell .atlas__serial{position:relative;z-index:1;font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;font-size:28px;line-height:1;color:#b7bcc6;transition:color .15s ease-out}.atlas__cell .atlas__name{position:relative;z-index:1;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#eaecef;transition:color .15s ease-out}.atlas__cell .atlas__count{position:relative;z-index:1;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b7bcc6}.atlas__cell:hover .atlas__serial,.atlas__cell:hover .atlas__name{color:#7fb1ff}.atlas__cell--empty{border-style:solid;background:rgba(0,0,0,0);pointer-events:none}.atlas__cell--empty::before{display:none}.breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:60px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.breadcrumb .breadcrumb__item{color:#b7bcc6;text-decoration:none;transition:color .15s ease-out}.breadcrumb .breadcrumb__item:hover{color:#7fb1ff}.breadcrumb .breadcrumb__item--current{color:#eaecef}.breadcrumb .breadcrumb__sep{color:rgba(255,255,255,.16)}.section-head{padding-top:60px;margin-bottom:40px}.section-title{font-size:40px;line-height:56px;margin:0 0 10px}.section-meta{display:flex;align-items:baseline;gap:20px}.section-meta .section-serial{font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;font-size:20px;color:#2962ff}.section-meta .section-count{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b7bcc6}.folio-divider{display:block;width:100%;height:0;margin:40px 0 60px;border:0;border-top:1px solid #7fb1ff;opacity:.6}.ledger-wrap{display:flex;align-items:flex-start;gap:40px;max-width:1040px;margin:0 auto}.ledger-col{flex:1 1 auto;min-width:0;max-width:740px}.ledger__group{margin:40px 0 20px;font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#7fb1ff;border-left:1px solid rgba(255,255,255,.16);padding-left:12px}.ledger__row{display:flex;align-items:baseline;gap:20px;padding:20px 0;min-height:56px;border-top:1px solid rgba(255,255,255,.16);text-decoration:none;transition:background .15s ease-out}.ledger__row:focus-visible{outline:2px solid rgba(91,155,255,.7);outline-offset:2px}.ledger__row:first-child{border-top:0}.ledger__row:hover{background:#1e222d}.ledger__row:hover .ledger__title,.ledger__row:hover .ledger__serial{color:#7fb1ff}.ledger__row .ledger__serial{flex:0 0 auto;font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;font-size:16px;color:#b7bcc6;transition:color .15s ease-out}.ledger__row .ledger__title{flex:1 1 auto;min-width:0;font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;font-size:17px;line-height:26px;color:#eaecef;border-bottom:1px solid rgba(255,255,255,.16);margin:0 10px;transform:translateY(-4px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .15s ease-out}.ledger__row .ledger__meta{flex:0 0 auto;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b7bcc6}.ledger__group+.ledger__row,.ledger__group~.ledger__row{padding-left:24px}.marginalia{flex:0 0 220px;position:sticky;top:84px;max-height:calc(100vh - 104px);overflow-y:auto;padding-left:40px;border-left:1px solid rgba(255,255,255,.16)}.marginalia .marginalia__label{margin-bottom:20px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b7bcc6}.marginalia .marginalia__list{display:flex;flex-direction:column}.marginalia .marginalia__link{display:block;padding:10px 0;font-family:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif;font-size:14px;line-height:22px;color:#b7bcc6;text-decoration:none;border-top:1px solid rgba(255,255,255,.16);transition:color .15s ease-out}.marginalia .marginalia__link:focus-visible{outline:2px solid rgba(91,155,255,.7);outline-offset:2px}.marginalia .marginalia__link:first-child{border-top:0}.marginalia .marginalia__link:hover{color:#eaecef}.marginalia .marginalia__link.is-current{color:#7fb1ff;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);background-size:24px 24px;background-repeat:repeat;padding-left:20px}.marginalia .marginalia__back{display:inline-block;margin-top:40px;font-size:12px;color:#7fb1ff;text-decoration:none}.marginalia .marginalia__back:focus-visible{outline:2px solid rgba(91,155,255,.7);outline-offset:2px}.marginalia .marginalia__back:hover{text-decoration:underline}.post-title-box{padding-top:60px}.post-title{font-size:36px !important;line-height:50px !important;width:100% !important;max-width:740px}.post__head{margin:40px 0;max-width:740px}.post__head .post-image{width:100%;padding-top:62.5%;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#1e222d;border:1px solid rgba(255,255,255,.42);border-radius:3px;position:relative}.post__head .post-image::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(180deg, transparent, rgba(19, 23, 34, 0.9));pointer-events:none}.post-tags-strip{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:60px}.post-tags-strip .post-tags-strip__tag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#2962ff;text-decoration:none;padding:10px 20px;border:1px solid rgba(255,255,255,.16);border-radius:3px;transition:color .15s ease-out,border-color .15s ease-out}.post-tags-strip .post-tags-strip__tag:hover{color:#7fb1ff;border-color:#7fb1ff}.back-atlas{margin:60px 0 80px;text-align:center}.back-atlas a{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b7bcc6;text-decoration:none;transition:color .15s ease-out}.back-atlas a:hover{color:#7fb1ff}@media only screen and (max-width: 992px){.atlas__grid{grid-template-columns:repeat(2, 1fr)}.marginalia{display:none}}@media only screen and (max-width: 768px){.atlas__grid{grid-template-columns:1fr}.ledger-wrap{flex-direction:column}.ledger__row{flex-wrap:wrap;padding:16px 0;min-height:56px}.ledger__row .ledger__title{flex-basis:100%;order:2;border-bottom:0;margin:10px 0 0;transform:none;white-space:normal}.ledger__row .ledger__meta{order:3;flex-basis:100%;text-align:right;margin-top:10px}.ledger__row .ledger__serial{order:1}.ledger__row .ledger__title{order:2}.marginalia{display:block;position:static;max-height:none;overflow:visible;border-left:0;border-top:1px solid rgba(255,255,255,.16);padding:40px 0 60px}.marginalia .marginalia__list .marginalia__link{min-height:44px;display:flex;align-items:center}.ledger-col{order:2}.marginalia{order:1}.card--row{flex-direction:column;align-items:flex-start}.card--row .card__media{width:96px}.post-title{font-size:28px !important;line-height:40px !important}.post__head .post-image{padding-top:56vw}}.article{margin-bottom:40px}.article .article__wrapper{display:flex;align-items:center}.article .article__image{width:50%;display:block;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#1e222d;border:1px solid rgba(255,255,255,.16);border-radius:3px}.article .article__image:hover{opacity:.9}.article .article__image:after{content:"";display:table;width:100%;padding-bottom:70%}.article .article__content{width:60%;padding:50px;margin-left:-10%;z-index:1;border-radius:3px;background:#1e222d;border:1px solid rgba(255,255,255,.16);box-shadow:0 4px 24px rgba(0,0,0,.6);transition:border-color .15s ease-out,box-shadow .15s ease-out}.article .article__content:hover{border-color:#7fb1ff;box-shadow:none;position:relative;overflow:hidden}.article .article__content:hover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);background-size:24px 24px;background-repeat:repeat;opacity:.5;pointer-events:none}.article .article__content .article__tag{font-size:12px;letter-spacing:.5px;font-weight:700;text-transform:uppercase;color:#7fb1ff}.article .article__content .article__title{margin-bottom:20px;font-size:30px}.article .article__content .article__title a{color:#eaecef}.article .article__content .article__title a:hover{color:#7fb1ff}.article .article__content .article__excerpt{margin-bottom:20px;font-size:16px;line-height:26px;color:#d1d4dc}.article .article__content .article__meta{font-size:12px;line-height:18px;text-transform:uppercase;color:#b7bcc6}.article .article__content .article__footer{display:flex;align-items:center}.article .article__content .article__footer .read-more{margin-left:auto;padding-bottom:5px;font-size:12px;line-height:18px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid rgba(0,0,0,0);color:#b7bcc6;transition:color .15s ease-out,border-color .15s ease-out}.article .article__content .article__footer .read-more:hover{color:#7fb1ff;border-bottom:1px solid #7fb1ff}.article .article-without-image{width:100%;margin-left:auto}@media only screen and (max-width: 768px){.article .article__wrapper{flex-direction:column}.article .article__image{width:100%}.article .article__content{width:90%;padding:20px;margin:-10% 0 0 0}.article .article-without-image{width:90%;margin:0}}@media only screen and (max-width: 576px){.article .article__content .article__title{font-size:27px}}.post-title-box{padding:80px 0;border-top:1px solid rgba(255,255,255,.16);position:relative}.post-title-box .post-title{margin-bottom:10px;width:500px;max-width:100%;font-size:57px;line-height:70px}.post-title-box .post__date{font-weight:700;color:#7fb1ff}@media only screen and (max-width: 576px){.post-title-box{padding:40px 0}.post-title-box .post-title{margin:10px 0;font-size:47px;line-height:53px}}.post__info{display:flex;align-items:center}.post__info .post__author{margin-right:10px;font-weight:700}.post__info .post__author .author-name{color:#b7bcc6;border-bottom:1px solid rgba(0,0,0,0)}.post__info .post__author .author-name:hover{border-bottom:1px solid #7fb1ff}.post__info .post__tags .post__tags-tag{position:relative;padding-left:15px;font-weight:700}.post__info .post__tags .post__tags-tag:before{content:"";position:absolute;top:50%;left:0;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;background:#7fb1ff}.post-image{background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#1e222d;border:1px solid rgba(255,255,255,.16);border-radius:3px}.post{margin:80px auto}.post.post-no-image{margin:0 auto 80px}@media only screen and (max-width: 576px){.post{margin:40px auto}.post.post-no-image{margin:0 auto 40px}}.post img{margin:30px 0}.post__content{margin-bottom:40px}.post__share{display:flex}.post__share .share__title{margin-right:10px;font-size:18px;font-weight:700;letter-spacing:.5px}.post__share .share__list .share__item{display:inline-block;margin:0 10px}.post__share .share__list .share__item a{font-size:18px;color:#b7bcc6;transition:color .15s ease-out}.post__share .share__list .share__item a:hover{color:#7fb1ff}.post__navigation{display:flex;align-items:baseline;margin-bottom:80px;padding-bottom:80px;border-bottom:1px solid rgba(255,255,255,.16)}.post__navigation .prev,.post__navigation .next{flex:1 0 50%}.post__navigation .prev:last-child,.post__navigation .next:last-child{padding-right:0}.post__navigation .prev .post__nav__image,.post__navigation .next .post__nav__image{display:block;margin-bottom:40px;background-position:center;background-size:cover;background-repeat:no-repeat;background-color:#1e222d;border:1px solid rgba(255,255,255,.16);border-radius:3px;transition:.15s ease-out,border-color .15s ease-out}.post__navigation .prev .post__nav__image:hover,.post__navigation .next .post__nav__image:hover{opacity:.9;border-color:#7fb1ff}.post__navigation .prev .post__nav__image:after,.post__navigation .next .post__nav__image:after{content:"";display:table;width:100%;padding-bottom:65%}.post__navigation .prev .post__nav__title,.post__navigation .next .post__nav__title{margin-bottom:20px;font-size:27px;line-height:37px;text-transform:uppercase;letter-spacing:2px;text-align:center}.post__navigation .prev .post__nav__title a,.post__navigation .next .post__nav__title a{display:inline-block;max-width:250px;padding:0 10px;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#eaecef}.post__navigation .prev .post__nav__title a:focus-visible,.post__navigation .next .post__nav__title a:focus-visible{outline:2px solid rgba(91,155,255,.7);outline-offset:2px}.post__navigation .prev .post__nav__title a:hover,.post__navigation .next .post__nav__title a:hover{color:#7fb1ff}.post__navigation .prev{padding-right:10px}.post__navigation .next{padding-left:10px}.post__navigation .prev__excerpt,.post__navigation .next__excerpt{width:100%;max-width:400px;margin:0 auto;text-align:center}@media only screen and (max-width: 768px){.post__navigation{flex-wrap:wrap}.post__navigation .prev,.post__navigation .next{flex:1 0 100%;padding:0}.post__navigation .next{margin-top:40px}}@media only screen and (max-width: 576px){.post__navigation{margin-bottom:40px;padding-bottom:40px}.post__navigation .prev .post__nav__image,.post__navigation .next .post__nav__image{margin-bottom:20px}}.comments{margin-bottom:80px}@media only screen and (max-width: 576px){.comments{margin-bottom:40px}}
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+  <div class="row">
+    <div class="col col-12">
+      <!-- skip link：跳到正文（DOM 首位，键盘用户首站） -->
+      <a class="skip-link" href="#main">跳到正文</a>
+
+      <!-- begin header —— 顶栏：logo 左、栏目丝带中、汉堡+搜索右 -->
+      <header class="header">
+
+        <div class="logo">
+          <a class="logo__link" href="/">
+          
+            <img class="logo__image" src="/images/logo.svg" alt="野美笔记">
+          
+          </a>
+        </div>
+
+        <!-- begin sections —— 栏目丝带：博客 sections + 金融频道 finance_nav 合并展示 -->
+        
+
+
+
+<nav class="section-ribbon" aria-label="栏目导航">
+  
+    
+    
+    
+    <a class="ribbon__chip"
+       href="/"
+       >notes</a>
+  
+    
+    
+    
+    <a class="ribbon__chip"
+       href="/quant/"
+       >quant</a>
+  
+
+  
+    
+      
+      
+      <div class="ribbon__finance is-current"
+           data-channel="products">
+        <a class="ribbon__chip ribbon__chip--finance"
+           href="/products/"
+           aria-current="page">产品</a>
+        <div class="ribbon__panel">
+          <ul class="ribbon__panel-list">
+            
+            <li>
+              <a class="ribbon__panel-link" href="/products/screener/">
+                筛选器
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/products/calendar/">
+                日历
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/products/macro-map/">
+                宏观地图
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/products/heatmap/">
+                热力图
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/products/alerts-center/">
+                预警中心
+                <span class="ribbon__badge">登录</span>
+                
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    
+      
+      
+      <div class="ribbon__finance"
+           data-channel="indices">
+        <a class="ribbon__chip ribbon__chip--finance"
+           href="/indices/"
+           >指数</a>
+        <div class="ribbon__panel">
+          <ul class="ribbon__panel-list">
+            
+            <li>
+              <a class="ribbon__panel-link" href="/indices/global/">
+                全球
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/indices/asia/">
+                亚洲
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/indices/americas/">
+                美洲
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/indices/europe/">
+                欧洲
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/indices/others/">
+                其他
+                
+                
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    
+      
+      
+      <div class="ribbon__finance"
+           data-channel="markets">
+        <a class="ribbon__chip ribbon__chip--finance"
+           href="/markets/"
+           >市场</a>
+        <div class="ribbon__panel">
+          <ul class="ribbon__panel-list">
+            
+            <li>
+              <a class="ribbon__panel-link" href="/markets/stocks/">
+                股票
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/markets/etf/">
+                ETF
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/markets/crypto/">
+                加密货币
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/markets/forex/">
+                外汇
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/markets/index-quotes/">
+                指数行情
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/markets/futures/">
+                期货
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/markets/bonds/">
+                债券
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/markets/economy/">
+                经济
+                
+                
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    
+      
+      
+      <div class="ribbon__finance"
+           data-channel="strategies">
+        <a class="ribbon__chip ribbon__chip--finance"
+           href="/strategies/"
+           >策略</a>
+        <div class="ribbon__panel">
+          <ul class="ribbon__panel-list">
+            
+            <li>
+              <a class="ribbon__panel-link" href="/strategies/backtest/">
+                策略回测
+                
+                <span class="ribbon__badge">付费</span>
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/strategies/factor-research/">
+                因子研究
+                <span class="ribbon__badge">登录</span>
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/strategies/marketplace/">
+                策略市场
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/strategies/signal-alerts/">
+                信号提醒
+                <span class="ribbon__badge">登录</span>
+                
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    
+      
+      
+      <div class="ribbon__finance"
+           data-channel="knowledge">
+        <a class="ribbon__chip ribbon__chip--finance"
+           href="/knowledge/"
+           >知识库</a>
+        <div class="ribbon__panel">
+          <ul class="ribbon__panel-list">
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/icons/">
+                图标
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/indicators/">
+                指标
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/drawing/">
+                绘图
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/trading/">
+                交易
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/alerts/">
+                警报
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/screener-guide/">
+                筛选器
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/financial-metrics/">
+                财务指标
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/strategies-guide/">
+                策略
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/options/">
+                期权
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/watchlist/">
+                自选表
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/portfolio/">
+                投资组合
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/heatmap/">
+                热图
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/data/">
+                数据
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/billing/">
+                账单
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/knowledge/returns-curve/">
+                收益曲线
+                
+                
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    
+      
+      
+      <div class="ribbon__finance"
+           data-channel="downloads">
+        <a class="ribbon__chip ribbon__chip--finance"
+           href="/downloads/"
+           >下载</a>
+        <div class="ribbon__panel">
+          <ul class="ribbon__panel-list">
+            
+            <li>
+              <a class="ribbon__panel-link" href="/downloads/dataset/">
+                数据下载
+                <span class="ribbon__badge">登录</span>
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/downloads/client/">
+                客户端
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/downloads/api-docs/">
+                API 文档
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/downloads/changelog/">
+                更新日志
+                
+                
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    
+      
+      
+      <div class="ribbon__finance"
+           data-channel="about">
+        <a class="ribbon__chip ribbon__chip--finance"
+           href="/about/"
+           >关于</a>
+        <div class="ribbon__panel">
+          <ul class="ribbon__panel-list">
+            
+            <li>
+              <a class="ribbon__panel-link" href="/about/about-us/">
+                关于我们
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/about/contact/">
+                联系我们
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/about/privacy/">
+                隐私政策
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/about/terms/">
+                服务条款
+                
+                
+              </a>
+            </li>
+            
+            <li>
+              <a class="ribbon__panel-link" href="/about/pricing/">
+                定价
+                
+                
+              </a>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    
+  
+</nav>
+
+        <!-- end sections -->
+
+        <div class="nav-buttons">
+          <i class="nav__icon nav__icon-menu" id="menu-toggle" role="button" tabindex="0" aria-label="打开目录" aria-controls="docs-sidebar" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></i>
+          <i class="nav__icon nav__icon-search" role="button" tabindex="0" aria-label="搜索"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></i>
+        </div>
+
+        <div class="header__overlay" aria-hidden="true"></div>
+      </header>
+      <!-- end header -->
+    </div>
+  </div>
+</div>
+
+
+  <!-- begin folio shell —— 单页编辑稿：丝带上提导航，正文单列壳；移动端抽屉复用 docs-sidebar 容器 -->
+  <div class="folio-main">
+    
+
+
+<aside class="docs-sidebar" id="docs-sidebar" role="dialog" aria-modal="true" aria-label="栏目导航">
+  <nav class="docs-nav" aria-label="栏目导航">
+    <a class="docs-single docs-home" href="/">首页</a>
+    
+      
+    
+      
+      
+      
+      <a class="docs-single"
+         href="/quant/"
+         >quant</a>
+      
+    
+    
+
+
+
+<details class="finance-drawer">
+  <summary class="finance-drawer__summary">
+    <span class="finance-drawer__mark" aria-hidden="true">▦</span>金融平台
+    <span class="finance-drawer__count">7 频道</span>
+  </summary>
+  <nav class="finance-drawer__body" aria-label="金融平台导航">
+    
+    <div class="finance-drawer__group">
+      <p class="finance-drawer__channel">产品</p>
+      <ul class="finance-drawer__items">
+        
+        <li>
+          <a class="finance-drawer__link" href="/products/screener/">
+            筛选器
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/products/calendar/">
+            日历
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/products/macro-map/">
+            宏观地图
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/products/heatmap/">
+            热力图
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/products/alerts-center/">
+            预警中心
+            <span class="finance-menu__badge">登录</span>
+            
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="finance-drawer__group">
+      <p class="finance-drawer__channel">指数</p>
+      <ul class="finance-drawer__items">
+        
+        <li>
+          <a class="finance-drawer__link" href="/indices/global/">
+            全球
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/indices/asia/">
+            亚洲
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/indices/americas/">
+            美洲
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/indices/europe/">
+            欧洲
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/indices/others/">
+            其他
+            
+            
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="finance-drawer__group">
+      <p class="finance-drawer__channel">市场</p>
+      <ul class="finance-drawer__items">
+        
+        <li>
+          <a class="finance-drawer__link" href="/markets/stocks/">
+            股票
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/markets/etf/">
+            ETF
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/markets/crypto/">
+            加密货币
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/markets/forex/">
+            外汇
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/markets/index-quotes/">
+            指数行情
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/markets/futures/">
+            期货
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/markets/bonds/">
+            债券
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/markets/economy/">
+            经济
+            
+            
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="finance-drawer__group">
+      <p class="finance-drawer__channel">策略</p>
+      <ul class="finance-drawer__items">
+        
+        <li>
+          <a class="finance-drawer__link" href="/strategies/backtest/">
+            策略回测
+            
+            <span class="finance-menu__badge">付费</span>
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/strategies/factor-research/">
+            因子研究
+            <span class="finance-menu__badge">登录</span>
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/strategies/marketplace/">
+            策略市场
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/strategies/signal-alerts/">
+            信号提醒
+            <span class="finance-menu__badge">登录</span>
+            
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="finance-drawer__group">
+      <p class="finance-drawer__channel">知识库</p>
+      <ul class="finance-drawer__items">
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/icons/">
+            图标
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/indicators/">
+            指标
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/drawing/">
+            绘图
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/trading/">
+            交易
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/alerts/">
+            警报
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/screener-guide/">
+            筛选器
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/financial-metrics/">
+            财务指标
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/strategies-guide/">
+            策略
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/options/">
+            期权
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/watchlist/">
+            自选表
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/portfolio/">
+            投资组合
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/heatmap/">
+            热图
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/data/">
+            数据
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/billing/">
+            账单
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/knowledge/returns-curve/">
+            收益曲线
+            
+            
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="finance-drawer__group">
+      <p class="finance-drawer__channel">下载</p>
+      <ul class="finance-drawer__items">
+        
+        <li>
+          <a class="finance-drawer__link" href="/downloads/dataset/">
+            数据下载
+            <span class="finance-menu__badge">登录</span>
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/downloads/client/">
+            客户端
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/downloads/api-docs/">
+            API 文档
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/downloads/changelog/">
+            更新日志
+            
+            
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+    <div class="finance-drawer__group">
+      <p class="finance-drawer__channel">关于</p>
+      <ul class="finance-drawer__items">
+        
+        <li>
+          <a class="finance-drawer__link" href="/about/about-us/">
+            关于我们
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/about/contact/">
+            联系我们
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/about/privacy/">
+            隐私政策
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/about/terms/">
+            服务条款
+            
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="finance-drawer__link" href="/about/pricing/">
+            定价
+            
+            
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+    
+  </nav>
+</details>
+
+
+  </nav>
+</aside>
+
+    <main class="content" id="main" aria-label="Content">
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="breadcrumb" aria-label="面包屑">
+	
+		
+		<a class="breadcrumb__item" href="/products/">首页</a>
+		
+	
+		
+		<span class="breadcrumb__sep" aria-hidden="true">·</span>
+		
+		<a class="breadcrumb__item" href="/products/">产品</a>
+		
+		
+	
+		
+		<span class="breadcrumb__sep" aria-hidden="true">·</span>
+		
+		<span class="breadcrumb__item breadcrumb__item--current">筛选器</span>
+		
+		
+	
+</nav>
+
+
+
+<div class="section-head">
+	<h1 class="page-title section-title">筛选器</h1>
+	<div class="section-meta">
+		<span class="section-serial">01</span>
+	</div>
+</div>
+
+<hr class="folio-divider" aria-hidden="true">
+
+
+
+
+<article class="page">
+	<div class="page__content">
+		<h2 id="概述">概述</h2>
+
+<p>筛选器是多条件组合选股工具。条件自由叠加：市值区间、PE 区间、涨跌幅、成交量异动、行业归属……筛出的标的可一键加入自选表或导出数据。</p>
+
+<h2 id="核心能力">核心能力</h2>
+
+<ul>
+  <li>条件组自由组合：估值 / 动量 / 质量 / 成长四类条件池，跨类叠加</li>
+  <li>覆盖 A 股、港股、美股，支持跨市场同屏对比</li>
+  <li>支持保存筛选策略，每日收盘后自动回放，结果推送至预警中心</li>
+  <li>结果可导出 CSV，或一键加入自选表</li>
+</ul>
+
+<h2 id="相关页面">相关页面</h2>
+
+<ul>
+  <li><a href="/products/alerts-center/">预警中心</a></li>
+  <li><a href="/knowledge/screener-guide/">筛选器指南</a></li>
+</ul>
+
+
+	</div>
+</article>
+
+
+<p class="back-atlas"><a href="/">← 返回栏目图谱</a></p>
+
+    </main>
+    
+  </div>
+  <!-- end folio shell -->
+
+  <div class="top" title="Top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></div>
+
+  <!-- begin search -->
+<div class="search">
+  <div class="container">
+    <div class="row">
+      <div class="col col-12">
+        <div class="search__box">
+          <div class="search__group">
+            <div class="search__close">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+            </div>
+            <label for="js-search-input" class="screen-reader-text">Search for Blog</label>
+            <input type="text" id="js-search-input" class="search__text" autocomplete="off" placeholder="Type to search">
+          </div>
+          <ul id="js-results-container" class="search-results-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- end search -->
+
+  <!-- begin footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="copyright">Copyright &copy; 2026 <a href="/">野美笔记</a> — All right Reserved.</div>
+</div>
+</footer>
+<!-- end footer -->
+
+
+  <script src="/js/vendors/jquery-3.3.1.min.js"></script>
+<script src="/js/vendors/simple-jekyll-search.min.js"></script>
+<script>
+  SimpleJekyllSearch({
+    searchInput: document.getElementById("js-search-input"),
+    resultsContainer: document.getElementById("js-results-container"),
+    json: "/search.json",
+    searchResultTemplate: '<li class="search-results__item"><a class="search-results__link" href="{url}">{title}</a><br> <span class="search-results__date">{date}</span></li>',
+    noResultsText: '<li class="no-results">No results found</li>'
+  });
+</script>
+<script src="/js/vendors/transition.js"></script>
+<script src="/js/vendors/zoom.min.js"></script>
+<script src="/js/vendors/jquery.fitvids.js"></script>
+<script src="/js/common.js"></script>
+</body>
+
+</html>

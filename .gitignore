@@ -1,9 +1,3 @@
-# Jekyll 构建产物与缓存
-_site/
-.jekyll-cache/
-vendor/
-.bundle/
-
 # 日志
 *.log
 
