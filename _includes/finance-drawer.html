@@ -1,0 +1,33 @@
+{% comment %}
+  金融平台导航 · 移动端抽屉分组 —— 数据源：_data/navigation.yml → finance_nav
+  details/summary 原生折叠（零 JS），抽屉内「金融平台」分组，7 频道 / 43 子项
+  权限徽标：login → 登录、paid → 付费（muted 小字）
+{% endcomment %}
+
+{% assign fnav = site.data.navigation.finance_nav %}
+{% if fnav %}
+<details class="finance-drawer">
+  <summary class="finance-drawer__summary">
+    <span class="finance-drawer__mark" aria-hidden="true">▦</span>金融平台
+    <span class="finance-drawer__count">{{ fnav | size }} 频道</span>
+  </summary>
+  <nav class="finance-drawer__body" aria-label="金融平台导航">
+    {% for channel in fnav %}
+    <div class="finance-drawer__group">
+      <p class="finance-drawer__channel">{{ channel.name }}</p>
+      <ul class="finance-drawer__items">
+        {% for child in channel.children %}
+        <li>
+          <a class="finance-drawer__link" href="{{ site.baseurl }}{{ child.url }}">
+            {{ child.name }}
+            {% if child.permission == 'login' %}<span class="finance-menu__badge">登录</span>{% endif %}
+            {% if child.permission == 'paid' %}<span class="finance-menu__badge">付费</span>{% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </nav>
+</details>
+{% endif %}

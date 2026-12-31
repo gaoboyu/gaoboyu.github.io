@@ -146,6 +146,252 @@
   }
 }
 
+// ---- 金融平台 mega-menu（桌面，finance_nav 数据源）----
+.finance-menu {
+  position: absolute;
+  right: 120px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: $gray;
+    background: transparent;
+    border: 1px solid $border-ui;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: color .15s ease-out, background .15s ease-out, border-color .15s ease-out;
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+      background: $surface-color;
+      @include grid-field;
+    }
+
+    &:focus-visible {
+      border-color: $line-strong;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(91, 155, 255, .35);
+    }
+  }
+
+  &__mark {
+    font-size: 12px;
+    color: $sand-bright;
+  }
+
+  &__panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 580px;
+    max-width: min(680px, 92vw);
+    padding: 16px;
+    background: $surface-color;
+    border: 1px solid $border-ui;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity .15s ease-out, transform .15s ease-out, visibility .15s;
+  }
+
+  // hover / 键盘 focus-within 展开（零 JS）
+  &:hover &__panel,
+  &:focus-within &__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 24px;
+  }
+
+  &__group {
+    padding: 10px 0;
+    border-bottom: 1px solid $border-color;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__channel {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: $text-muted;
+  }
+
+  &__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    min-height: 28px;
+    padding: 2px 0;
+    font-size: 13px;
+    color: $gray;
+    text-decoration: none;
+    transition: color .15s ease-out;
+
+    &:hover {
+      color: $white;
+      text-decoration: underline;
+      text-decoration-color: $brand-color;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__badge {
+    font-size: 10px;
+    color: $text-muted;
+    border: 1px solid $border-color;
+    border-radius: 2px;
+    padding: 0 3px;
+    line-height: 14px;
+  }
+}
+
+// 移动端（≤768px）：mega-menu 收起，抽屉内 finance-drawer 分组接管
+@media only screen and (max-width: $tablet) {
+  .finance-menu {
+    display: none;
+  }
+}
+
+// ---- 金融平台 · 抽屉分组（移动端，details/summary 原生折叠）----
+.finance-drawer {
+  border-top: 1px solid $border-color;
+  margin-top: 8px;
+  padding-top: 8px;
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: $gray;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    list-style: none; // summary 默认三角
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '▸';
+      margin-left: auto;
+      font-size: 11px;
+      color: $text-muted;
+      transition: transform .15s ease-out;
+    }
+  }
+
+  &[open] &__summary {
+    color: $white;
+    background: $surface-color;
+    @include grid-field;
+
+    &::after {
+      transform: rotate(90deg);
+    }
+  }
+
+  &__summary:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px $brand-color;
+  }
+
+  &__count {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: $text-muted;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 4px 0 8px;
+  }
+
+  &__group {
+    padding: 6px 12px;
+  }
+
+  &__channel {
+    margin: 0 0 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: $text-muted;
+  }
+
+  &__items {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36px;
+    font-size: 14px;
+    color: $gray;
+    text-decoration: none;
+    transition: color .15s ease-out;
+
+    &:hover {
+      color: $white;
+      background: $surface-color;
+    }
+  }
+}
+
+// 桌面（>768px）：抽屉内 finance-drawer 隐藏
+@media only screen and (min-width: $tablet + 1px) {
+  .docs-sidebar .finance-drawer {
+    display: none;
+  }
+}
+
 // ---- 网格带：hero↔posts↔图谱 主轴缝（48px，grid-field 24px 终端网格）----
 .dot-band {
   height: 48px;
