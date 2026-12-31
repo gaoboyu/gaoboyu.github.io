@@ -146,128 +146,71 @@
   }
 }
 
-// ---- 金融平台 mega-menu（桌面，finance_nav 数据源）----
-.finance-menu {
-  position: absolute;
-  right: 120px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 60;
+// ---- 金融频道（丝带内合并，finance_nav 数据源）----
+.ribbon__finance {
+  position: relative;
+  display: inline-flex;
 
-  &__trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 0 14px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: $gray;
-    background: transparent;
-    border: 1px solid $border-ui;
-    border-radius: 2px;
-    cursor: pointer;
-    transition: color .15s ease-out, background .15s ease-out, border-color .15s ease-out;
-
-    &:hover,
-    &:focus-visible {
-      color: $white;
-      background: $surface-color;
-      @include grid-field;
-    }
-
-    &:focus-visible {
-      border-color: $line-strong;
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(91, 155, 255, .35);
-    }
+  .ribbon__chip--finance {
+    border-left: 1px solid $border-color;
   }
 
-  &__mark {
-    font-size: 12px;
+  &:first-child .ribbon__chip--finance {
+    border-left: 0;
+  }
+
+  &.is-current .ribbon__chip--finance {
     color: $sand-bright;
+    background: $surface-color-raised;
+    border-left: 2px solid $brand-color;
+    @include grid-field;
   }
+}
 
-  &__panel {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    min-width: 580px;
-    max-width: min(680px, 92vw);
-    padding: 16px;
-    background: $surface-color;
-    border: 1px solid $border-ui;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-6px);
-    transition: opacity .15s ease-out, transform .15s ease-out, visibility .15s;
-  }
+.ribbon__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 240px;
+  max-width: min(320px, 80vw);
+  padding: 12px 0;
+  background: $surface-color;
+  border: 1px solid $border-ui;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity .15s ease-out, transform .15s ease-out, visibility .15s;
+  z-index: 70;
 
-  // hover / 键盘 focus-within 展开（零 JS）
-  &:hover &__panel,
-  &:focus-within &__panel {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  &__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 24px;
-  }
-
-  &__group {
-    padding: 10px 0;
-    border-bottom: 1px solid $border-color;
-
-    &:last-child {
-      border-bottom: 0;
-    }
-  }
-
-  &__channel {
-    margin: 0 0 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: $text-muted;
-  }
-
-  &__items {
+  .ribbon__panel-list {
     display: flex;
-    flex-wrap: wrap;
-    gap: 2px 16px;
+    flex-direction: column;
+    gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  &__link {
+  .ribbon__panel-link {
     display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
-    min-height: 28px;
-    padding: 2px 0;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 4px 14px;
     font-size: 13px;
     color: $gray;
     text-decoration: none;
-    transition: color .15s ease-out;
+    transition: color .12s ease-out, background .12s ease-out;
 
     &:hover {
       color: $white;
-      text-decoration: underline;
-      text-decoration-color: $brand-color;
-      text-underline-offset: 3px;
+      background: $surface-color-raised;
+      text-decoration: none;
     }
   }
 
-  &__badge {
+  .ribbon__badge {
     font-size: 10px;
     color: $text-muted;
     border: 1px solid $border-color;
@@ -277,12 +220,17 @@
   }
 }
 
-// 移动端（≤768px）：mega-menu 收起，抽屉内 finance-drawer 分组接管
-@media only screen and (max-width: $tablet) {
-  .finance-menu {
-    display: none;
+// hover / focus-within 展开（零 JS）
+.ribbon__finance:hover,
+.ribbon__finance:focus-within {
+  .ribbon__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 }
+
+// 移动端（≤768px）：丝带已隐藏，金融导航走抽屉分组
 
 // ---- 金融平台 · 抽屉分组（移动端，details/summary 原生折叠）----
 .finance-drawer {
