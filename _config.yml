@@ -1,4 +1,4 @@
-# 野美笔记 —— Jekyll 站点配置（Zolan 主题）
+# 野美笔记 —— Jekyll 站点配置
 
 title: 野美笔记
 description: 仅在这里书写我的片面之言而已
@@ -20,11 +20,6 @@ plugins:
 # 分页
 paginate: 10
 paginate_path: "/page/:num"
-
-# 标签页
-tag_page_dir: tag
-tag_page_layout: tag_page
-tag_permalink_style: pretty
 
 # 摘要分隔符
 excerpt_separator: "\n<!-- more -->\n"

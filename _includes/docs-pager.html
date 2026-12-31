@@ -20,7 +20,7 @@
     {% assign docs_prev_idx = docs_idx | minus: 1 %}
     {% assign docs_prev = docs_pages[docs_prev_idx] %}
     <a class="docs-pager__item docs-pager__prev" href="{{ docs_prev.url | prepend: site.baseurl }}">
-      <i class="ion ion-md-arrow-back" aria-hidden="true"></i>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       <span class="docs-pager__label">上一篇</span>
       <span class="docs-pager__title">{{ docs_prev.title }}</span>
     </a>
@@ -32,7 +32,7 @@
     <a class="docs-pager__item docs-pager__next" href="{{ docs_next.url | prepend: site.baseurl }}">
       <span class="docs-pager__label">下一篇</span>
       <span class="docs-pager__title">{{ docs_next.title }}</span>
-      <i class="ion ion-md-arrow-forward" aria-hidden="true"></i>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
   {% endif %}
 </nav>
