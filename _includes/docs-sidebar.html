@@ -16,7 +16,6 @@
       {% if page.path %}
         {% assign page_dir = page.path | split: '/' | first %}
         {% if page_dir == item.key %}{% assign is_current = true %}{% endif %}
-        {% if item.url == '/slides.html' and page.url == '/slides.html' %}{% assign is_current = true %}{% endif %}
       {% endif %}
       <a class="docs-single{% if is_current %} is-active{% endif %}"
          href="{{ site.baseurl }}{{ item.url }}"

@@ -6,7 +6,7 @@
 视觉 token 终稿由 visual-architect 定，本文件给出**经 WCAG 实测计算的候选值**与硬约束。
 
 > ⚠ 数据现状核对（写规范前已核对代码）：`_data/navigation.yml` 现存 **5 个栏目**
-> （notes/demo/guide/slides/quant），首页图谱实际渲染 **4 内容格 + 2 空格 = 2×3**
+> （notes/quant），首页图谱实际渲染 2 内容格
 > （index.html 跳过 notes）。若按「3+3」设计会有一格落空——本规范按 **4+2** 写，
 > 空格数随 navigation.yml 自动补齐（for 循环已实现），新增栏目零改动。
 
@@ -262,7 +262,7 @@ pager（L2）
 ### 6.4 其他
 
 - skip link 文案「跳到正文」保留（DOM 首位）。
-- 抽屉内容 = 首页链接 + 5 chip 纵列（现状 5 栏目，随 navigation.yml 自动）。
+- 抽屉内容 = 首页链接 + chip 纵列（现状 notes/quant，随 navigation.yml 自动）。
 - `aria-current="page"`：丝带 chip（当前栏目）、批注栏当前页、图谱无（格子非页）。
 - 正文链接下划线常显（§3.2），visited 态可降饱和但保持 ≥4.5:1。
 

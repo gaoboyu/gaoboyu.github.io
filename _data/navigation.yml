@@ -1,20 +1,12 @@
 #-------------------------------
 # 栏目导航 —— 丝带 / 移动端抽屉 / 首页图谱 / 栏目序号 唯一数据源
 # 新增栏目：在此追加一项即四处同步（label 显示名，key 目录名，url 站点内路径）
-# 2026-12-31：旧文档站栏目清空后收敛为 笔记 + demo/guide/slides + quant
+# 2026-12-31：旧文档站栏目清空，demo/guide/slides 已收敛移除；
+# 现存栏目收敛为 笔记 + quant（青藤量化独立展示页 /quant/）
 sections:
   - label: notes
     key: notes
     url: /
-  - label: demo
-    key: demo
-    url: /demo/
-  - label: guide
-    key: guide
-    url: /guide/
-  - label: slides
-    key: slides
-    url: /slides.html
   - label: quant
     key: quant
     url: /quant/

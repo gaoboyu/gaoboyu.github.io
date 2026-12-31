@@ -15,7 +15,6 @@
       {% if page_dir == item.key %}{% assign is_current = true %}{% endif %}
     {% endif %}
     {% if item.key == 'notes' and page.url == '/' %}{% assign is_current = true %}{% endif %}
-    {% if item.url == '/slides.html' and page.url == '/slides.html' %}{% assign is_current = true %}{% endif %}
     <a class="ribbon__chip{% if is_current %} is-current{% endif %}"
        href="{{ site.baseurl }}{{ item.url }}"
        {% if is_current %}aria-current="page"{% endif %}>{{ item.label }}</a>

@@ -112,4 +112,4 @@ finance_nav:
 # 指数：  顶层=indices(全球指数目录，按地区浏览) / 市场=index-quotes(指数行情，实时报价K线)
 # 警报/热图：产品=alerts-center/heatmap(功能) / 知识库=alerts/heatmap(文档)
 # ── 落表映射 ── 现有 navigation.yml 字段 label/key/url 保留，新增 name(中文显示名)/order/permission/icon/children；
-# 旧 5 栏目(notes/demo/guide/slides/quant)零改动共存；permission 缺省=public；未建页面子项渲染层降级为禁用态，不出死链。
+# 博客 sections 收敛为 notes + quant（demo/guide/slides 已移除，2026-12-31）零改动共存；permission 缺省=public；未建页面子项渲染层降级为禁用态，不出死链。

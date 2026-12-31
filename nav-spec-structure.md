@@ -169,7 +169,7 @@
 sections:
   - label: notes      # 显示名
     key: notes       # 目录名
-    url: /           # 站点内路径（特殊：slides 为 /slides.html）
+    url: /           # 站点内路径
 ```
 
 建议扩展为「顶层 + children 嵌套」，保持单源：
@@ -190,10 +190,10 @@ sections:
 ```
 
 映射规则：
-1. `label` → 显示名（中文），`key` → 目录名（英文小写短横线），`url` → 路径，**三字段语义不变**，现有 5 个旧栏目（notes/demo/guide/slides/quant）零改动即可共存。
+1. `label` → 显示名（中文），`key` → 目录名（英文小写短横线），`url` → 路径，**三字段语义不变**，博客 sections 已收敛为 notes + quant（demo/guide/slides 已移除，2026-12-31）。
 2. 新增 `order` 控制顶层排序（替代手插顺序），新增 `permission` 控制权限渲染（`public` 正常渲染；`login` 渲染登录 CTA；`paid` 渲染付费徽章）。
 3. 子项用 `children` 嵌套而非扁平 `parent` 字段：树渲染（桌面 mega-menu）直接遍历；扁平渲染（移动端抽屉、搜索索引）用 Liquid 一行展平，两种视图共用单源。
-4. `slides.html` 这类非目录 URL 保持原样，children 不强制有目录。
+4. 非目录 URL（如 /slides.html 式）保持原样，children 不强制有目录。
 5. `search.json` 生成脚本需同步纳入 children 条目，否则文档页不进站内搜索。
 
 ---

@@ -1,6 +1,6 @@
 // *****************
 // Folio Layout — 自由布局（Phase 1/2 落地）
-// 栏目丝带 / 网格带 / 杂志网格 / 栏目图谱 / 档案行 / 批注栏 / 面包屑 / slides 舞台
+// 栏目丝带 / 网格带 / 杂志网格 / 栏目图谱 / 档案行 / 批注栏 / 面包屑
 // 视觉语言：TradingView Terminal（冷蓝黑 / hairline / Inter + tabular-nums / 蓝交互）
 // 换皮不改骨：布局结构、断点、交互流与 Phase 1/2 完全一致
 // *****************
@@ -1020,158 +1020,6 @@
   }
 }
 
-// ---- 幻灯片页（Phase 2 §6）----
-.slides-title {
-  font-size: 40px;
-}
-
-.slides-stage {
-  position: relative;
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  gap: $space-s;
-  max-width: 1040px;
-  margin: $space-l auto;
-  padding: 0 $space-s;
-  border: 1px solid $line-strong;
-  border-radius: $global-radius;
-  background: $surface-color;
-
-  // 舞台网格场
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    @include grid-field;
-    opacity: .5;
-    pointer-events: none;
-    border-radius: $global-radius;
-  }
-}
-
-.slide {
-  position: relative;
-  flex: 0 0 100%;
-  min-width: 100%;
-  scroll-snap-align: start;
-  aspect-ratio: 16 / 9;
-  padding: $space-l;
-  overflow-y: auto;
-  z-index: 1;
-
-  .slide__title {
-    margin-top: 0;
-    font-family: $heading-font-family;
-    font-size: 28px;
-    color: $white;
-  }
-
-  .slide__body {
-    color: $text-color;
-    font-size: 16px;
-    line-height: 26px;
-  }
-}
-
-.slides-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 28px;
-  color: $gray;
-  background: $surface-color-raised;
-  border: 1px solid $line-strong;
-  border-radius: 50%;
-  text-decoration: none;
-  transition: color .15s ease-out, border-color .15s ease-out;
-  @include dot-focus-ring;
-
-  &:hover {
-    color: $sand-bright;
-    border-color: $sand-bright;
-  }
-
-  &--prev {
-    left: 8px;
-  }
-
-  &--next {
-    right: 8px;
-  }
-}
-
-.slides-dots {
-  display: flex;
-  justify-content: center;
-  gap: $space-xs;
-  margin-top: $space-m;
-  max-width: 1040px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0 $space-s;
-}
-
-.slides-dot {
-  position: relative; // 44px 触摸目标由 ::before 伪元素扩展（ux §6.2）
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: $gray;
-  text-decoration: none;
-  border: 1px solid $border-color;
-  border-radius: 50%;
-  transition: color .15s ease-out, border-color .15s ease-out;
-  @include dot-focus-ring;
-
-  // 触摸目标 ≥44px：伪元素外扩命中区（不改视觉尺寸）
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -8px;
-  }
-
-  &.is-current {
-    color: $sand-bright;
-    border-color: $sand-bright;
-    transform: scale(1.15);
-  }
-}
-
-.slides-note {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: $space-s;
-  max-width: 1040px;
-  margin: $space-s auto $space-xl;
-  padding: $space-s $space-s;
-  border-top: 1px solid $border-color;
-
-  .slides-note__title {
-    font-family: $heading-font-family;
-    font-size: 15px;
-    color: $white;
-  }
-
-  .slides-note__section {
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: $gray;
-  }
-}
-
 // ---- 响应式（Phase 1 §3 / Phase 2 §7）----
 
 // 平板 769–992：丝带压缩（≤1200 已覆盖）；首页 hero 叠放、网格 12/6+6/12；图谱 2×6；批注栏隐藏
@@ -1185,7 +1033,7 @@
   }
 }
 
-// 移动 ≤768：全单列；丝带收抽屉（抽屉 CSS 已全局）；图谱单列档案行；档案行两行降级；slides 纵向堆叠
+// 移动 ≤768：全单列；丝带收抽屉（抽屉 CSS 已全局）；图谱单列档案行；档案行两行降级
 @media only screen and (max-width: $tablet) {
   .atlas__grid {
     grid-template-columns: 1fr;
@@ -1271,19 +1119,3 @@
   }
 }
 
-// slides reduced-motion：纵向堆叠 + 箭头隐藏（Phase 2 §6.4）
-@media (prefers-reduced-motion: reduce) {
-  .slides-stage {
-    scroll-snap-type: none;
-    flex-direction: column;
-
-    .slide {
-      min-width: 100%;
-      aspect-ratio: 16 / 9;
-    }
-
-    .slides-arrow {
-      display: none; // 纵向无 prev/next 语义
-    }
-  }
-}
