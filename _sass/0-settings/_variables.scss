@@ -5,34 +5,47 @@
 // Spaces
 $base-spacing-unit: 20px;
 
-// 间距体系（Phase 2 §4）：全部 20px 整数倍
+// 间距体系（Phase 1/2 沿用，变量名不变）：区块宏观节奏保留编辑呼吸
 $space-xs: 10px;   // 标签间距、meta 行距、序号与标题间隙
-$space-s: 20px;   // 卡片内边距、丝带 chip 内边距
+$space-s: 20px;   // 卡片内边距（featured 沿用 20px）、丝带 chip 内边距
 $space-m: 40px;   // 卡片行距、图谱格距、档案行间
 $space-l: 60px;   // 页首标题块上留白、pager 上距
 $space-xl: 80px;  // hero↔posts、posts↔图谱、图谱↔pager 主轴距
 
+// 微间距（Phase 3 终端密度新增）：chrome 层 4px 微网格
+$space-micro-s: 4px;   // meta 行距、相邻行最小间隙
+$space-micro-m: 8px;   // chip 间隙、图标与文字间隙
+$space-micro-l: 12px;  // 小组件内边距
+
 // Border radius
 $global-radius: 3px;
 
-// Transition
-$global-transition: all .35s;
+// Transition（Phase 3：终端风统一 150ms ease-out）
+$global-transition: all .15s ease-out;
 
 
 // *****************
-// Color Variables — Dot Matrix（暖近黑 + 沙金点阵编辑风）
+// Color Variables — TradingView Terminal（冷色终端风）
+// 换皮不改骨：变量名与 Phase 1/2 完全一致，_folio.scss 布局零改动
 // *****************
-$brand-color: #a89474;              // 沙金（链接/激活主色）
-$dark: #f0dfbf;                     // 正文主色（暖米白）
-$gray: rgba(240, 223, 191, 0.62);   // 次要文字
-$light-gray: rgba(226, 205, 165, 0.22); // 边框色（暗沙金线）
-$white: #f0dfbf;
-$black: #080706;
 
-// Background Colors
-$background-color: #080706;         // 暖近黑底
-$surface-color: #0d0b09;            // 卡片/面板底
-$surface-color-raised: #14110d;     // 输入框/悬停面板底
+// 交互强调（蓝 = 唯一强调色）
+$brand-color: #2962FF;              // 交互主色：填充/选中底/focus（UI 组件 3:1 达标）
+$link-color: #5B9BFF;               // 链接文字（提亮版，双底 AA 6.46:1/5.73:1）
+$link-color-hover: #7FB1FF;         // 链接 hover
+
+// 文字层级（五级明度阶梯，ux §4）
+$dark: #D1D4DC;                     // 正文主色（原奶油墨 → 冷灰白，≈13:1）
+$gray: #B7BCC6;                     // 次级文字（≈9.4:1）
+$text-muted: #8E95A4;               // meta/序号/页数（硬约束：禁用 TV 原值 #787B86，双底 ≥5.28:1）
+$white: #EAECEF;                    // 标题/激活（最亮层，≈15:1）
+$black: #FFFFFF;                    // 品牌填充上的按钮文字（视觉规范 §6.1）
+
+// 背景层级（冷色低对比抬升，4 级）
+$background-color: #131722;         // 页面底（冷蓝黑）
+$surface-color: #1E222D;            // 卡片/面板/抽屉底
+$surface-color-raised: #2A2E39;     // 悬停面板/输入框底
+$bg-control: #363A45;               // 控件面：按钮底、激活行填充（新增）
 
 // Body Color
 $text-color: $dark;
@@ -41,26 +54,29 @@ $text-color: $dark;
 $heading-font-color: $white;
 
 // Links
-$link-color: $brand-color;
-$link-color-hover: #d8c49c;         // hover 提亮至亮沙
+$link-color: #5B9BFF;               // 链接文字（提亮版，双底 AA）
 
 // Button
-$button-color: #080706;            // 按钮文字：近黑
+$button-color: $black;              // 按钮文字：品牌蓝填充上取白
 $button-background-color: $brand-color;
 
-// Border
-$border-color: $light-gray;
+// Border（三套分家，ux §2.2 硬约束）
+$border-color: rgba(255, 255, 255, 0.16);   // 装饰线：dotted 分隔/leader/空底格（信息豁免）
+$border-ui: rgba(255, 255, 255, 0.34);      // 组件边界：卡片框/图谱格框（3.11:1 过 3:1，新增）
+$line-strong: rgba(255, 255, 255, 0.42);    // focus/激活边框（4.08:1，留余量）
+$light-gray: $border-color;                 // 兼容旧引用（= 装饰线）
 
-// 交互边框（比 light-gray 更强，用于 focus/active 态）
-$line-strong: rgba(226, 205, 165, 0.45);
-// 亮沙（hover/active 提亮色）
-$sand-bright: #d8c49c;
+// 提亮文字（hover/active；elevated 底上的强调文字专用，§3.4）
+$sand-bright: #7FB1FF;
 
-// 点阵组
-$dot-color: rgba(226, 205, 165, 0.05);     // 底层点阵
-$dot-color-raised: rgba(226, 205, 165, 0.10); // 悬停显影点阵
-$dot-grid: 24px 24px;                       // 点阵网格尺寸
-$scanline-color: rgba(226, 205, 165, 0.02);  // 扫描线色
+// 网格纹理（替代点阵，terminal grid）
+$grid-color: rgba(255, 255, 255, 0.03);      // 底层网格线
+$grid-color-raised: rgba(255, 255, 255, 0.06); // hover 显影网格线
+$grid-size: 24px;                           // 网格尺寸（24px 终端网格）
+
+// 行情语义色（定义但不使用——博客无涨跌语义；仅 quant/demo 图表内部可用）
+$up-color: #26A69A;                         // 上涨（绿）
+$down-color: #EF5350;                       // 下跌（红）
 
 
 // *****************
@@ -68,12 +84,13 @@ $scanline-color: rgba(226, 205, 165, 0.02);  // 扫描线色
 // *****************
 $base-font-size: 16px;
 $base-font-style: normal;
-$base-font-variant: normal;
+$base-font-variant: tabular-nums;   // 数字一律等宽对齐（终端感数字签名）
 $base-font-weight: normal;
-$base-font-family: 'Roboto', Helvetica Neue, Helvetica, Arial, sans-serif;
-$base-line-height: 26px;
+// Inter 无衬线正文；回退链保证中文正文不落宋体
+$base-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+$base-line-height: 1.75;            // 阅读层：暗色高对比需更松行距（ux §1.2）
 
-// Headings
+// Headings（衬线 display 层保留——混合风定稿，Songti SC）
 $heading-font-weight: 700;
 $heading-font-family: "Songti SC", "Noto Serif CJK SC", "STSong", "SimSun", serif;
 

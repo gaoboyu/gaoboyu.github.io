@@ -1,7 +1,8 @@
 // *****************
 // Folio Layout — 自由布局（Phase 1/2 落地）
-// 栏目丝带 / 点阵带 / 杂志网格 / 栏目图谱 / 档案行 / 批注栏 / 面包屑 / slides 舞台
-// 视觉语言：Dot Matrix（暖近黑 / 沙金 / 衬线 / 点阵 / dotted）
+// 栏目丝带 / 网格带 / 杂志网格 / 栏目图谱 / 档案行 / 批注栏 / 面包屑 / slides 舞台
+// 视觉语言：TradingView Terminal（冷蓝黑 / hairline / Inter + tabular-nums / 蓝交互）
+// 换皮不改骨：布局结构、断点、交互流与 Phase 1/2 完全一致
 // *****************
 
 // ---- skip link 落点补偿（Phase 2 §8.1）----
@@ -9,19 +10,19 @@
   scroll-margin-top: 80px; // sticky 顶栏 64px + 16px 缓冲
 }
 
-// ---- 阅读栏 740px 纯净区（文章页/单页分区/子页，首页网格不受限）----
+// ---- 阅读栏 680px 纯净区（文章页/单页分区/子页，首页网格不受限；ux §1.2 measure 收紧）----
 .content > .post,
 .content > .page {
-  max-width: 740px;
+  max-width: 680px;
   margin-left: auto;
   margin-right: auto;
 }
 
-// 阅读栏内 hr：1px dotted 居中 60% 宽
+// 阅读栏内 hr：1px solid 居中 60% 宽
 .content hr {
   width: 60%;
   margin: 40px auto;
-  border-top: 1px dotted $border-color;
+  border-top: 1px solid $border-color;
   background: none;
 }
 
@@ -63,7 +64,7 @@
     font-weight: 700;
     color: $text-color;
     border-radius: $global-radius;
-    transition: color .35s ease, background .35s ease;
+    transition: color .15s ease-out, background .15s ease-out;
 
     &:hover {
       color: $white;
@@ -73,7 +74,7 @@
     &.is-active {
       color: $sand-bright;
       background: $surface-color-raised;
-      border-left: 3px solid $sand-bright;
+      border-left: 3px solid $brand-color; // 终端光标：左 3px 蓝竖条
       padding-left: 13px;
     }
   }
@@ -104,8 +105,8 @@
     text-transform: uppercase;
     color: $gray;
     text-decoration: none;
-    border-left: 1px dotted $border-color;
-    transition: color .35s ease, background .35s ease;
+    border-left: 1px solid $border-color;
+    transition: color .15s ease-out, background .15s ease-out;
 
     &:first-child {
       border-left: 0;
@@ -117,8 +118,10 @@
     }
 
     &.is-current {
-      color: $sand-bright;
-      @include dot-field;
+      color: $sand-bright; // 激活文字：提亮蓝（双底 AA）
+      background: $surface-color-raised; // 激活态：raised 底
+      border-left: 2px solid $brand-color; // 左 2px 品牌蓝竖条（终端光标）
+      @include grid-field; // 网格显影（终端签名）
     }
   }
 }
@@ -143,10 +146,10 @@
   }
 }
 
-// ---- 点阵带：hero↔posts↔图谱 主轴缝（48px，dot-field 24px）----
+// ---- 网格带：hero↔posts↔图谱 主轴缝（48px，grid-field 24px 终端网格）----
 .dot-band {
   height: 48px;
-  @include dot-field;
+  @include grid-field;
   opacity: .6;
 }
 
@@ -160,21 +163,21 @@
   position: relative;
   overflow: hidden;
   background: $surface-color;
-  border: 1px solid $border-color;
+  border: 1px solid $border-ui; // 组件边界：UI 框（3:1，ux §2.2）
   border-radius: $global-radius;
   text-decoration: none;
   color: inherit;
-  transition: border-color .35s ease, transform .35s ease;
+  transition: border-color .15s ease-out;
   @include dot-focus-ring;
 
-  // hover 点阵显影层（opacity 0→1，350ms）
+  // hover 网格显影层（opacity 0→1，150ms）
   &::before {
     content: "";
     position: absolute;
     inset: 0;
-    @include dot-field(18px, $dot-color-raised);
+    @include grid-field(18px, $grid-color-raised);
     opacity: 0;
-    transition: opacity 350ms ease;
+    transition: opacity .15s ease-out;
     pointer-events: none;
     z-index: 0;
   }
@@ -203,14 +206,14 @@
   }
 
   .card__body {
-    padding: $space-s;
+    padding: $space-s; // featured 沿用 20px；compact/mid 由下方覆盖为 16px
   }
 
   .card__title {
     margin: 0 0 $space-xs;
     font-family: $heading-font-family;
     color: $white;
-    transition: color .35s ease;
+    transition: color .15s ease-out;
 
     &:hover .card__title,
     &:hover {
@@ -219,12 +222,8 @@
   }
 }
 
-// featured：大卡 col-8，封面 16:10 全宽，衬线 24px，摘要 2 行，日期+tags，hover 上浮 2px
+// featured：大卡 col-8，封面 16:10 全宽，衬线 24px，摘要 2 行，日期+tags（无位移，终端风静止卡片）
 .card--featured {
-  &:hover {
-    transform: translateY(-2px);
-  }
-
   .card__title {
     font-size: 24px;
     line-height: 34px;
@@ -258,6 +257,10 @@
 
 // compact：col-4，封面 16:10 卡内，衬线 18px，仅日期（不动位移，避免小卡抖动）
 .card--compact {
+  .card__body {
+    padding: 16px; // 终端密度：compact/mid 卡片正文 16px（micro-l）
+  }
+
   .card__title {
     font-size: 18px;
     line-height: 26px;
@@ -269,10 +272,10 @@
   margin-top: $space-s;
 }
 
-// mid：col-6，封面 16:10 卡内，衬线 20px，摘要 2 行，仅日期，hover 上浮 2px
+// mid：col-6，封面 16:10 卡内，衬线 20px，摘要 2 行，仅日期（无位移，终端风静止卡片）
 .card--mid {
-  &:hover {
-    transform: translateY(-2px);
+  .card__body {
+    padding: 16px; // 终端密度：compact/mid 卡片正文 16px（micro-l）
   }
 
   .card__title {
@@ -292,7 +295,7 @@
   }
 }
 
-// row：col-12 横排行，96px 缩略图左置，无点阵显影
+// row：col-12 横排行，96px 缩略图左置，无网格显影
 .card--row {
   display: flex;
   align-items: center;
@@ -300,7 +303,7 @@
   padding: $space-s $space-s;
   background: transparent;
   border: 0;
-  border-top: 1px dotted $border-color;
+  border-top: 1px solid $border-color;
   border-radius: 0;
 
   &::before {
@@ -384,27 +387,28 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: $space-m $space-s;
+  padding: 32px 16px; // 终端密度：图谱格 padding 32/16px
   min-height: 110px;
-  border: 1px dotted $border-color;
+  border: 1px solid $border-ui; // 组件边界：图谱格框（3:1，ux §2.2）
   border-radius: $global-radius;
   text-decoration: none;
-  transition: border-color .35s ease;
+  transition: border-color .15s ease-out, background .15s ease-out;
   @include dot-focus-ring;
 
-  // hover 点阵显影（dot-field-raised 24px 铺满格）
+  // hover 网格显影（grid-field-raised 24px 铺满格）
   &::before {
     content: "";
     position: absolute;
     inset: 0;
-    @include dot-field(24px, $dot-color-raised);
+    @include grid-field(24px, $grid-color-raised);
     opacity: 0;
-    transition: opacity 350ms ease;
+    transition: opacity .15s ease-out;
     pointer-events: none;
   }
 
   &:hover {
-    border-color: $sand-bright;
+    border-color: $border-ui; // solid 框（终端 hairline）
+    background: $surface-color-raised; // raised 底
 
     &::before {
       opacity: 1;
@@ -418,7 +422,7 @@
     font-size: 28px;
     line-height: 1;
     color: $gray; // 序号用 $gray（6.1:1），不用 quiet 色（Phase 2 §3.2）
-    transition: color .35s ease;
+    transition: color .15s ease-out;
   }
 
   .atlas__name {
@@ -429,7 +433,7 @@
     letter-spacing: 1px;
     text-transform: uppercase;
     color: $white;
-    transition: color .35s ease;
+    transition: color .15s ease-out;
   }
 
   .atlas__count {
@@ -447,9 +451,9 @@
   }
 }
 
-// 第 12 格：dotted 空底留白（档案尚未完结信号）
+// 第 12 格：solid 空底留白（档案尚未完结信号）
 .atlas__cell--empty {
-  border-style: dotted;
+  border-style: solid;
   background: transparent;
   pointer-events: none;
 
@@ -473,7 +477,7 @@
   .breadcrumb__item {
     color: $gray;
     text-decoration: none;
-    transition: color .35s ease;
+    transition: color .15s ease-out;
 
     &:hover {
       color: $sand-bright;
@@ -520,14 +524,14 @@
   }
 }
 
-// 大区缝：sand-bright dotted
+// 大区缝：sand-bright solid hairline
 .folio-divider {
   display: block;
   width: 100%;
   height: 0;
   margin: $space-m 0 $space-l;
   border: 0;
-  border-top: 1px dotted $sand-bright;
+  border-top: 1px solid $sand-bright;
   opacity: .6;
 }
 
@@ -554,7 +558,7 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   color: $sand-bright;
-  border-left: 1px dotted $border-color;
+  border-left: 1px solid $border-color;
   padding-left: 12px;
 }
 
@@ -564,9 +568,9 @@
   gap: $space-s;
   padding: $space-s 0;
   min-height: 56px;
-  border-top: 1px dotted $border-color; // 行间 1px dotted（首行无由 :first-child 处理）
+  border-top: 1px solid $border-color; // 行间 1px solid hairline（首行无由 :first-child 处理）
   text-decoration: none;
-  transition: background .35s ease;
+  transition: background .15s ease-out;
   @include dot-focus-ring;
 
   &:first-child {
@@ -587,7 +591,7 @@
     font-family: $heading-font-family;
     font-size: 16px;
     color: $gray;
-    transition: color .35s ease;
+    transition: color .15s ease-out;
   }
 
   .ledger__title {
@@ -597,13 +601,13 @@
     font-size: 17px;
     line-height: 26px;
     color: $white;
-    border-bottom: 1px dotted $border-color; // dotted leader
+    border-bottom: 1px solid $border-color; // solid leader（终端 hairline）
     margin: 0 10px;
     transform: translateY(-4px);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    transition: color .35s ease;
+    transition: color .15s ease-out;
   }
 
   .ledger__meta {
@@ -629,7 +633,7 @@
   max-height: calc(100vh - 104px);
   overflow-y: auto;
   padding-left: $space-m; // 与阅读栏 40px 留白
-  border-left: 1px dotted $border-color;
+  border-left: 1px solid $border-color;
 
   .marginalia__label {
     margin-bottom: $space-s;
@@ -652,8 +656,8 @@
     line-height: 22px;
     color: $gray;
     text-decoration: none;
-    border-top: 1px dotted $border-color;
-    transition: color .35s ease;
+    border-top: 1px solid $border-color;
+    transition: color .15s ease-out;
     @include dot-focus-ring;
 
     &:first-child {
@@ -665,8 +669,8 @@
     }
 
     &.is-current {
-      color: $sand-bright;
-      @include dot-field;
+      color: $sand-bright; // 激活链接：蓝字
+      @include grid-field; // 网格显影（终端签名）
       padding-left: $space-s;
     }
   }
@@ -712,7 +716,7 @@
     border-radius: $global-radius;
     position: relative;
 
-    // 底部渐变收进近黑底
+    // 底部渐变收进冷色底
     &::after {
       content: "";
       position: absolute;
@@ -720,7 +724,7 @@
       right: 0;
       bottom: 0;
       height: 40px;
-      background: linear-gradient(180deg, transparent, rgba(8, 7, 6, 0.9));
+      background: linear-gradient(180deg, transparent, rgba(19, 23, 34, 0.9));
       pointer-events: none;
     }
   }
@@ -740,9 +744,9 @@
     color: $brand-color;
     text-decoration: none;
     padding: $space-xs $space-s;
-    border: 1px dotted $border-color;
+    border: 1px solid $border-color;
     border-radius: $global-radius;
-    transition: color .35s ease, border-color .35s ease;
+    transition: color .15s ease-out, border-color .15s ease-out;
 
     &:hover {
       color: $sand-bright;
@@ -762,7 +766,7 @@
     text-transform: uppercase;
     color: $gray;
     text-decoration: none;
-    transition: color .35s ease;
+    transition: color .15s ease-out;
 
     &:hover {
       color: $sand-bright;
@@ -788,12 +792,12 @@
   border-radius: $global-radius;
   background: $surface-color;
 
-  // 舞台点阵场
+  // 舞台网格场
   &::before {
     content: "";
     position: absolute;
     inset: 0;
-    @include dot-field;
+    @include grid-field;
     opacity: .5;
     pointer-events: none;
     border-radius: $global-radius;
@@ -840,7 +844,7 @@
   border: 1px solid $line-strong;
   border-radius: 50%;
   text-decoration: none;
-  transition: color .35s ease, border-color .35s ease;
+  transition: color .15s ease-out, border-color .15s ease-out;
   @include dot-focus-ring;
 
   &:hover {
@@ -869,6 +873,7 @@
 }
 
 .slides-dot {
+  position: relative; // 44px 触摸目标由 ::before 伪元素扩展（ux §6.2）
   width: 28px;
   height: 28px;
   display: flex;
@@ -878,10 +883,17 @@
   font-weight: 700;
   color: $gray;
   text-decoration: none;
-  border: 1px dotted $border-color;
+  border: 1px solid $border-color;
   border-radius: 50%;
-  transition: color .35s ease, border-color .35s ease;
+  transition: color .15s ease-out, border-color .15s ease-out;
   @include dot-focus-ring;
+
+  // 触摸目标 ≥44px：伪元素外扩命中区（不改视觉尺寸）
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
 
   &.is-current {
     color: $sand-bright;
@@ -898,7 +910,7 @@
   max-width: 1040px;
   margin: $space-s auto $space-xl;
   padding: $space-s $space-s;
-  border-top: 1px dotted $border-color;
+  border-top: 1px solid $border-color;
 
   .slides-note__title {
     font-family: $heading-font-family;
@@ -974,7 +986,7 @@
     max-height: none;
     overflow: visible;
     border-left: 0;
-    border-top: 1px dotted $border-color;
+    border-top: 1px solid $border-color;
     padding: $space-m 0 $space-l;
 
     .marginalia__list {

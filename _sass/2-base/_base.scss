@@ -15,20 +15,20 @@ body {
   background-color: $background-color;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  input, textarea {
+	input, textarea {
 		border: 1px solid $border-color;
 		outline: none;
 		&:focus:required:invalid {
-			border-color: #e02f40;
+			border-color: #EF5350; // 终端红：invalid
 		}
 		&:required:valid {
-			border-color: #3fae5c;
+			border-color: #26A69A; // 终端绿：valid
 		}
 	}
 }
 
 ::placeholder {
-	color: #7a7a7a;
+	color: $text-muted; // 终端 muted（双底 ≥5.28:1）
 }
 
 // Skip link：视觉隐藏，键盘聚焦时浮现
@@ -160,10 +160,10 @@ hr {
   width: 60%;
   margin: 40px auto;
   border: 0;
-  border-top: 1px dotted $border-color;
+  border-top: 1px solid $border-color; // 终端 solid hairline
 }
 
-// 暗色滚动条：暖近黑轨 + 沙金把手
+// 暗色滚动条：冷色轨 + 蓝把手
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -172,7 +172,7 @@ hr {
   background: $background-color;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2c2824;
+  background: $surface-color-raised;
   border-radius: 5px;
   &:hover {
     background: $sand-bright;

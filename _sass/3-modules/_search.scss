@@ -7,7 +7,7 @@
   z-index: -1;
   transform: scale(0.95);
   opacity: 0;
-  background: rgba(8, 7, 6, 0.97);
+  background: rgba(19, 23, 34, 0.97);
   transition: all 250ms ease;
   &.is-visible  {
     transform: scale(1);
@@ -42,7 +42,7 @@
     text-align: right;
     cursor: pointer;
     color: $gray;
-    transition: color .35s ease;
+    transition: color .15s ease-out;
     &:hover {
       color: $sand-bright;
     }
@@ -56,16 +56,16 @@
     border: 1px solid $line-strong;
     color: $white;
     background: $surface-color-raised;
-    transition: border-color .35s ease, box-shadow .35s ease;
+    transition: border-color .15s ease-out, box-shadow .15s ease-out;
     &:focus {
       outline: none;
       border-color: $sand-bright;
-      // 底部 2px dotted 下划线
-      box-shadow: inset 0 -2px 0 dotted $sand-bright;
+      // 底部 2px solid 蓝 underline（终端 caret 感）
+      box-shadow: inset 0 -2px 0 $sand-bright;
     }
     &::placeholder {
       letter-spacing: 0.5px;
-      color: #7a7a7a;
+      color: $text-muted;
     }
   }
 }
@@ -83,11 +83,11 @@
     padding-left: 10px;
     padding-bottom: 10px;
     font-weight: 700;
-    // 结果项分隔 dotted
-    border-bottom: 1px dotted $border-color;
+    // 结果项分隔 solid hairline
+    border-bottom: 1px solid $border-color;
     &:first-child {
       padding-top: 20px;
-      border-top: 1px dotted $border-color;
+      border-top: 1px solid $border-color;
     }
   }
 
@@ -113,7 +113,7 @@
     font-size: 18px;
     font-weight: 700;
     letter-spacing: 0.5px;
-    border-top: 1px dotted $border-color;
-    border-bottom: 1px dotted $border-color;
+    border-top: 1px solid $border-color;
+    border-bottom: 1px solid $border-color;
   }
 }

@@ -3,12 +3,12 @@
   margin-bottom: 80px;
   position: relative;
   overflow: hidden;
-  // 双层错位点阵背景
-  @include dot-field;
+  // 终端网格背景（grid-field 24px hairline）
+  @include grid-field;
   border: 1px solid $line-strong;
   border-radius: $global-radius;
 
-  // 底部 vignette 渐变
+  // 底部 vignette 渐变（收进冷色底）
   &::after {
     content: "";
     position: absolute;
@@ -16,7 +16,7 @@
     right: 0;
     bottom: 0;
     height: 120px;
-    background: linear-gradient(180deg, transparent, rgba(8, 7, 6, 0.85));
+    background: linear-gradient(180deg, transparent, rgba(19, 23, 34, 0.85));
     pointer-events: none;
   }
 
@@ -67,23 +67,6 @@
       border: 1px solid $line-strong;
       display: block;
       max-width: 100%;
-    }
-
-    // scanline 覆盖层：mix-blend screen + repeating-linear-gradient
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      mix-blend-mode: screen;
-      opacity: .42;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent 0,
-        transparent 2px,
-        $scanline-color 2px,
-        $scanline-color 3px
-      );
     }
   }
 

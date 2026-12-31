@@ -1,44 +1,43 @@
 // *****************
-// Dot Matrix Effects — 点阵编辑风视觉核心
-// 设计原则：静态点阵纹理（保证可读性），hover 时点阵显影 + 沙金提亮；
-// prefers-reduced-motion 下动画全部停用（静态点阵图案保留）。
+// Terminal Grid Effects — TradingView 冷色终端风视觉核心
+// 设计原则：静态 1px hairline 网格纹理（terminal grid），hover 时网格显影（3%→6%）；
+// prefers-reduced-motion 下动画全部停用（静态网格图案保留）。
 // *****************
 
-// 点阵场：双层错位 radial-gradient 点阵
-// $size: 网格尺寸（如 $dot-grid: 24px 24px，或单值 18px）；$color: 点颜色
-@mixin dot-field($size: $dot-grid, $color: $dot-color) {
+// 网格场：双层 linear-gradient 1px 直线网格（替代 radial-gradient 点阵）
+// $size: 网格尺寸（如 $grid-size: 24px）；$color: 网格线颜色
+@mixin grid-field($size: $grid-size, $color: $grid-color) {
   $sx: if(length($size) > 1, nth($size, 1), $size);
   $sy: if(length($size) > 1, nth($size, 2), $size);
   background-image:
-    radial-gradient(circle at center, $color 1px, transparent 1.5px),
-    radial-gradient(circle at center, $color 1px, transparent 1.5px);
-  background-size: $sx $sy, $sx $sy;
-  background-position: 0 0, calc($sx / 2) calc($sy / 2);
+    linear-gradient(to right, $color 1px, transparent 1px),
+    linear-gradient(to bottom, $color 1px, transparent 1px);
+  background-size: $sx $sy;
   background-repeat: repeat;
 }
 
-// 点阵显影层：悬停时叠加更亮一层点阵（opacity 过渡浮现）
-@mixin dot-field-raised($size: $dot-grid, $color: $dot-color-raised) {
-  @include dot-field($size, $color);
+// 网格显影层：悬停时叠加更亮一层网格（opacity 过渡浮现，交互签名保留）
+@mixin grid-field-raised($size: $grid-size, $color: $grid-color-raised) {
+  @include grid-field($size, $color);
 }
 
-// 点状分隔线：1px dotted
-@mixin dotted-rule {
+// 实线分隔线：1px solid hairline（替代 dotted，终端分隔母语）
+@mixin solid-rule {
   border: 0;
-  border-top: 1px dotted $border-color;
+  border-top: 1px solid $border-color;
   height: 0;
   margin: 0;
 }
 
-// 焦点可见性：键盘导航时的沙金描边（无障碍）
+// 焦点可见性：键盘导航时的蓝色描边（无障碍，rgba(91,155,255,.7) 过 1.4.11）
 @mixin dot-focus-ring {
   &:focus-visible {
-    outline: 2px solid $brand-color;
+    outline: 2px solid rgba(91, 155, 255, 0.7);
     outline-offset: 2px;
   }
 }
 
-// 减少动态效果偏好：停用所有动画（保留静态点阵图案）
+// 减少动态效果偏好：停用所有动画（保留静态网格图案）
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

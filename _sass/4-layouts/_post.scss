@@ -39,7 +39,7 @@
       color: $gray;
       border-bottom: 1px solid transparent;
       &:hover {
-        border-bottom: 1px dotted $sand-bright;
+        border-bottom: 1px solid $sand-bright;
       }
     }
   }
@@ -115,7 +115,7 @@
       a {
         font-size: 18px;
         color: $gray;
-        transition: color .35s ease;
+        transition: color .15s ease-out;
         &:hover {
           color: $sand-bright;
         }
@@ -147,7 +147,7 @@
       background-color: $surface-color;
       border: 1px solid $border-color;
       border-radius: $global-radius;
-      transition: .35s ease-in-out, border-color .35s ease;
+      transition: .15s ease-out, border-color .15s ease-out;
       &:hover {
         opacity: 0.9;
         border-color: $sand-bright;

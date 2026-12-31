@@ -5,7 +5,7 @@
   border-top: 1px solid $border-color;
   background: $background-color;
 
-  // 顶部分隔线：1px dotted 沙金，两端 mask 淡出
+  // 顶部分隔线：1px solid 蓝，两端 mask 淡出
   &::before {
     content: "";
     position: absolute;
@@ -13,7 +13,7 @@
     left: 10%;
     right: 10%;
     height: 0;
-    border-top: 1px dotted $sand-bright;
+    border-top: 1px solid $sand-bright;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
     opacity: 0.5;
@@ -26,7 +26,7 @@
   .copyright {
     a {
       color: $gray;
-      transition: color .35s ease;
+      transition: color .15s ease-out;
       &:hover {
         color: $sand-bright;
       }

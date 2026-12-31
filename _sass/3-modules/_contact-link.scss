@@ -7,7 +7,7 @@
       a {
         font-size: 18px;
         color: $gray;
-        transition: color .35s ease;
+        transition: color .15s ease-out;
         &:hover {
           color: $sand-bright;
         }

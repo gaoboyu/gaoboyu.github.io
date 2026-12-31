@@ -23,7 +23,7 @@
     font-size: 12px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    transition: all .35s;
+    transition: all .15s ease-out;
     border: 1px solid $line-strong;
     border-radius: $global-radius;
     background: $surface-color;
@@ -34,16 +34,16 @@
     color: $gray;
     position: relative;
     overflow: hidden;
-    // hover：边框→sand + 点阵显影
+    // hover：边框→蓝 + 网格显影
     &:hover {
       color: $sand-bright;
       border-color: $sand-bright;
-      @include dot-field-raised;
+      @include grid-field-raised;
     }
   }
 
   .disabled {
-    color: #5a5a5a;
+    color: $text-muted;
     cursor: not-allowed;
     opacity: 0.6;
   }

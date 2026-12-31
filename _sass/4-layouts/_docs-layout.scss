@@ -1,16 +1,16 @@
 // *****************
 // Docs Layout — 阅读栏 + 上下篇导航（自由布局改造后：侧栏规则已迁至 _folio.scss）
 // 顶栏 sticky 视觉 / folio 壳 / .docs-main 阅读栏 / .docs-pager 卡片
-// 视觉语言：Dot Matrix 点阵编辑风
+// 视觉语言：TradingView Terminal 冷色终端风
 // *****************
 
-// ---- 顶栏：通栏 sticky，毛玻璃暖近黑 + 底部渐变信号线 ----
+// ---- 顶栏：通栏 sticky，毛玻璃冷色 + 底部渐变信号线 ----
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
   height: 64px;
-  background: rgba(8, 7, 6, 0.72);
+  background: rgba(19, 23, 34, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid $border-color;
@@ -91,25 +91,24 @@
     border-radius: $global-radius;
     background: $surface-color;
     color: $text-color;
-    transition: border-color .35s ease, transform .35s ease;
+    transition: border-color .15s ease-out;
     @include dot-focus-ring;
     position: relative;
     overflow: hidden;
 
-    // 18px 点阵显影层（默认透明，hover 浮现）
+    // 18px 网格显影层（默认透明，hover 浮现）
     &::before {
       content: "";
       position: absolute;
       inset: 0;
-      @include dot-field(18px, $dot-color-raised);
+      @include grid-field(18px, $grid-color-raised);
       opacity: 0;
-      transition: opacity 350ms ease;
+      transition: opacity .15s ease-out;
       pointer-events: none;
     }
 
     &:hover {
       border-color: $sand-bright;
-      transform: translateY(-2px);
 
       &::before {
         opacity: 1;
